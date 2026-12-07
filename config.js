@@ -10,7 +10,7 @@ window.MIORA_CONFIG = {
 
   // Message put in the LINE chat when the ad has no message of its own.
   // The ad code is added at the end as ' #A01' (nothing when there is no code).
-  defaultMessage: 'ขอดูรูปจริงและราคาแหวนวงนี้ค่ะ',
+  defaultMessage: 'ขอดูรูปและราคาวงนี้ค่ะ',
 
   // Messages for single ad codes. Example:
   //   A01: 'ขอดูรูปจริงและราคาแหวน AURA ค่ะ',

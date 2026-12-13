@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Shopee open test</title>
+<style>body{font-family:sans-serif;padding:24px;max-width:480px;margin:auto}a.b{display:block;margin:14px 0;padding:16px;border-radius:12px;background:#ee4d2d;color:#fff;text-align:center;text-decoration:none;font-size:18px}input{width:100%;padding:12px;font-size:16px;box-sizing:border-box}p{color:#555}</style></head>
+<body><h2>Shopee アプリ起動テスト</h2>
+<p>① 下のボタンをタップして、Shopeeアプリが開くか確認</p>
+<a class="b" href="https://shopee.co.th/">A: Shopee トップ</a>
+<a class="b" href="https://shopee.co.th/search?keyword=%E0%B9%81%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B9%82%E0%B8%A1%E0%B8%AD%E0%B8%B5%E0%B8%AA">B: Shopee 検索（แหวนโมอีส）</a>
+<p>② 商品リンクのテスト：Shopeeアプリで商品の「共有→リンクをコピー」したものを下に貼り付けて、Cボタンをタップ</p>
+<input id="u" placeholder="https://shp.ee/... または https://shopee.co.th/..." oninput="var v=this.value.trim();var c=document.getElementById('c');c.href=v||'#';c.textContent=v?'C: 貼り付けた商品リンクを開く':'C: （リンクを貼ってください）';">
+<a class="b" id="c" href="#">C: （リンクを貼ってください）</a>
+</body></html>

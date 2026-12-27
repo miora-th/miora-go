@@ -100,7 +100,8 @@ textarea:focus{border-color:var(--blue);outline:0}
 .spin{width:30px;height:30px;border:3px solid #cdd7e6;border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite;margin:0 auto 12px}
 .spin.s{width:18px;height:18px;border-width:2px;display:inline-block;vertical-align:-3px;margin:0 8px 0 0;border-color:rgba(255,255,255,.5);border-top-color:#fff}
 @keyframes s{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.ref span{display:inline-block}.loading .ref span{animation:s 1s linear infinite;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.loading .ref span{animation-duration:3s}}
 
 /* people */
 .tabs{display:flex;gap:8px;padding:12px 14px 6px}
@@ -135,7 +136,7 @@ body .start .lang{width:max-content;margin-bottom:22px}
 // MIORA: the staff app. This file holds no customer data and no keys: everything comes from the shop's own program (line-webhook/StaffApi.js),
 // which answers only phones whose code a member of the staff group has written into that group.
 const app = document.getElementById('app');
-let S = { view: 'list', list: null, one: null, text: '', pv: null, photo: '', busy: '', seq: 0, tab: 'need', push: null };
+let S = { view: 'list', list: null, one: null, text: '', pv: null, photo: '', busy: '', seq: 0, tab: 'need', push: null, talks: {}, live: [], pics: {}, v: '' };
 
 /** el('div.x', { onclick }, ...children): text is always set as text, never as HTML. */
 function el(tag, props, ...kids) {
@@ -145,7 +146,8 @@ function el(tag, props, ...kids) {
   kids.flat(9).forEach((c) => { if (c !== null && c !== undefined && c !== false && c !== '') n.append(c); });
   return n;
 }
-const store = { get: (k) => { try { return localStorage.getItem('miora_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('miora_' + k, v); } catch (e) { /* private window */ } } };
+/* What this phone showed last, so that the app opens at once (list and the newest talks, text only; photos are never kept). Gone when the phone is no longer allowed. */
+const store = { get: (k) => { try { return localStorage.getItem('miora_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('miora_' + k, v); } catch (e) { /* private window */ } }, drop: (k) => { try { localStorage.removeItem('miora_' + k); } catch (e) { /* private window */ } } };
 let LANG = store.get('lang') || (/^ja/i.test(navigator.language || '') ? 'ja' : 'th');
 function setLang(l) {
   if (l === LANG) return;
@@ -162,8 +164,9 @@ const hm = (ms) => bkk(ms).toISOString().slice(11, 16);
 const day = (ms) => { const d = bkk(ms); return d.getUTCDate() + '/' + (d.getUTCMonth() + 1); };
 const when = (ms) => (ms ? (day(ms) === day(Date.now()) ? '' : day(ms) + ' ') + hm(ms) : '');
 
-async function api(action, data) {
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 90000);
+async function api(action, data, stopped) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), action === 'live' ? 45000 : 90000);
+  if (stopped) stopped.addEventListener('abort', () => ctl.abort());
   try {
     // text/plain: no preflight, which Apps Script cannot answer. "api" must stand first (StaffApi.js looks for it).
     const res = await fetch(CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal, body: JSON.stringify({ api: 'staff', token: TOKEN, action, ...data }) });
@@ -206,25 +209,97 @@ function drawList() {
     need.length ? need.map(person) : all ? null : el('div.empty', {}, two('ตอบครบแล้วค่ะ 🎉', '返事が必要な人はいません 🎉')),
     later.length ? [el('div.sec', {}, two('รอแจ้งลูกค้า', '連絡の約束')), later.map(person)] : null,
     all && rest.length ? [el('div.sec', {}, two('คุยล่าสุด', '最近の会話')), rest.map(person)] : null);
-  app.replaceChildren(el('header', {}, el('div.t', {}, el('b', {}, two('ลูกค้า', 'お客様'))), langs(), el('button.icon', { onclick: () => loadList(), 'aria-label': two('โหลดใหม่', '更新') }, '⟳'), el('button.icon', { onclick: settings, 'aria-label': two('ตั้งค่า', '設定') }, '⚙︎')), main);
+  app.replaceChildren(el('header', {}, el('div.t', {}, el('b', {}, two('ลูกค้า', 'お客様'))), langs(), el('button.icon.ref', { onclick: () => loadList(), 'aria-label': two('โหลดใหม่', '更新') }, el('span', {}, '⟳')), el('button.icon', { onclick: settings, 'aria-label': two('ตั้งค่า', '設定') }, '⚙︎')), main);
   main.scrollTop = at; badge(need.length);
 }
 const badge = (n) => { try { if (n) navigator.setAppBadge && navigator.setAppBadge(n); else navigator.clearAppBadge && navigator.clearAppBadge(); } catch (e) { /* not supported */ } };
-async function loadList(quiet) {
-  if (!quiet) { S.view = 'list'; S.err = ''; history.replaceState(null, '', location.pathname); if (S.list) drawList(); else wait(); }
-  const n = quiet ? S.seq : ++S.seq, r = await api('people'); if (n !== S.seq) return;
-  if (!r.ok) { if (r.error === 'login') return pair(); return quiet ? null : stop(why(r), () => loadList()); }
-  S.list = r.people; S.me = r.me; if (S.view === 'list') drawList(); else badge(waiting().length);
+function loadList(quiet) {
+  if (!quiet) { S.view = 'list'; S.err = ''; ++S.seq; history.replaceState(null, '', location.pathname); if (S.list) drawList(); else wait(); }
+  return refresh();
+}
+/** The list and the newest talks, in the background. One request at a time: news during it means one more afterwards. */
+async function refresh() {
+  if (refresh.on) { refresh.again = true; return refresh.on; }
+  document.body.classList.add('loading');
+  const have = {}; Object.entries(S.talks).forEach(([id, t]) => { if (t.hash) have[id] = t.hash; });
+  const t0 = Date.now(); refresh.on = api('people', { have, lang: LANG }); const r = await refresh.on; refresh.on = null; document.body.classList.remove('loading');
+  if (r.ok && t0 < (S.touch || 0)) refresh.again = true;   // asked before the last answer went out: already old
+  else if (r.ok) took(r); else if (r.error === 'login' || r.error === 'not_member') return locked(r); else if (!S.list && S.view === 'list') stop(why(r), () => loadList());
+  if (refresh.again) { refresh.again = false; return refresh(); }
+}
+/** This phone may not see customers (any more): nothing of them stays on it. */
+function locked(r) { store.drop('snap'); S.list = null; S.talks = {}; S.live = []; S.one = null; if (r.error === 'login') return S.view === 'pair' ? null : pair(); S.view = 'stop'; ++S.seq; stop(why(r), () => { S.view = 'list'; loadList(); }); }
+function took(r) {
+  const was = S.talks, talks = {}; (r.same || []).forEach((id) => { if (was[id]) talks[id] = was[id]; });
+  Object.entries(r.talks || {}).forEach(([id, t]) => { talks[id] = { ...t, face: t.face || (was[id] || {}).face || '' }; });
+  store.set('snap', JSON.stringify({ me: r.me, list: r.people, talks }));
+  const one = S.one && S.one.person; if (one && !talks[one] && was[one]) talks[one] = { ...was[one], hash: '' };
+  S = { ...S, list: r.people, me: r.me, talks, v: r.v }; S.live = S.live.filter((t) => Date.now() - t.at < 600000 && !((talks['u:' + t.u] || { talk: [] }).talk.some((x) => same(x, t))));
+  S.live.forEach(onList);
+  if (S.view === 'list') { if (!document.querySelector('.veil')) drawList(); } else { badge(waiting().length); if (S.view === 'one' && S.one) { if (talks[one] && talks[one].hash) show(talks[one]); else more(one); } }
+  waiting().slice(0, 4).forEach((p) => { const t = (talks[p.id] || { talk: [] }).talk.filter((x) => x.photo).pop(); if (t) photo(t.photo, p.id); });   // ready before the talk is opened
+}
+const same = (a, b) => (b.id ? a.id === b.id : a.who === b.who && a.th === b.th && Math.abs(a.at - b.at) < 180000);
+/** The server's talk, older turns this phone already had, and what has just arrived. */
+function turnsOf(one) {
+  const news = S.live.filter((t) => t.u === one.person.slice(2) && !one.talk.some((x) => same(x, t)));
+  return news.length ? [...one.talk, ...news].sort((a, b) => a.at - b.at) : one.talk;
+}
+/** One new turn on the list, until the list itself comes. */
+function onList(t) {
+  const p = S.list && S.list.find((x) => x.id === 'u:' + t.u); if (!p || p.state || t.at <= p.at || t.who === 'note') return;
+  Object.assign(p, { at: t.at, th: t.th, ja: t.ja, photo: !!t.photo, who: t.who });
+  S.list.sort((a, b) => (a.state || b.state ? 0 : b.at - a.at));
+}
+
+/* ---------- live: one request always waits at the program, which answers the moment something is new ---------- */
+async function live() {
+  if (live.on || document.hidden || S.view === 'pair' || S.view === 'stop') return;
+  live.on = new AbortController(); const mine = live.on; let bad = 0;
+  while (live.on === mine && !document.hidden && S.view !== 'pair' && S.view !== 'stop') {
+    const r = await api('live', { v: live.v || '', n: live.n || 0, lang: LANG }, mine.signal);
+    if (live.on !== mine) return;
+    if (!r.ok) { if (r.error === 'login' || r.error === 'not_member') { live.on = null; return locked(r); } await new Promise((k) => setTimeout(k, Math.min(20000, 1500 * 2 ** bad++))); continue; }
+    bad = 0; const first = !live.v, changed = r.v !== live.v; live.v = r.v;
+    const fresh = (r.turns || []).filter((t) => t.n > (live.n || 0)); fresh.forEach((t) => { live.n = Math.max(live.n || 0, t.n); });
+    if (fresh.length) arrive(fresh);
+    if (changed && !(first && (r.v === S.v || refresh.on))) refresh();
+  }
+  if (live.on === mine) live.on = null;
+}
+function hush() { if (live.on) { live.on.abort(); live.on = null; } }
+function arrive(turns) {
+  S.live = [...S.live, ...turns.map((t) => ({ ...t, u: t.u.replace(/^u:/, '') }))].slice(-60); turns.forEach(onList);
+  if (S.view === 'list' && S.list && !document.querySelector('.veil')) drawList();
+  if (S.view === 'one' && S.one && turns.some((t) => 'u:' + t.u === S.one.person)) drawTalk();
 }
 
 /* ---------- one talk ---------- */
 async function openOne(id) {
-  const n = ++S.seq; S.view = 'one'; wait();
-  const r = await api('open', { id }); if (n !== S.seq) return;
-  if (r.error === 'login') return pair();
+  const n = ++S.seq, had = S.talks[id], start = (r) => { S = { ...S, view: 'one', one: r, text: '', pv: null, photo: '', busy: '', err: '', sent: null, extra: !r.item.open }; drawOne(true); };
+  S.view = 'one'; if (had) { start(had); return more(id); }
+  wait();
+  const r = await api('open', { id, lang: LANG }); if (n !== S.seq) return;
+  if (r.error === 'login' || r.error === 'not_member') return locked(r);
   if (!r.ok) return stop(why(r), () => openOne(id));
-  S = { ...S, view: 'one', one: r, text: '', pv: null, photo: '', busy: '', err: '', sent: null, extra: !r.item.open, pics: S.pics || {} };
-  drawOne(true);
+  start(r);
+}
+/** The whole talk, behind the one that is already on the screen. */
+async function more(id) {
+  const n = S.seq, t0 = Date.now(), r = await api('open', { id, lang: LANG }); if (n !== S.seq || !r.ok || S.view !== 'one' || t0 < (S.touch || 0)) return;
+  if (S.talks[id]) S.talks[id] = { ...S.talks[id], face: r.face }; show(r);
+}
+/** Newer data under the same screen: what is being written, and the question chosen for it, stay. */
+function show(r) {
+  const o = S.one; if (!o || o.person !== r.person) return;
+  const from = r.talk.length ? r.talk[0].at : 0, talk = [...o.talk.filter((t) => t.at < from), ...r.talk];
+  const all = [r.item, ...r.others], pick = all.find((x) => x.id === o.item.id), writing = !!(S.text || S.pv || S.photo || S.sent || S.busy), item = pick && pick.open ? pick : writing ? pick || o.item : r.item;
+  const next = { ...o, ...r, face: r.face || o.face, talk, item, others: all.filter((x) => x.id !== item.id && x.open) }, t = (x) => JSON.stringify([x.item, x.others]), box = t(next) !== t(o), body = JSON.stringify([next.talk, next.face]) !== JSON.stringify([o.talk, o.face]);
+  S.one = next; if (!writing) S.extra = !item.open;
+  const a = document.activeElement, typing = writing || (a && a.tagName === 'TEXTAREA');
+  if (box && !typing) return drawOne();
+  if (body) drawTalk();
+  if (box) { const q = document.querySelector('.quote'), nq = S.extra ? null : quote(item); if (q && nq) q.replaceWith(nq); }   // the text field itself is never touched while somebody writes
 }
 function bubble(t) {
   if (t.who === 'note') return el('div.note', {}, '📝 ' + two('ตอบในแชทร้าน', '公式LINEから直接') + '\n' + t.ja.replace(/^about "([^]*?)": /, ''));
@@ -233,11 +308,21 @@ function bubble(t) {
   return el('div.b' + (me ? '.me' : ''), {}, me ? null : el('div.f', { style: 'background:' + hue(one.person) }, one.face ? el('img', { src: one.face, alt: '' }) : [...(one.item.name || '?')][0]), body,
     el('div.w', {}, hm(t.at)));
 }
-function drawOne(jump) {
-  const { item: q, talk, photos } = S.one, old = document.querySelector('main'), at = old ? old.scrollTop : 0, low = old && old.scrollHeight - old.scrollTop - old.clientHeight < 80;
+function talkNode() {
   let last = '';
-  const turns = talk.flatMap((t) => { const d = day(t.at), out = d === last ? [bubble(t)] : [el('div.day', {}, d), bubble(t)]; last = d; return out; });
-  const main = el('main', {}, el('div.talk', {}, turns.length ? turns : el('div.note', {}, two('ยังไม่มีข้อความ', 'まだ会話がありません'))));
+  const turns = turnsOf(S.one).flatMap((t) => { const d = day(t.at), out = d === last ? [bubble(t)] : [el('div.day', {}, d), bubble(t)]; last = d; return out; });
+  return el('div.talk', {}, turns.length ? turns : el('div.note', {}, two('ยังไม่มีข้อความ', 'まだ会話がありません')));
+}
+/** Only the talk: what is being typed below is not touched. */
+function drawTalk() {
+  const main = document.querySelector('main'); if (!main || S.view !== 'one') return;
+  const at = main.scrollTop, low = main.scrollHeight - at - main.clientHeight < 80;
+  main.replaceChildren(talkNode()); main.scrollTop = low ? main.scrollHeight : at;
+  document.querySelectorAll('[data-photo]').forEach(loadPhoto);
+}
+function drawOne(jump) {
+  const { item: q, photos } = S.one, old = document.querySelector('main'), at = old ? old.scrollTop : 0, low = old && old.scrollHeight - old.scrollTop - old.clientHeight < 80;
+  const main = el('main', {}, talkNode());
   app.replaceChildren(
     el('header', {}, el('button.icon', { onclick: () => loadList(), 'aria-label': two('กลับ', '一覧へ') }, '‹'), el('div.t', {}, el('b', {}, san(q.name)), q.aiOff ? el('small', {}, '⏸️ ' + two('AI หยุดอยู่', 'AI停止中')) : null),
       el('button.icon', { onclick: menu, 'aria-label': two('เมนู', 'メニュー') }, '⋯')),
@@ -245,17 +330,20 @@ function drawOne(jump) {
   main.scrollTop = jump || low ? main.scrollHeight : at;
   document.querySelectorAll('[data-photo]').forEach(loadPhoto);
 }
+/** The small one for the talk; the whole one only when it is opened. In memory only. */
+const photo = (id, who, big) => { const k = big ? 'big_' + id : id; if (!S.pics[k]) S.pics[k] = api('photo', { id: who, msg: id, big: big || undefined }).then((r) => { if (r.ok) return S.pics[k + '_'] = r.img; delete S.pics[k]; return ''; }); return S.pics[k]; };
 async function loadPhoto(n) {
   const id = n.dataset.photo, put = (img) => { if (img) n.replaceChildren(el('img', { src: img, alt: two('รูปจากลูกค้า', 'お客様の写真') })); else n.textContent = two('รูปหมดอายุแล้ว', '写真はもう見られません'); };
-  if (S.pics[id] === undefined) S.pics[id] = api('photo', { id: S.one.item.id, msg: id }).then((r) => (r.ok ? r.img : ''));
+  if (S.pics[id + '_']) return put(S.pics[id + '_']);
   const box = document.querySelector('main'), low = box && box.scrollHeight - box.scrollTop - box.clientHeight < 60;
-  put(await S.pics[id]);
+  put(await photo(id, S.one.person));
   const im = n.querySelector('img'); if (im && low) im.onload = () => { box.scrollTop = box.scrollHeight; };
 }
 async function big(id) {
-  const img = await S.pics[id]; if (!img) return;
+  const img = await photo(id, S.one.person); if (!img) return;
   const v = el('div.big', { role: 'dialog', onclick: () => v.remove() }, el('div.top', {}, el('button.back', {}, two('‹ กลับ', '‹ 戻る'))), el('div.pan', {}, el('img', { src: img, alt: two('รูปจากลูกค้า', 'お客様の写真') })));
   document.body.append(v);
+  const whole = await photo(id, S.one.person, true), im = v.querySelector('img'); if (whole) im.src = whole;
 }
 
 /* What the answer below belongs to: like LINE's own reply bar, right above the text field. All other questions are behind one button. */
@@ -327,7 +415,7 @@ async function send() {
   loadList(true);
 }
 function finish(r) {
-  S.one = { ...S.one, ...r }; S.text = ''; S.pv = null; S.photo = ''; S.extra = false;
+  S.touch = Date.now(); S.one = { ...S.one, ...r }; S.text = ''; S.pv = null; S.photo = ''; S.extra = false;
   if (S.list && !r.item.open && !r.others.some((o) => o.open && !o.later)) S.list = S.list.map((p) => (p.id === S.one.person ? { ...p, state: '' } : p));
 }
 /** The program's warnings come as "Thai（日本語）": the half this phone reads. */
@@ -350,7 +438,7 @@ function addPhoto(file) {
 /* ---------- menu ---------- */
 function menu() {
   const q = S.one.item, close = () => v.remove();
-  const act = async (name, data) => { close(); const n = S.seq; S.busy = two('รอสักครู่', 'お待ちください'); drawOne(); const r = await api(name, { id: q.id, ...data }); if (n !== S.seq) return; S.busy = ''; if (r.ok) { const was = q.open; S.one = { ...S.one, ...r }; if (was && !r.item.open) { finish(r); if (name === 'done') { S.sent = {}; api('tell', { id: r.item.id }); } loadList(true); } } else S.err = why(r); drawOne(); };
+  const act = async (name, data) => { close(); const n = S.seq; S.busy = two('รอสักครู่', 'お待ちください'); drawOne(); const r = await api(name, { id: q.id, ...data }); if (n !== S.seq) return; S.busy = ''; if (r.ok) { const was = q.open; S.touch = Date.now(); S.one = { ...S.one, ...r }; if (was && !r.item.open) { finish(r); if (name === 'done') { S.sent = {}; api('tell', { id: r.item.id }); } loadList(true); } } else S.err = why(r); drawOne(); };
   const note = el('textarea', { placeholder: two('เช่น บอกว่าส่งได้', '例: 送れると答えた'), rows: 2, 'aria-label': two('ตอบไปว่าอะไร', '何と答えたか') });
   const v = el('div.veil', { onclick: (e) => { if (e.target === v) close(); } }, el('div.sheet', { role: 'dialog' },
     q.open ? [el('h2', {}, two('ตอบในแชทร้านแล้ว', '公式LINEで返信済み')), el('small', { style: 'margin-bottom:8px' }, two('ไม่ส่งถึงลูกค้า แค่บอก AI', 'お客様には送りません。内容をAIに伝えます')), el('div.row', {}, note), el('button.go', { onclick: () => act('done', { note: note.value }) }, two('ปิดคำถามนี้', '返事が済んだことにする'))] : null,
@@ -408,29 +496,34 @@ async function pair() {
     if (n !== S.seq || document.hidden) return;
     if (Date.now() - from > 600000) { clearInterval(pair.t); return pair(); }
     const p = await api('people'); if (!p.ok || n !== S.seq) return;
-    clearInterval(pair.t); S.list = p.people; S.me = p.me; S.view = 'list'; S.seq++; drawList(); checkPush();
+    clearInterval(pair.t); S.view = 'list'; S.seq++; took(p); checkPush(); live();
   }, 4000);
 }
 
 function wait() { app.replaceChildren(el('div.wait', {}, el('div', {}, el('div.spin'), two('รอสักครู่นะคะ', '読み込んでいます')))); }
 function stop(text, again) { app.replaceChildren(el('div.wait', {}, el('div', {}, text, again ? el('button.go', { onclick: again }, two('ลองอีกครั้ง', 'もう一度')) : null, S.list ? el('button.go.light', { onclick: () => loadList() }, two('ดูรายการ', '一覧へ')) : null))); }
 
-/** New messages while the app is open: only while somebody looks at it, and never while an answer is being written. */
-async function fresh() {
-  if (document.hidden || S.busy || document.querySelector('.veil,.big')) return;
-  if (S.view === 'list' && S.list) return loadList(true);
-  if (S.view !== 'one' || !S.one || S.text || S.pv || S.photo || S.sent) return;
-  const n = S.seq, id = S.one.item.open ? S.one.item.id : S.one.person, r = await api('open', { id });
-  if (!r.ok || n !== S.seq || S.text || S.busy || S.sent || JSON.stringify([r.talk, r.item, r.others]) === JSON.stringify([S.one.talk, S.one.item, S.one.others])) return;
-  S.one = { ...S.one, ...r }; S.extra = !r.item.open; if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') keep(); else drawOne();
+/** Back in front of somebody's eyes, or a notification came: ask now, and start the waiting request again (iOS cuts it off in the background). */
+function fresh() { if (document.hidden || S.view === 'pair' || S.view === 'stop') return; hush(); live(); refresh(); }
+function go() {
+  const u = new URLSearchParams(location.search).get('u'); let had = null; try { had = JSON.parse(store.get('snap') || 'null'); } catch (e) { had = null; }
+  if (had && had.list) S = { ...S, list: had.list, me: had.me, talks: had.talks || {} };
+  if (u) { openOne('u:' + u); refresh(); } else loadList();
+  live();
 }
-const go = () => { const u = new URLSearchParams(location.search).get('u'); if (u) { openOne('u:' + u); loadList(true); } else loadList(); };
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
-  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.open !== undefined) { if (S.text && S.view === 'one') return; if (e.data.open) openOne('u:' + e.data.open); else loadList(); } else fresh(); });
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    const m = e.data || {};
+    if (m.newer) { if (S.view === 'list' && !document.querySelector('.veil') && Date.now() - T0 < 20000) location.reload(); return; }   // a newer version of this page is here: only right after the start
+    if (m.open === undefined) return fresh();
+    if (S.text && S.view === 'one') return; if (m.open) { openOne('u:' + m.open); refresh(); } else loadList();
+  });
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); });
-setInterval(fresh, 20000);
+const T0 = Date.now();
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); else fresh(); });
+window.addEventListener('online', fresh);
+setInterval(() => { if (!document.hidden && S.view !== 'pair' && S.view !== 'stop') { refresh(); live(); } }, 60000);
 document.documentElement.lang = LANG; if (standalone()) document.documentElement.classList.add('home');
 go(); checkPush();
 </script>

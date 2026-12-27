@@ -119,7 +119,7 @@ textarea:focus{border-color:var(--blue);outline:0}
 .b .x .j{border-top:0;margin-top:2px;padding-top:0}
 .b.tap .x{background:#eaf1ff;border:1.5px solid #a9c2f3;font-weight:700;color:var(--blue)}
 .b.tap .x i{color:#5b6f93}
-.b.auto{max-width:92%}.b.auto .parts{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}
+.b.auto{max-width:92%}.b .parts{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}
 .b.auto .parts>i{font-style:normal;font-size:11px;font-weight:700;color:#fff}
 .b.auto .x{background:#f1f3f6;color:#4a5568}.b.auto .x .j{color:#6b7688}
 .b.auto .x.p{display:block;width:150px;min-width:0;min-height:0}.b.auto .x.p img{width:150px;max-height:none;object-fit:cover}
@@ -314,6 +314,7 @@ function show(r) {
 }
 /** The customer pressed a button of the menu (LINE itself answered it): { b, a } of auto.js. */
 const pressed = (th) => (typeof AUTOS === 'object' && Object.prototype.hasOwnProperty.call(AUTOS, th || '') ? AUTOS[th] : null);
+const shopPhoto = (url) => el('button.x.p', { onclick: () => showBig(url + '=w1600'), 'aria-label': two('ดูรูป', '写真を見る') }, el('img', { src: url + '=w480', alt: two('รูปจากร้าน', 'お店が送った写真') }));
 const shopPic = (p) => el('button.x.p', { onclick: () => showBig(p.img), 'aria-label': two('ดูรูป', '写真を見る') }, el('img', { src: p.img + '/clearpreview', alt: '', style: 'aspect-ratio:' + p.r }));
 /** The button as a button, and under it what LINE sent back. Not the customer's own words, not the AI's. */
 function menuBubbles(t, a) {
@@ -326,7 +327,7 @@ function bubble(t) {
   const tap = t.who === 'customer' && !t.photo && pressed(t.th); if (tap) return menuBubbles(t, tap);
   if (t.who === 'note') return el('div.note', {}, '📝 ' + two('ตอบในแชทร้าน', '公式LINEから直接') + '\n' + t.ja.replace(/^about "([^]*?)": /, ''));
   const me = t.who !== 'customer', one = S.one;
-  const body = t.photo ? el('button.x.p', { onclick: () => big(t.photo), 'data-photo': t.photo, 'aria-label': two('ดูรูป', '写真を見る') }, '📷') : el('div.x', {}, me ? el('i', {}, t.who === 'ai' ? 'AI' : two('ร้าน', 'お店')) : null, two(t.th, t.ja), LANG === 'ja' && t.th && t.ja && t.ja !== t.th ? el('div.j', {}, t.th) : null);
+  const body = t.img ? el('div.parts', {}, shopPhoto(t.img), t.th || t.ja ? el('div.x', {}, two(t.th, t.ja), LANG === 'ja' && t.th && t.ja && t.ja !== t.th ? el('div.j', {}, t.th) : null) : null) : t.photo ? el('button.x.p', { onclick: () => big(t.photo), 'data-photo': t.photo, 'aria-label': two('ดูรูป', '写真を見る') }, '📷') : el('div.x', {}, me ? el('i', {}, t.who === 'ai' ? 'AI' : two('ร้าน', 'お店')) : null, two(t.th, t.ja), LANG === 'ja' && t.th && t.ja && t.ja !== t.th ? el('div.j', {}, t.th) : null);
   return el('div.b' + (me ? '.me' : ''), {}, me ? null : avatar(one), body,
     el('div.w', {}, hm(t.at)));
 }

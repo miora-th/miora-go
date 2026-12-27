@@ -117,6 +117,16 @@ textarea:focus{border-color:var(--blue);outline:0}
 .p .j{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:#475467}
 .p.need .j{color:var(--ink);font-weight:700;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .b .x .j{border-top:0;margin-top:2px;padding-top:0}
+.b.tap .x{background:#eaf1ff;border:1.5px solid #a9c2f3;font-weight:700;color:var(--blue)}
+.b.tap .x i{color:#5b6f93}
+.b.auto{max-width:92%}.b.auto .parts{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}
+.b.auto .parts>i{font-style:normal;font-size:11px;font-weight:700;color:#fff}
+.b.auto .x{background:#f1f3f6;color:#4a5568}.b.auto .x .j{color:#6b7688}
+.b.auto .x.p{display:block;width:150px;min-width:0;min-height:0}.b.auto .x.p img{width:150px;max-height:none;object-fit:cover}
+.cards{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.cards button{flex:none;width:104px;background:#f1f3f6;border-radius:12px;overflow:hidden;padding:0 0 7px;text-align:left;color:var(--ink)}
+.cards img{display:block;width:104px;height:78px;object-fit:cover;background:#dfe6f1}
+.cards b,.cards small{display:block;padding:0 8px;font-size:11.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cards b{padding-top:5px}
 .b .x i{display:block;font-style:normal;font-size:11px;font-weight:700;color:#3d6b22}
 .bar{margin:10px 12px 2px;background:#e8f0fd;border-radius:14px;padding:11px 14px}
 .bar .go{margin-top:8px;min-height:46px}
@@ -131,6 +141,7 @@ body .start .lang{width:max-content;margin-bottom:22px}
 <body>
 <div id="app"><div class="wait"><div class="spin"></div></div></div>
 <script src="config.js"></script>
+<script src="auto.js"></script>
 <script>
 'use strict';
 // MIORA: the staff app. This file holds no customer data and no keys: everything comes from the shop's own program (line-webhook/StaffApi.js),
@@ -196,7 +207,7 @@ const hue = (t) => HUES[[...String(t)].reduce((n, c) => (n * 31 + c.codePointAt(
 const face = (p) => el('span.f', { style: 'background:' + hue(p.id || p.name) }, [...(p.name || '?')][0]);
 const waiting = () => (S.list ? S.list.filter((p) => p.state === 'need') : []);
 function person(p) {
-  const last = p.photo ? two('📷 รูป', '📷 写真') : two(p.th, p.ja), tag = p.state === 'need' ? ['r', two('รอตอบ', '返事が必要')] : p.state === 'later' ? ['y', two('รอแจ้ง', '約束あり')] : p.aiOff ? ['y', two('AI หยุด', 'AI停止中')] : p.who === 'ai' ? ['g', 'AI'] : p.who === 'staff' ? ['g', two('ร้าน', 'お店')] : null;
+  const tap = p.who === 'customer' && pressed(p.th), last = p.photo ? two('📷 รูป', '📷 写真') : tap ? '👆 ' + two(tap.b[1], tap.b[0]) : two(p.th, p.ja), tag = p.state === 'need' ? ['r', two('รอตอบ', '返事が必要')] : p.state === 'later' ? ['y', two('รอแจ้ง', '約束あり')] : p.aiOff ? ['y', two('AI หยุด', 'AI停止中')] : p.who === 'ai' ? ['g', 'AI'] : p.who === 'staff' ? ['g', two('ร้าน', 'お店')] : null;
   return el('button.p' + (p.state === 'need' ? '.need' : ''), { onclick: () => openOne(p.id) }, face(p),
     el('span.m', {}, el('span.n', {}, el('b', {}, p.name || two('ลูกค้า', 'お客様')), el('span', {}, when(p.at))), el('span.j', {}, (p.bad ? '⚠️ ' : '') + last + (p.more ? two(' (+' + p.more + ')', '（他' + p.more + '件）') : ''))), tag ? el('span.tag.' + tag[0], {}, tag[1]) : null);
 }
@@ -301,11 +312,22 @@ function show(r) {
   if (body) drawTalk();
   if (box) { const q = document.querySelector('.quote'), nq = S.extra ? null : quote(item); if (q && nq) q.replaceWith(nq); }   // the text field itself is never touched while somebody writes
 }
+/** The customer pressed a button of the menu (LINE itself answered it): { b, a } of auto.js. */
+const pressed = (th) => (typeof AUTOS === 'object' && Object.prototype.hasOwnProperty.call(AUTOS, th || '') ? AUTOS[th] : null);
+const shopPic = (p) => el('button.x.p', { onclick: () => showBig(p.img), 'aria-label': two('ดูรูป', '写真を見る') }, el('img', { src: p.img + '/clearpreview', alt: '', style: 'aspect-ratio:' + p.r }));
+/** The button as a button, and under it what LINE sent back. Not the customer's own words, not the AI's. */
+function menuBubbles(t, a) {
+  const one = S.one, part = (p) => (p.img ? shopPic(p) : p.cards ? el('div.cards', {}, p.cards.map((c) => el('button', { onclick: () => showBig(c.img), 'aria-label': c.n }, el('img', { src: c.img, alt: '' }), el('b', {}, c.n), el('small', {}, '฿' + c.p)))) : el('div.x', {}, two(p.t[1], p.t[0]), LANG === 'ja' ? el('div.j', {}, p.t[1]) : null));
+  return [el('div.b.tap', {}, avatar(one), el('div.x', {}, el('i', {}, two('👆 กดปุ่ม', '👆 ボタンを押した')), two(a.b[1], a.b[0])), el('div.w', {}, hm(t.at))),
+    el('div.b.me.auto', {}, el('div.parts', {}, el('i', {}, two('LINE ตอบอัตโนมัติ', 'LINEの自動返信')), a.a.map(part)), el('div.w', {}, hm(t.at)))];
+}
+const avatar = (one) => el('div.f', { style: 'background:' + hue(one.person) }, one.face ? el('img', { src: one.face, alt: '' }) : [...(one.item.name || '?')][0]);
 function bubble(t) {
+  const tap = t.who === 'customer' && !t.photo && pressed(t.th); if (tap) return menuBubbles(t, tap);
   if (t.who === 'note') return el('div.note', {}, '📝 ' + two('ตอบในแชทร้าน', '公式LINEから直接') + '\n' + t.ja.replace(/^about "([^]*?)": /, ''));
   const me = t.who !== 'customer', one = S.one;
   const body = t.photo ? el('button.x.p', { onclick: () => big(t.photo), 'data-photo': t.photo, 'aria-label': two('ดูรูป', '写真を見る') }, '📷') : el('div.x', {}, me ? el('i', {}, t.who === 'ai' ? 'AI' : two('ร้าน', 'お店')) : null, two(t.th, t.ja), LANG === 'ja' && t.th && t.ja && t.ja !== t.th ? el('div.j', {}, t.th) : null);
-  return el('div.b' + (me ? '.me' : ''), {}, me ? null : el('div.f', { style: 'background:' + hue(one.person) }, one.face ? el('img', { src: one.face, alt: '' }) : [...(one.item.name || '?')][0]), body,
+  return el('div.b' + (me ? '.me' : ''), {}, me ? null : avatar(one), body,
     el('div.w', {}, hm(t.at)));
 }
 function talkNode() {
@@ -341,9 +363,11 @@ async function loadPhoto(n) {
 }
 async function big(id) {
   const img = await photo(id, S.one.person); if (!img) return;
+  const v = showBig(img), whole = await photo(id, S.one.person, true), im = v.querySelector('img'); if (whole) im.src = whole;
+}
+function showBig(img) {
   const v = el('div.big', { role: 'dialog', onclick: () => v.remove() }, el('div.top', {}, el('button.back', {}, two('‹ กลับ', '‹ 戻る'))), el('div.pan', {}, el('img', { src: img, alt: two('รูปจากลูกค้า', 'お客様の写真') })));
-  document.body.append(v);
-  const whole = await photo(id, S.one.person, true), im = v.querySelector('img'); if (whole) im.src = whole;
+  document.body.append(v); return v;
 }
 
 /* What the answer below belongs to: like LINE's own reply bar, right above the text field. All other questions are behind one button. */

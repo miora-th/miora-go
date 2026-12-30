@@ -69,6 +69,9 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .b .w{font-size:11px;color:#fff;flex:none;text-align:center;line-height:1.35}
 .b .x.p{padding:0;overflow:hidden;background:#dfe6f1;min-width:150px;min-height:110px;display:grid;place-items:center;color:var(--grey);font-size:13px}
 .b .x.p img{display:block;max-width:210px;max-height:260px}
+.note.pay{white-space:pre-line;text-align:left;background:#fff}
+.how{margin:8px 0 2px;padding-left:22px}
+.how li{margin:3px 0}
 .note{align-self:center;background:rgba(255,255,255,.75);border-radius:12px;padding:6px 12px;font-size:13px;text-align:center;max-width:92%}
 /* composer */
 .box{background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));flex:none;max-height:62vh;overflow:auto}
@@ -194,7 +197,7 @@ const ERR = () => ({
   off: two('ตอนนี้ AI ปิดอยู่', '今はAIの自動返信が止まっています'),
   not_found: two('ไม่พบรายการนี้', '見つかりません'),
   network: two('เน็ตไม่ดี ลองอีกครั้งนะคะ', '通信できませんでした。もう一度押してください'),
-  not_sent: two('ส่งไม่ได้ ข้อความฟรีเดือนนี้อาจหมด หรือลูกค้าบล็อก', 'お客様に送れませんでした。今月の無料の通数を使い切ったか、ブロックされています'),
+  not_sent: two('ส่งไม่ได้ ข้อความฟรีเดือนนี้อาจหมด หรือลูกค้าบล็อก ใช้ “คัดลอกไปส่งใน LINE” ด้านล่างได้ค่ะ', 'お客様に送れませんでした。今月の無料の通数を使い切ったか、ブロックされています。下の「コピーしてLINEで送る」を使ってください'),
   draft_old: two('ดูข้อความอีกครั้งก่อนส่งนะคะ', '時間がたったので、もう一度「届く文を見る」を押してください'),
   photo_bad: two('ใช้รูปนี้ไม่ได้', 'この写真は使えません'), photo_off: two('ยังส่งรูปไม่ได้', '写真の送信はまだ使えません'),
   failed: two('ลองอีกครั้งนะคะ', 'うまくいきませんでした。もう一度押してください'),
@@ -239,7 +242,7 @@ async function refresh() {
   if (refresh.again) { refresh.again = false; return refresh(); }
 }
 /** This phone may not see customers (any more): nothing of them stays on it. */
-function locked(r) { store.drop('snap'); S.list = null; S.talks = {}; S.live = []; S.one = null; if (r.error === 'login') return S.view === 'pair' ? null : pair(); S.view = 'stop'; ++S.seq; stop(why(r), () => { S.view = 'list'; loadList(); }); }
+function locked(r) { store.drop('snap'); store.drop('copy'); S.list = null; S.talks = {}; S.live = []; S.one = null; if (r.error === 'login') return S.view === 'pair' ? null : pair(); S.view = 'stop'; ++S.seq; stop(why(r), () => { S.view = 'list'; loadList(); }); }
 function took(r) {
   const was = S.talks, talks = {}; (r.same || []).forEach((id) => { if (was[id]) talks[id] = was[id]; });
   Object.entries(r.talks || {}).forEach(([id, t]) => { talks[id] = { ...t, face: t.face || (was[id] || {}).face || '' }; });
@@ -287,7 +290,7 @@ function arrive(turns) {
 
 /* ---------- one talk ---------- */
 async function openOne(id) {
-  const n = ++S.seq, had = S.talks[id], start = (r) => { S = { ...S, view: 'one', one: r, text: '', pv: null, photo: '', busy: '', err: '', sent: null, extra: !r.item.open }; drawOne(true); };
+  const n = ++S.seq, had = S.talks[id], start = (r) => { S = { ...S, view: 'one', one: r, text: '', pv: null, photo: '', busy: '', err: '', sent: null, extra: !r.item.open, copied: false }; copyBack(id); drawOne(true); };
   S.view = 'one'; if (had) { start(had); return more(id); }
   wait();
   const r = await api('open', { id, lang: LANG }); if (n !== S.seq) return;
@@ -325,6 +328,7 @@ function menuBubbles(t, a) {
 const avatar = (one) => el('div.f', { style: 'background:' + hue(one.person) }, one.face ? el('img', { src: one.face, alt: '' }) : [...(one.item.name || '?')][0]);
 function bubble(t) {
   const tap = t.who === 'customer' && !t.photo && pressed(t.th); if (tap) return menuBubbles(t, tap);
+  if (t.who === 'pay') return el('div.note.pay', {}, payLines(t.th));
   if (t.who === 'note') return el('div.note', {}, '📝 ' + two('ตอบในแชทร้าน', '公式LINEから直接') + '\n' + t.ja.replace(/^about "([^]*?)": /, ''));
   const me = t.who !== 'customer', one = S.one;
   const body = t.img ? el('div.parts', {}, shopPhoto(t.img), t.th || t.ja ? el('div.x', {}, two(t.th, t.ja), LANG === 'ja' && t.th && t.ja && t.ja !== t.th ? el('div.j', {}, t.th) : null) : null) : t.photo ? el('button.x.p', { onclick: () => big(t.photo), 'data-photo': t.photo, 'aria-label': two('ดูรูป', '写真を見る') }, '📷') : el('div.x', {}, me ? el('i', {}, t.who === 'ai' ? 'AI' : two('ร้าน', 'お店')) : null, two(t.th, t.ja), LANG === 'ja' && t.th && t.ja && t.ja !== t.th ? el('div.j', {}, t.th) : null);
@@ -382,7 +386,7 @@ function quote(q) {
 /** Another question of the same customer: the talk stays, only the bar changes. */
 function turnTo(o) {
   if (o.id !== S.one.item.id) S.one = { ...S.one, item: o, others: [S.one.item, ...S.one.others].filter((x) => x.id !== o.id && x.open) };
-  S.pv = null; S.err = ''; S.sent = null; S.extra = false; drawOne();
+  S.pv = null; S.err = ''; S.sent = null; S.extra = false; S.copied = false; store.drop('copy'); drawOne();
 }
 function choose() {
   const close = () => v.remove(), row = (o) => el('button' + (o.id === S.one.item.id ? '.on' : ''), { onclick: () => { close(); turnTo(o); } }, el('span.m', {}, two(o.th, o.ja)), o.later ? el('span.tag.y', {}, two('รอแจ้ง', '約束あり')) : el('span.tag.r', {}, two('รอตอบ', '返事が必要')));
@@ -399,7 +403,7 @@ function box(q, photos) {
       more.length ? el('button.go', { onclick: () => turnTo(more[0]) }, two('คำถามต่อไปของลูกค้าคนนี้ (เหลือ ' + more.length + ')', 'この人の次の質問へ（残り' + more.length + '件）')) : next ? el('button.go', { onclick: () => openOne(next.id) }, two('ลูกค้าคนต่อไป (' + (next.name || '-') + ')', '次の人へ（' + san(next.name) + '）')) : null,
       el('button.go.light', { onclick: () => { S.extra = true; S.sent = null; drawOne(); } }, two('ส่งข้อความเพิ่ม', 'もう1通送る')));
   }
-  const area = el('textarea', { value: S.text, placeholder: two('พิมพ์คำตอบ', '日本語で答えを書く'), rows: 1, 'aria-label': two('คำตอบ', '答え'), disabled: !!S.busy, oninput: (e) => { S.text = e.target.value; grow(e.target); if (S.pv) { S.pv = null; keep(); } else flip(); } });
+  const area = el('textarea', { value: S.text, placeholder: two('พิมพ์คำตอบ', '日本語で答えを書く'), rows: 1, 'aria-label': two('คำตอบ', '答え'), disabled: !!S.busy, oninput: (e) => { S.text = e.target.value; if (S.copied) { S.copied = false; store.drop('copy'); } grow(e.target); if (S.pv) { S.pv = null; keep(); } else flip(); } });
   const pick = el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: (e) => addPhoto(e.target.files[0]) });
   const ready = S.pv || (S.photo && !S.text.trim());
   const kids = [S.extra ? null : quote(q), el('div.row', {}, photos ? el('button.cam', { onclick: () => pick.click(), disabled: !!S.busy, 'aria-label': two('แนบรูป', '写真を付ける') }, '📷') : null, pick, area)];
@@ -408,8 +412,13 @@ function box(q, photos) {
   if (S.pv && S.pv.moved) kids.push(el('div.warn', {}, two('เปลี่ยนไปที่คำถามที่ตรงกับคำตอบนี้แล้ว', '答えに合わせて、上の質問に切り替えました')));
   if (S.pv && S.pv.ask) kids.push(el('div.warn', {}, '⚠️ ' + pick2(S.pv.ask)));
   if (S.err) kids.push(el('div.warn', { role: 'alert' }, S.err));
+  if (S.copied && S.pv && !S.busy) {
+    kids.push(el('b', { style: 'display:block;margin-top:10px' }, two('📋 คัดลอกแล้ว', '📋 コピーしました')), el('ol.how', {}, el('li', {}, two('เปิดแอป LINE Official Account แล้วเข้าแชทของ ' + (q.name || 'ลูกค้า'), 'LINE公式アカウントのアプリで、' + san(q.name) + 'のトークを開く')), el('li', {}, two('วางแล้วส่ง', '貼り付けて送る')), el('li', {}, two('กลับมาที่นี่ แล้วกด “ส่งแล้ว”', 'ここに戻って「送った」を押す'))),
+      el('button.go.send', { onclick: () => send(true) }, two('ส่งแล้ว', '送った')), el('div.row', {}, el('button.go.light', { onclick: copyOut }, two('คัดลอกอีกครั้ง', 'もう一度コピー')), el('button.go.light', { onclick: () => { S.copied = false; store.drop('copy'); drawOne(); } }, two('ยกเลิก', 'やめる'))));
+    setTimeout(() => grow(area)); return el('div.box', {}, kids);
+  }
   if (S.busy) kids.push(el('button.go' + (ready ? '.send' : ''), { disabled: true }, el('span.spin.s'), S.busy));
-  else if (ready) kids.push(el('button.go.send', { onclick: send }, two('ส่ง', '送る')));
+  else if (ready) kids.push(el('button.go.send', { onclick: () => send() }, two('ส่ง', '送る')), S.pv && !S.photo ? el('button.go.light', { onclick: copyOut }, two('คัดลอกไปส่งใน LINE (ฟรี)', 'コピーしてLINEで送る（無料）')) : null);
   else kids.push(el('button.go', { id: 'look', onclick: preview, disabled: !S.text.trim() }, two('ดูข้อความก่อนส่ง', '届く文を見る')));
   setTimeout(() => grow(area));
   return el('div.box', {}, kids);
@@ -426,17 +435,41 @@ async function preview() {
   if (r.ok) { const o = r.moved && S.one.others.find((x) => x.id === r.moved); if (o) turnTo(o); S.pv = { ...r, moved: !!o }; } else S.err = why(r);
   drawOne();
 }
-async function send() {
+/** The words go to the clipboard; staff paste them into the shop's own chat, which does not use up LINE's free messages (ZEN 12/31).
+    The phone may close this page while LINE is open: what was copied is kept and shown again. */
+async function copyOut() {
+  const text = S.pv.th.join('\n'), n = S.seq; let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const a = el('textarea', { value: text, style: 'position:fixed;top:0;opacity:0' }); document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) { ok = false; } a.remove();
+  }
+  if (n !== S.seq || !S.pv) return;
+  if (!ok) { S.err = two('คัดลอกไม่ได้ กดค้างที่ข้อความด้านบนเพื่อคัดลอก', 'コピーできませんでした。もう一度押してください'); return drawOne(); }
+  S.err = ''; S.copied = true; store.set('copy', JSON.stringify({ at: Date.now(), person: S.one.person, item: S.one.item, text: S.text, pv: S.pv, extra: !!S.extra })); drawOne();
+}
+/** Copied less than six hours ago (the program keeps a draft that long) and not yet confirmed. */
+function copyKept() { try { const c = JSON.parse(store.get('copy') || 'null'); if (c && Date.now() - c.at < 21000000) return c; } catch (e) { /* as if there was none */ } store.drop('copy'); return null; }
+function copyBack(id) {
+  const c = copyKept(); if (!c || c.person !== id || !S.one) return;
+  const o = [S.one.item, ...S.one.others].find((x) => x.id === c.item.id); if (!c.extra && !(o && o.open)) return store.drop('copy');
+  if (o && o.id !== S.one.item.id) S.one = { ...S.one, item: o, others: [S.one.item, ...S.one.others].filter((x) => x.id !== o.id && x.open) };
+  Object.assign(S, { text: c.text, pv: c.pv, extra: c.extra, copied: true });
+}
+/** What the program found out about a slip: "Thai（日本語）" lines. */
+const payLines = (t) => String(t).split('\n').map((l) => { const m = /^((?:\p{Extended_Pictographic}\ufe0f? )?)(.*?)（([^）]*)）(.*)$/u.exec(l); return m ? m[1] + two(m[2], m[3]) + m[4] : l; }).join('\n');
+async function send(copied) {
   const n = S.seq, q = S.one.item; S.busy = two('กำลังส่ง', '送っています'); S.err = ''; drawOne();
-  const r = await api('send', { id: q.id, draft: S.pv ? S.pv.draft : '', photo: S.photo || undefined, extra: S.extra || undefined }); if (n !== S.seq) return;
+  const ask = { id: q.id, draft: S.pv ? S.pv.draft : '', photo: S.photo || undefined, extra: S.extra || undefined, copied: copied === true || undefined };
+  let r = await api('send', ask); if (n !== S.seq) return;
+  if (r.error === 'dup' && copied === true && !ask.extra) { r = await api('send', { ...ask, extra: true }); if (n !== S.seq) return; }   // the customer has both answers: the talk keeps both
   S.busy = '';
+  if (r.ok || r.error === 'dup' || r.error === 'draft_old') { S.copied = false; store.drop('copy'); }
   if (!r.ok) {
     if (r.error === 'dup') { S.one.item = r.item; S.extra = true; S.err = two((r.item.by || '') + ' ตอบไปแล้ว ข้อความนี้ยังไม่ได้ส่ง', (r.item.by ? r.item.by + 'が先に答えました' : 'もう対応済みです') + '。この文はまだ送っていません') + (r.item.sentTh ? '\n' + two(r.item.sentTh, r.item.sentJa) : ''); }
-    else { S.err = why(r) + (r.error === 'network' ? '\n' + two('อาจส่งไปแล้ว เช็กก่อนนะคะ', '送れている場合もあります。一度戻って確認してください') : ''); if (r.error === 'draft_old') S.pv = null; }
+    else { S.err = why(r) + (r.error === 'network' ? '\n' + two('อาจส่งไปแล้ว เช็กก่อนนะคะ', '送れている場合もあります。一度戻って確認してください') : ''); if (r.error === 'draft_old') { S.pv = null; if (copied === true) S.err = two('บันทึกไว้แล้ว หรือเกิน 6 ชม. ถ้าไม่เห็นข้อความในแชทนี้ กด ⋯ แล้วเลือก “ตอบในแชทร้านแล้ว”', '記録済みか、6時間以上たっています。この会話に文がない時は、右上の ⋯ から「公式LINEで返信済み」を押してください'); } }
     return drawOne();
   }
   const first = !S.extra; finish(r); S.sent = { learn: r.learn }; drawOne(true);
-  if (first) api('tell', { id: r.item.id });
+  if (first && copied !== true) api('tell', { id: r.item.id });
   loadList(true);
 }
 function finish(r) {
@@ -533,7 +566,8 @@ function fresh() { if (document.hidden || S.view === 'pair' || S.view === 'stop'
 function go() {
   const u = new URLSearchParams(location.search).get('u'); let had = null; try { had = JSON.parse(store.get('snap') || 'null'); } catch (e) { had = null; }
   if (had && had.list) S = { ...S, list: had.list, me: had.me, talks: had.talks || {} };
-  if (u) { openOne('u:' + u); refresh(); } else loadList();
+  const c = copyKept(), at = u ? 'u:' + u : c ? c.person : '';
+  if (at) { openOne(at); refresh(); } else loadList();
   live();
 }
 if ('serviceWorker' in navigator) {

@@ -50,6 +50,20 @@
   var params = new URLSearchParams(root.location.search);
   var code = adCodeFrom(params.get('ad'));
   var url = lineUrl(config.lineId, messageFor(code, config));
+  var ring = ''; // the ring being looked at (page.js), sent with Contact
+
+  // page.js: another ring is shown -> the LINE button sends that ring's text.
+  // null = the ad's own text.
+  root.MIORA_RELAY = {
+    code: code,
+    setMessage: function (text, ringId) {
+      url = lineUrl(config.lineId, text === null ? messageFor(code, config) : text);
+      ring = ringId || '';
+      var go = document.getElementById('go');
+      if (go) go.href = url;
+      drawQr();
+    },
+  };
 
   if (config.pixelId) {
     /* Meta Pixel base code (developers.facebook.com/docs/meta-pixel/get-started) */
@@ -67,7 +81,7 @@
   }
 
   var openLine = makeOpener({
-    track: function () { if (root.fbq) root.fbq('track', 'Contact'); },
+    track: function () { if (root.fbq) root.fbq('track', 'Contact', ring ? { content_name: ring } : {}); },
     go: function () { root.location.href = url; },
     later: function (fn, ms) { root.setTimeout(fn, ms); },
     delayMs: config.openDelayMs || 300,

@@ -107,8 +107,15 @@ textarea:focus{border-color:var(--blue);outline:0}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.loading .ref span{animation-duration:3s}}
 
 /* people */
+.paid{display:block;width:calc(100% - 24px);margin:0 12px 10px;background:#fff;border-left:6px solid var(--green);border-radius:14px;padding:12px 14px}
+.paid.bad{border-color:var(--red)}.paid.hold{border-color:#d99a1c}
+.paid .n{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.paid .n b{font-size:22px}.paid .n span{color:var(--grey);font-size:13px;flex:none}
+.paid .who{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paid .d{display:block;font-size:13.5px;color:#475467;white-space:pre-line}
+.new{background:var(--red);color:#fff!important;border-radius:10px;padding:1px 8px;font-weight:700;margin-left:8px;font-size:12px!important}
 .tabs{display:flex;gap:8px;padding:12px 14px 6px}
-.tabs button{padding:7px 16px;border-radius:20px;background:#fff;color:var(--grey);font-weight:700;min-height:40px}
+.tabs button{white-space:nowrap;padding:7px 14px;border-radius:20px;background:#fff;color:var(--grey);font-weight:700;min-height:40px}
 .tabs .on{background:var(--ink);color:#fff}.tabs .on.r{background:var(--red)}
 .p{display:flex;gap:12px;align-items:center;width:calc(100% - 24px);margin:0 12px 8px;background:#fff;border:2px solid transparent;border-radius:14px;padding:11px 12px;min-height:68px}
 .p.need{border-color:#e98a84}
@@ -214,14 +221,31 @@ function person(p) {
   return el('button.p' + (p.state === 'need' ? '.need' : ''), { onclick: () => openOne(p.id) }, face(p),
     el('span.m', {}, el('span.n', {}, el('b', {}, p.name || two('ลูกค้า', 'お客様')), el('span', {}, when(p.at))), el('span.j', {}, (p.bad ? '⚠️ ' : '') + last + (p.more ? two(' (+' + p.more + ')', '（他' + p.more + '件）') : ''))), tag ? el('span.tag.' + tag[0], {}, tag[1]) : null);
 }
+/* ---------- payments (ZEN 12/31: a place of their own, only the payment) ---------- */
+/** The newest payment this phone has shown: later ones are new. */
+const paySeen = () => Number(store.get('pay') || 0);
+function payCard(p, seen) {
+  const L = String(p.text).split('\n'), warn = L[0].startsWith('⚠'), bad = /⚠/.test(p.text), hold = L[0].startsWith('⏳');
+  // The first two lines are the sum and the name again; the bank line stands once above the list.
+  const more = L.slice(warn ? 1 : 2).filter((l) => !/^(สลิปจริง · |เช็กแอปธนาคาร)/.test(l));
+  return el('button.paid' + (bad ? '.bad' : hold ? '.hold' : ''), { onclick: () => openOne(p.id) },
+    el('span.n', {}, el('b', {}, p.amount ? p.amount.toLocaleString('en-US') + two(' บาท', 'バーツ') : warn ? two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認') : two('⏳ รอข้อมูลธนาคาร', '⏳ 銀行の記録待ち')), el('span', {}, when(p.at), p.at > seen ? el('span.new', {}, two('ใหม่', '新着')) : null)),
+    el('span.who', {}, san(p.name)), p.amount && warn ? el('span.d', {}, two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認')) : null, more.length ? el('span.d', {}, payLines(more.join('\n'))) : null);
+}
+function payList() {
+  const seen = S.paySeen === undefined ? (S.paySeen = paySeen()) : S.paySeen, all = S.pays || [];
+  if (all.length) store.set('pay', String(all[0].at));
+  return [el('div.bar', {}, two('เช็กยอดเข้าในแอปธนาคารก่อนส่งของนะคะ', '発送の前に、銀行アプリで着金を確認してください')), el('div', { style: 'height:10px' }),
+    all.length ? all.map((p) => payCard(p, seen)) : el('div.empty', {}, two('ยังไม่มียอดโอน', 'まだ入金はありません'))];
+}
 function drawList() {
   const L = S.list, need = waiting(), later = L.filter((p) => p.state === 'later'), rest = L.filter((p) => !p.state), all = S.tab === 'all', old = document.querySelector('main.list'), at = old ? old.scrollTop : 0;
-  const tab = (id, text, red) => el('button' + (S.tab === id ? '.on' + (red ? '.r' : '') : ''), { onclick: () => { S.tab = id; drawList(); } }, text);
+  const tab = (id, text, red) => el('button' + (S.tab === id ? '.on' + (red ? '.r' : '') : ''), { onclick: () => { if (S.tab !== id) S.paySeen = undefined; S.tab = id; drawList(); } }, text), paid = S.tab === 'pay', news = (S.pays || []).filter((p) => p.at > paySeen()).length;
   const main = el('main.list', {}, S.push === false && canPush() ? el('div.bar', {}, el('b', {}, two('เปิดแจ้งเตือน', '通知をオンにする')), el('small', {}, two('เมื่อมีคำถามใหม่ มือถือจะเด้งเตือน', '新しい質問が来たら、スマホに知らせます')), el('button.go', { onclick: pushOn }, two('เปิด', 'オンにする'))) : null,
     S.err ? el('div.warn', { style: 'margin:10px 12px', role: 'alert' }, S.err) : null,
-    el('div.tabs', {}, tab('need', two('รอตอบ ', '返事が必要 ') + need.length, need.length), tab('all', two('ทั้งหมด', 'すべて'))),
-    need.length ? need.map(person) : all ? null : el('div.empty', {}, two('ตอบครบแล้วค่ะ 🎉', '返事が必要な人はいません 🎉')),
-    later.length ? [el('div.sec', {}, two('รอแจ้งลูกค้า', '連絡の約束')), later.map(person)] : null,
+    el('div.tabs', {}, tab('need', two('รอตอบ ', '返事が必要 ') + need.length, need.length), tab('all', two('ทั้งหมด', 'すべて')), tab('pay', [two('💰 ยอดโอน', '💰 入金'), news && !paid ? el('span.new', {}, news) : null])),
+    paid ? payList() : need.length ? need.map(person) : all ? null : el('div.empty', {}, two('ตอบครบแล้วค่ะ 🎉', '返事が必要な人はいません 🎉')),
+    !paid && later.length ? [el('div.sec', {}, two('รอแจ้งลูกค้า', '連絡の約束')), later.map(person)] : null,
     all && rest.length ? [el('div.sec', {}, two('คุยล่าสุด', '最近の会話')), rest.map(person)] : null);
   app.replaceChildren(el('header', {}, el('div.t', {}, el('b', {}, two('ลูกค้า', 'お客様'))), langs(), el('button.icon.ref', { onclick: () => loadList(), 'aria-label': two('โหลดใหม่', '更新') }, el('span', {}, '⟳')), el('button.icon', { onclick: settings, 'aria-label': two('ตั้งค่า', '設定') }, '⚙︎')), main);
   main.scrollTop = at; badge(need.length);
@@ -242,13 +266,13 @@ async function refresh() {
   if (refresh.again) { refresh.again = false; return refresh(); }
 }
 /** This phone may not see customers (any more): nothing of them stays on it. */
-function locked(r) { store.drop('snap'); store.drop('copy'); S.list = null; S.talks = {}; S.live = []; S.one = null; if (r.error === 'login') return S.view === 'pair' ? null : pair(); S.view = 'stop'; ++S.seq; stop(why(r), () => { S.view = 'list'; loadList(); }); }
+function locked(r) { store.drop('snap'); store.drop('copy'); S.list = null; S.pays = []; S.talks = {}; S.live = []; S.one = null; if (r.error === 'login') return S.view === 'pair' ? null : pair(); S.view = 'stop'; ++S.seq; stop(why(r), () => { S.view = 'list'; loadList(); }); }
 function took(r) {
   const was = S.talks, talks = {}; (r.same || []).forEach((id) => { if (was[id]) talks[id] = was[id]; });
   Object.entries(r.talks || {}).forEach(([id, t]) => { talks[id] = { ...t, face: t.face || (was[id] || {}).face || '' }; });
-  store.set('snap', JSON.stringify({ me: r.me, list: r.people, talks }));
+  store.set('snap', JSON.stringify({ me: r.me, list: r.people, pays: r.pays || [], talks }));
   const one = S.one && S.one.person; if (one && !talks[one] && was[one]) talks[one] = { ...was[one], hash: '' };
-  S = { ...S, list: r.people, me: r.me, talks, v: r.v }; S.live = S.live.filter((t) => Date.now() - t.at < 600000 && !((talks['u:' + t.u] || { talk: [] }).talk.some((x) => same(x, t))));
+  S = { ...S, list: r.people, pays: r.pays || [], me: r.me, talks, v: r.v }; S.live = S.live.filter((t) => Date.now() - t.at < 600000 && !((talks['u:' + t.u] || { talk: [] }).talk.some((x) => same(x, t))));
   S.live.forEach(onList);
   if (S.view === 'list') { if (!document.querySelector('.veil')) drawList(); } else { badge(waiting().length); if (S.view === 'one' && S.one) { if (talks[one] && talks[one].hash) show(talks[one]); else more(one); } }
   waiting().slice(0, 4).forEach((p) => { const t = (talks[p.id] || { talk: [] }).talk.filter((x) => x.photo).pop(); if (t) photo(t.photo, p.id); });   // ready before the talk is opened
@@ -565,7 +589,7 @@ function stop(text, again) { app.replaceChildren(el('div.wait', {}, el('div', {}
 function fresh() { if (document.hidden || S.view === 'pair' || S.view === 'stop') return; hush(); live(); refresh(); }
 function go() {
   const u = new URLSearchParams(location.search).get('u'); let had = null; try { had = JSON.parse(store.get('snap') || 'null'); } catch (e) { had = null; }
-  if (had && had.list) S = { ...S, list: had.list, me: had.me, talks: had.talks || {} };
+  if (had && had.list) S = { ...S, list: had.list, pays: had.pays || [], me: had.me, talks: had.talks || {} };
   const c = copyKept(), at = u ? 'u:' + u : c ? c.person : '';
   if (at) { openOne(at); refresh(); } else loadList();
   live();

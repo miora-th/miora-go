@@ -5,52 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>MIORA แหวนเงินแท้ S925 โมอิสซาไนต์</title>
-<meta name="description" content="แหวนเงินแท้ S925 ชุบทองคำขาว หินโมอิสซาไนต์ พร้อมใบรับรอง GRA ราคา 1,790 – 2,990 บาท สอบถามทาง LINE @miora.official">
+<meta name="description" content="แหวนเงินแท้ S925 ชุบทองคำขาว หินโมอิสซาไนต์ พร้อมใบรับรอง GRA ราคา 1,790 – 3,490 บาท สอบถามทาง LINE @miora.official">
 <style>
-  :root { --ink: #1c1b22; --sub: #6b6a73; --line: #06c755; --bg: #ffffff; --soft: #f6f6f8; --rule: #e4e3e8; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body {
-    font-family: -apple-system, "Sukhumvit Set", "Noto Sans Thai", system-ui, sans-serif;
-    line-height: 1.6;
-  }
-  main { max-width: 440px; margin: 0 auto; padding: 28px 20px 36px; text-align: center; }
-  .logo { width: 160px; height: auto; margin: 0 auto 18px; display: block; }
-  p.lead { font-size: 18px; margin: 0 0 20px; }
-  a.go {
-    display: block; width: 100%; padding: 18px 16px; border-radius: 14px;
-    background: var(--line); color: #fff; font-size: 20px; font-weight: 700;
-    text-decoration: none;
-  }
+  @font-face { font-family: Priyati; src: url(img/lp/priyati.woff2) format("woff2"); font-display: swap; size-adjust: 145%; }
+  :root { color-scheme: light; --ink: #1b2436; --sub: #566077; --navy: #1f3a6b; --line: #06c755; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: #e6e9ef; color: var(--ink); font: 16px/1.6 -apple-system, "Sukhumvit Set", "Noto Sans Thai", system-ui, sans-serif; }
+  img { display: block; width: 100%; height: auto; }
+  main { max-width: 460px; margin: 0 auto; background: #fff; padding-bottom: 104px; }
+  header { padding: 8px 0; }
+  header img { width: 78px; margin: 0 auto; }
+  #pics { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  #pics figure { flex: 0 0 88%; margin: 0; padding-right: 4px; scroll-snap-align: start; position: relative; }
+  #pics img { aspect-ratio: 1 / .86; object-fit: cover; background: #eef0f4; }
+  #pics figcaption { position: absolute; left: 10px; bottom: 10px; background: #fffffff0; padding: 2px 10px; border-radius: 6px; font-size: 14px; }
+  section { padding: 28px 18px 0; }
+  #ring { padding-top: 12px; }
+  h1, h2 { font-family: Priyati, "Sukhumvit Set", "Noto Sans Thai", serif; font-weight: 400; color: var(--navy); margin: 0; line-height: 1.25; }
+  h1 { font-size: 29px; }
+  h2 { font-size: 23px; margin-bottom: 12px; }
+  p { margin: 0; }
+  .sub { color: var(--sub); font-size: 15px; }
+  #prices { display: flex; gap: 8px; margin: 10px 0; }
+  #prices div { flex: 1; display: flex; justify-content: space-between; align-items: center; background: #eef2fa; border-radius: 10px; padding: 8px 14px; }
+  #prices dd { margin: 0; font-size: 21px; font-weight: 700; }
+  .bar { position: fixed; bottom: 0; left: 0; right: 0; max-width: 460px; margin: 0 auto; background: #fff; padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -1px 0 #dfe3eb; z-index: 2; }
+  a.go { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: var(--line); color: #fff; font-size: 19px; font-weight: 700; text-decoration: none; }
   a.go:active { opacity: .85; }
-  .help {
-    margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--soft);
-    font-size: 14px; color: var(--sub); text-align: left;
-  }
-  .help b { color: var(--ink); }
-  .help p { margin: 0 0 8px; }
-  .help p:last-child { margin-bottom: 0; }
-  /* QR only on a computer-wide screen; a phone cannot scan its own screen */
-  #qr-wrap { display: none; text-align: center; margin: 10px 0; }
+  #reviews { display: grid; gap: 14px; }
+  .rev { display: grid; grid-template-columns: 42% 1fr; gap: 14px; align-items: center; }
+  .rev img, .two img, .oth img { border-radius: 10px; }
+  .rev small { color: var(--sub); font-size: 13px; }
+  .two, .oth { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .navy { background: var(--navy); color: #fff; margin-top: 32px; padding-bottom: 26px; }
+  .navy h2 { color: #fff; }
+  .navy > div { padding: 22px 18px 0; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  li b, li span { display: block; }
+  li span { font-size: 15px; color: var(--sub); }
+  .navy li { padding: 10px 0; border-top: 1px solid #ffffff38; }
+  .navy li:first-child { border: 0; }
+  .navy li span { color: #d9e1f0; }
+  .gift { border-radius: 12px; margin-bottom: 12px; }
+  ol { counter-reset: n; }
+  ol li { counter-increment: n; padding: 9px 0 9px 38px; position: relative; }
+  ol li::before { content: counter(n); position: absolute; left: 0; top: 7px; font: 24px/1.2 Priyati, serif; color: var(--navy); }
+  .oth { gap: 14px 8px; margin-bottom: 12px; }
+  .oth figure { margin: 0; }
+  .oth figcaption { font-size: 15px; padding-top: 4px; }
+  .help { margin: 28px 18px 0; padding: 14px 16px; border-radius: 12px; background: #f2f4f8; font-size: 14px; }
+  .help p + p { margin-top: 8px; }
+  #qr-wrap { display: none; margin: 10px 0; }
   @media (min-width: 768px) { #qr-wrap { display: block; } }
   #qr { width: 200px; height: 200px; margin: 4px auto 0; }
   #qr svg { width: 100%; height: 100%; display: block; }
-  button {
-    margin-left: 8px; padding: 2px 12px; border: 1px solid #c9c8ce; border-radius: 8px;
-    background: #fff; color: var(--ink); font: inherit; font-size: 13px;
-  }
-  h2 { font-size: 17px; margin: 32px 0 12px; }
-  .rings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .rings figure { margin: 0; padding: 8px 6px; border: 1px solid var(--rule); border-radius: 12px; }
-  .rings img { width: 100%; height: auto; display: block; }
-  .rings figcaption { font-size: 13px; margin-top: 4px; }
-  .note { font-size: 12px; color: var(--sub); margin: 8px 0 0; }
-  dl.facts { text-align: left; margin: 0; border-top: 1px solid var(--rule); }
-  dl.facts div { display: flex; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--rule); font-size: 15px; }
-  dl.facts dt { flex: 0 0 84px; color: var(--sub); }
-  dl.facts dd { margin: 0; }
-  footer { margin-top: 32px; font-size: 13px; color: var(--sub); }
+  button { margin-left: 8px; min-height: 36px; padding: 2px 14px; border: 1px solid #b9c0ce; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
+  footer { padding: 22px 18px 0; font-size: 13px; color: var(--sub); text-align: center; }
   footer a { color: var(--sub); }
+  [hidden] { display: none !important; }
 </style>
 <script src="config.js"></script>
 <script src="qrcode.js"></script>
@@ -58,44 +70,66 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="logo.png" width="360" height="217" alt="MIORA">
-  <p class="lead">สอบถามรูปจริงและราคาได้ทาง LINE ค่ะ</p>
-  <a id="go" class="go" href="https://line.me/R/oaMessage/%40miora.official/">สอบถามทาง LINE</a>
+  <header><img src="logo.png" width="360" height="217" alt="MIORA"></header>
+  <div id="pics" tabindex="0"></div>
+
+  <section id="ring">
+    <h1 id="name">MIORA</h1>
+    <p class="sub" id="sub"></p>
+    <dl id="prices"></dl>
+    <p>ส่งฟรี · ใบเซอร์ GRA ทุกวง · รับประกัน 1 ปี</p>
+  </section>
+
+  <section id="customers" hidden>
+    <h2>ภาพจากลูกค้าของเรา</h2>
+    <div id="reviews"></div>
+  </section>
+
+  <div class="navy">
+    <img src="img/lp/gra.jpg" width="860" height="480" alt="ใบเซอร์ GRA" loading="lazy">
+    <div>
+      <h2>มั่นใจได้ก่อนสั่ง</h2>
+      <ul>
+        <li><b>โมอิสซาไนต์แท้ พร้อมใบเซอร์ GRA</b><span>น้ำ 100 (D) · VVS1 · ไม่ใช่เพชรธรรมชาติ</span></li>
+        <li><b>ตัวเรือนเงินแท้ 925</b><span>มีสลัก 925 ที่ตัวแหวน ชุบทองคำขาว</span></li>
+        <li><b>ใส่ไม่พอดี เปลี่ยนไซซ์ได้</b><span>ครั้งแรกไม่มีค่าเปลี่ยน ลูกค้าออกเฉพาะค่าส่งกลับ แจ้งภายใน 3 วันหลังได้รับ และยังไม่ได้ใช้งาน</span></li>
+        <li><b>เห็นของก่อนส่ง</b><span>ส่งวิดีโอตอนแพ็กและเลขพัสดุให้ทาง LINE</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <img class="gift" src="img/lp/box.jpg" width="860" height="860" alt="" loading="lazy">
+    <h2>พร้อมเป็นของขวัญ</h2>
+    <p>กล่องไฟ LED ใบเซอร์ GRA การ์ดรับประกัน และห่อของขวัญฟรี</p>
+  </section>
+
+  <section>
+    <h2>สั่งซื้อทาง LINE</h2>
+    <ol>
+      <li><b>บอกแบบและไซซ์</b><span>ไม่รู้ไซซ์ก็ทักได้ มีวิธีวัดให้</span></li>
+      <li><b>โอนผ่าน PromptPay</b><span>เช็กชื่อบัญชีก่อนโอนได้</span></li>
+      <li><b>รอรับที่บ้าน</b><span>ไซซ์ที่มีของ ส่งวันเดียวกันหรือวันถัดไป</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>แบบอื่นของ MIORA</h2>
+    <div class="oth" id="others"></div>
+    <p class="sub">ทั้งหมด 10 แบบ 1,790–3,490.-</p>
+  </section>
 
   <div class="help">
     <p><b>ถ้า LINE ไม่เปิด</b> แตะ ⋯ ที่มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์" จากนั้นกดปุ่มอีกครั้ง</p>
-    <div id="qr-wrap">
-      หรือสแกน QR โค้ดนี้
-      <div id="qr"></div>
-    </div>
-    <p>หรือค้นหาไอดีนี้ใน LINE<br>
-      LINE ID: <b id="line-id">@miora.official</b><button id="copy" type="button" data-done="คัดลอกแล้ว">คัดลอก</button></p>
+    <div id="qr-wrap">หรือสแกน QR โค้ดนี้<div id="qr"></div></div>
+    <p>หรือค้นหาไอดีนี้ใน LINE<br><b id="line-id">@miora.official</b><button id="copy" type="button" data-done="คัดลอกแล้ว">คัดลอก</button></p>
   </div>
-
-  <h2>แหวนของ MIORA</h2>
-  <div class="rings">
-    <figure><img src="img/aura.jpg" width="300" height="208" alt="MIORA AURA" loading="lazy"><figcaption>MIORA AURA</figcaption></figure>
-    <figure><img src="img/yes.jpg" width="300" height="208" alt="MIORA YES" loading="lazy"><figcaption>MIORA YES</figcaption></figure>
-    <figure><img src="img/timeless.jpg" width="300" height="208" alt="MIORA TIMELESS" loading="lazy"><figcaption>MIORA TIMELESS</figcaption></figure>
-    <figure><img src="img/frameme.jpg" width="300" height="208" alt="MIORA FRAME ME" loading="lazy"><figcaption>MIORA FRAME ME</figcaption></figure>
-  </div>
-  <p class="note">ภาพตัวอย่างสินค้า ขอดูรูปจริงได้ทาง LINE ค่ะ</p>
-
-  <h2>รายละเอียดสินค้า</h2>
-  <dl class="facts">
-    <div><dt>ราคา</dt><dd>1,790 – 2,990 บาท (ราว 1/50 ของเพชร)</dd></div>
-    <div><dt>หิน</dt><dd>โมอิสซาไนต์ (Moissanite) · ประกายไฟมากกว่าเพชร 2 เท่า · ความแข็ง 9.25 รองจากเพชร</dd></div>
-    <div><dt>คุณภาพ</dt><dd>น้ำ 100 (D) · VVS1 · ใบเซอร์ GRA ทุกวง</dd></div>
-    <div><dt>ตัวเรือน</dt><dd>เงินแท้ S925 (มีสลัก 925) ชุบทองคำขาว</dd></div>
-    <div><dt>ไซซ์</dt><dd>US4–7 มีสต็อก · US8 พรีออเดอร์ · เปลี่ยนไซซ์ได้ (แจ้งภายใน 3 วันหลังรับสินค้า)</dd></div>
-    <div><dt>ในกล่อง</dt><dd>กล่องไฟ LED · ใบเซอร์ GRA · การ์ดรับประกัน 1 ปี · ห่อของขวัญฟรี</dd></div>
-    <div><dt>ชำระ/ส่ง</dt><dd>PromptPay · ส่ง Flash พร้อมเลขพัสดุและวิดีโอแพ็กของ</dd></div>
-  </dl>
 
   <footer>
-    <a href="privacy.html">นโยบายความเป็นส่วนตัว</a><br>
-    © MIORA
+    <a href="https://www.instagram.com/miora.co.th/">Instagram @miora.co.th</a> · <a href="privacy.html">นโยบายความเป็นส่วนตัว</a><br>© MIORA
   </footer>
 </main>
+<div class="bar"><a id="go" class="go" href="https://line.me/R/oaMessage/%40miora.official/">สั่งซื้อ / สอบถามทาง LINE</a></div>
+<script src="page.js"></script>
 </body>
 </html>

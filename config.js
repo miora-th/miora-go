@@ -17,6 +17,10 @@ window.MIORA_CONFIG = {
   messages: {
   },
 
+  // Customer photos the owner may show (each customer agreed). [] = no section.
+  // Names: r_marq, r_oval, r_time, r_opera (see page.js).
+  customerPhotos: [],
+
   // Wait before opening LINE so the pixel event can leave the page (ms).
   openDelayMs: 300,
 };

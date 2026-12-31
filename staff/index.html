@@ -112,6 +112,7 @@ textarea:focus{border-color:var(--blue);outline:0}
 .paid.bad{border-color:var(--red)}.paid.hold{border-color:#d99a1c}
 .paid .n{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
 .paid .n b{font-size:22px}.paid .n span{color:var(--grey);font-size:13px;flex:none}
+.payw{margin:0 12px 10px;background:#fff;border-left:6px solid #d99a1c;border-radius:14px}.payw .paid{width:100%;margin:0;border-left:0}.again{padding:0 14px 12px}.again .go{margin:0}.again small{display:block;margin-top:6px;color:var(--grey)}
 .paid .who{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .paid .d{display:block;font-size:13.5px;color:#475467;white-space:pre-line}
 .new{background:var(--red);color:#fff!important;border-radius:10px;padding:1px 8px;font-weight:700;margin-left:8px;font-size:12px!important}
@@ -229,9 +230,21 @@ function payCard(p, seen) {
   const L = String(p.text).split('\n'), warn = L[0].startsWith('⚠'), bad = /⚠/.test(p.text), hold = L[0].startsWith('⏳');
   // The first two lines are the sum and the name again; the bank line stands once above the list.
   const more = L.slice(warn ? 1 : 2).filter((l) => !/^(สลิปจริง · |เช็กแอปธนาคาร)/.test(l));
-  return el('button.paid' + (bad ? '.bad' : hold ? '.hold' : ''), { onclick: () => openOne(p.id) },
+  const card = el('button.paid' + (bad ? '.bad' : hold ? '.hold' : ''), { onclick: () => openOne(p.id) },
     el('span.n', {}, el('b', {}, p.amount ? p.amount.toLocaleString('en-US') + two(' บาท', 'バーツ') : warn ? two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認') : two('⏳ รอข้อมูลธนาคาร', '⏳ 銀行の記録待ち')), el('span', {}, when(p.at), p.at > seen ? el('span.new', {}, two('ใหม่', '新着')) : null)),
     el('span.who', {}, san(p.name)), p.amount && warn ? el('span.d', {}, two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認')) : null, more.length ? el('span.d', {}, payLines(more.join('\n'))) : null);
+  return hold ? el('div.payw', {}, card, payAgain(p)) : card;
+}
+/** "Check again" on a slip that waits for the bank's record (ZEN 12/31). The program also does it by itself every 10 minutes. */
+function payAgain(p) {
+  const k = p.id + p.at, now = (S.again = S.again || {})[k] || {};
+  const press = async () => {
+    S.again[k] = { on: true }; drawList();
+    const r = await api('recheck', { id: p.id, at: p.at });
+    S.again[k] = { say: !r.ok ? why(r) : r.state === 'busy' ? two('เพิ่งตรวจไปค่ะ รออีก 1 นาทีนะคะ', 'さっき照合したばかりです。1分ほど待ってから押してください') : r.state === 'wait' ? two('ข้อมูลธนาคารยังไม่ขึ้นค่ะ', 'まだ銀行の記録が出ていません') : two('ตรวจแล้วค่ะ', '照合できました') };
+    if (S.view === 'list') drawList(); if (r.ok) refresh();
+  };
+  return el('div.again', {}, el('button.go', { disabled: !!now.on, onclick: press }, now.on ? two('กำลังตรวจ…', '照合中…') : two('ตรวจอีกครั้ง', 'もう一度照合')), el('small', { role: 'status' }, now.say || two('ระบบตรวจให้เองเป็นระยะด้วยค่ะ', 'ボタンを押さなくても、自動で照合します')));
 }
 function payList() {
   const seen = S.paySeen === undefined ? (S.paySeen = paySeen()) : S.paySeen, all = S.pays || [];

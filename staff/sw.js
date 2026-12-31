@@ -1,6 +1,6 @@
 // MIORA staff app: shows the notification and opens the right customer. The page itself (no customer data in it) is kept,
 // so that the app opens at once; a newer version is fetched behind it.
-const SHELL = 'miora-shell-2', FILES = ['./', 'config.js', 'auto.js', 'manifest.webmanifest', 'icon-180.png'];
+const SHELL = 'miora-shell-3', FILES = ['./', 'config.js', 'auto.js', 'manifest.webmanifest', 'icon-180.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then((c) => Promise.all(FILES.map((f) => fetch(f, { cache: 'no-cache' }).then((r) => r.ok && c.put(f, r)).catch(() => {}))))); });
 self.addEventListener('activate', (e) => e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('miora-shell') && k !== SHELL).map((k) => caches.delete(k))))])));
 self.addEventListener('fetch', (e) => {

@@ -113,6 +113,8 @@ textarea:focus{border-color:var(--blue);outline:0}
 .paid .n{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
 .paid .n b{font-size:22px}.paid .n span{color:var(--grey);font-size:13px;flex:none}
 .payw{margin:0 12px 10px;background:#fff;border-left:6px solid #d99a1c;border-radius:14px}.payw .paid{width:100%;margin:0;border-left:0}.again{padding:0 14px 12px}.again .go{margin:0}.again small{display:block;margin-top:6px;color:var(--grey)}
+.payw.bad{border-color:var(--red)}.payw.ok{border-color:var(--green)}.kinds{padding:0 14px 12px}.kinds small{display:block;margin-bottom:6px;color:var(--grey)}.kinds>b{display:block;margin-bottom:8px}.kinds .to{color:var(--red)}.kinds .did{color:var(--green)}
+.k4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k4 button,.k1 button{background:#eef3fc;border:1px solid #c9d8f0;border-radius:12px;min-height:46px;padding:8px 10px;font-weight:700;font-size:15px}.k1{display:flex;gap:10px;align-items:center;justify-content:space-between}.kinds .redo{background:none;border:0;color:var(--blue);font-weight:400;font-size:14px;flex:none}.kinds button:disabled{opacity:.5}
 .paid .who{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .paid .d{display:block;font-size:13.5px;color:#475467;white-space:pre-line}
 .new{background:var(--red);color:#fff!important;border-radius:10px;padding:1px 8px;font-weight:700;margin-left:8px;font-size:12px!important}
@@ -227,13 +229,32 @@ function person(p) {
 /** The newest payment this phone has shown: later ones are new. */
 const paySeen = () => Number(store.get('pay') || 0);
 function payCard(p, seen) {
-  const L = String(p.text).split('\n'), warn = L[0].startsWith('⚠'), bad = /⚠/.test(p.text), hold = L[0].startsWith('⏳');
+  // A sum other than the order's: "what was it for?" (ZEN 12/31). Chosen = settled, except a refund that is still to be made.
+  const odd = ODD.test(p.text), ok = odd && payOk(p), L = String(p.text).split('\n').filter((l) => !(ok && ODD.test(l))), warn = L[0].startsWith('⚠'), bad = L.some((l) => /⚠/.test(l)), hold = L[0].startsWith('⏳');
   // The first two lines are the sum and the name again; the bank line stands once above the list.
   const more = L.slice(warn ? 1 : 2).filter((l) => !/^(สลิปจริง · |เช็กแอปธนาคาร)/.test(l));
   const card = el('button.paid' + (bad ? '.bad' : hold ? '.hold' : ''), { onclick: () => openOne(p.id) },
-    el('span.n', {}, el('b', {}, p.amount ? p.amount.toLocaleString('en-US') + two(' บาท', 'バーツ') : warn ? two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認') : two('⏳ รอข้อมูลธนาคาร', '⏳ 銀行の記録待ち')), el('span', {}, when(p.at), p.at > seen ? el('span.new', {}, two('ใหม่', '新着')) : null)),
+    el('span.n', {}, el('b', {}, p.amount ? p.amount.toLocaleString('en-US') + two(' บาท', 'バーツ') : warn ? two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認') : two('⏳ รอข้อมูลธนาคาร', '⏳ 銀行の記録待ち')), el('span', {}, when(p.at), p.at > seen && !ok ? el('span.new', {}, two('ใหม่', '新着')) : null)),
     el('span.who', {}, san(p.name)), p.amount && warn ? el('span.d', {}, two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認')) : null, more.length ? el('span.d', {}, payLines(more.join('\n'))) : null);
-  return hold ? el('div.payw', {}, card, payAgain(p)) : card;
+  return hold ? el('div.payw', {}, card, payAgain(p)) : odd ? el('div.payw' + (bad ? '.bad' : '.ok'), {}, card, payAsk(p)) : card;
+}
+const ODD = /⚠️ ยอดไม่ตรง/, payOk = (p) => !!p.kind && p.kind !== 'refund';
+const KINDS = () => ({ grab: two('🛵 ค่าส่ง Grab', '🛵 Grab送料'), ring: two('💍 ค่าแหวน', '💍 指輪の代金'), refund: two('↩️ ต้องคืนเงิน', '↩️ 返金する'), other: two('อื่น ๆ', 'その他'), refunded: two('↩️ คืนเงินแล้ว', '↩️ 返金した') });
+/** The buttons under it. Only for the shop: the customer hears nothing and no money moves. */
+function payAsk(p) {
+  const k = p.id + p.at, now = (S.kind = S.kind || {})[k] || {}, T = KINDS();
+  const set = (kind) => async () => {
+    S.kind[k] = { on: true }; drawList();
+    const r = await api('paykind', { id: p.id, at: p.at, kind });
+    S.kind[k] = r.ok ? {} : { say: why(r) }; S.touch = Date.now();
+    if (r.ok) (S.pays || []).forEach((x) => { if (x.id === p.id && x.at === p.at) x.kind = kind; });
+    if (S.view === 'list') drawList(); if (r.ok) refresh();
+  };
+  const b = (kind, text) => el('button', { disabled: !!now.on, onclick: set(kind) }, text), redo = el('button.redo', { disabled: !!now.on, onclick: set('') }, two('เลือกใหม่', '選び直す'));
+  return el('div.kinds', {}, now.on ? el('small', { role: 'status' }, two('กำลังบันทึก…', '記録中…')) : now.say ? el('small', { role: 'alert' }, now.say) : null,
+    !p.kind ? [el('b', {}, two('เป็นเงินค่าอะไรคะ?', '何のお金ですか?')), el('div.k4', {}, ['grab', 'ring', 'refund', 'other'].map((x) => b(x, T[x])))]
+      : p.kind === 'refund' ? [el('b.to', {}, two('↩️ ต้องคืนเงิน (ยังไม่ได้คืน)', '↩️ 返金する(まだ)')), el('div.k1', {}, b('refunded', two('คืนเงินแล้ว', '返金した')), redo)]
+        : el('div.k1', {}, el('b.did', {}, '✅ ' + T[p.kind]), redo));
 }
 /** "Check again" on a slip that waits for the bank's record (ZEN 12/31). The program also does it by itself every 10 minutes. */
 function payAgain(p) {
@@ -254,7 +275,7 @@ function payList() {
 }
 function drawList() {
   const L = S.list, need = waiting(), later = L.filter((p) => p.state === 'later'), rest = L.filter((p) => !p.state), all = S.tab === 'all', old = document.querySelector('main.list'), at = old ? old.scrollTop : 0;
-  const tab = (id, text, red) => el('button' + (S.tab === id ? '.on' + (red ? '.r' : '') : ''), { onclick: () => { if (S.tab !== id) S.paySeen = undefined; S.tab = id; drawList(); } }, text), paid = S.tab === 'pay', news = (S.pays || []).filter((p) => p.at > paySeen()).length;
+  const tab = (id, text, red) => el('button' + (S.tab === id ? '.on' + (red ? '.r' : '') : ''), { onclick: () => { if (S.tab !== id) S.paySeen = undefined; S.tab = id; drawList(); } }, text), paid = S.tab === 'pay', news = (S.pays || []).filter((p) => p.at > paySeen() && !payOk(p)).length;
   const main = el('main.list', {}, S.push === false && canPush() ? el('div.bar', {}, el('b', {}, two('เปิดแจ้งเตือน', '通知をオンにする')), el('small', {}, two('เมื่อมีคำถามใหม่ มือถือจะเด้งเตือน', '新しい質問が来たら、スマホに知らせます')), el('button.go', { onclick: pushOn }, two('เปิด', 'オンにする'))) : null,
     S.err ? el('div.warn', { style: 'margin:10px 12px', role: 'alert' }, S.err) : null,
     el('div.tabs', {}, tab('need', two('รอตอบ ', '返事が必要 ') + need.length, need.length), tab('all', two('ทั้งหมด', 'すべて')), tab('pay', [two('💰 ยอดโอน', '💰 入金'), news && !paid ? el('span.new', {}, news) : null])),

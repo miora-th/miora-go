@@ -167,7 +167,7 @@ nav button{position:relative;display:grid;justify-items:center;align-content:cen
 nav .on{color:var(--navy);font-weight:700}
 nav svg.ic{width:25px;height:25px}
 nav i{position:absolute;top:5px;left:calc(50% + 6px);min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font:700 12px/19px -apple-system,sans-serif;text-align:center;padding:0 5px}
-.seg{display:flex;gap:22px;padding:0 20px;border-bottom:1px solid var(--line);margin-bottom:4px;position:sticky;top:0;background:#fff;z-index:2}
+.seg{display:flex;gap:clamp(12px,4.6vw,22px);overflow-x:auto;scrollbar-width:none;padding:0 20px;border-bottom:1px solid var(--line);margin-bottom:4px;position:sticky;top:0;background:#fff;z-index:2}
 .seg button{min-height:46px;color:var(--grey);font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
 .seg .on{color:var(--navy);border-color:var(--navy)}
 .seg em{font-style:normal;margin-left:6px;font-size:14px}
@@ -840,9 +840,9 @@ function ordersOf(name) {
   return S.shop.orders.filter((o) => o.st !== 'cancelled' && nameKey(o.name) === k);
 }
 const chatOf = (o) => { const k = nameKey(o.name), l = (S.list || []).filter((p) => nameKey(p.name) === k); return l.length === 1 ? l[0] : null; };
-const ORDER = { ship: 'pending_shipment', wait: 'pending_payment', sent: 'shipped' };
+const ORDER = { ship: 'pending_shipment', wait: 'pending_payment', sent: 'shipped', gone: 'cancelled' };
 const waits = (o) => o.items.some((i) => i.wait);
-const stText = (o) => ({ pending_shipment: waits(o) ? two('โอนแล้ว · รอแหวนเข้า', '入金済み・指輪の入荷待ち') : two('โอนแล้ว · รอส่ง', '入金済み・発送待ち'), pending_payment: two('รอโอน', '入金待ち'), shipped: two('ส่งแล้ว', '発送済み') + (o.track ? ' ' + o.track : ''), cancelled: two('ยกเลิกแล้ว', 'キャンセル') })[o.st] || '';
+const stText = (o) => ({ pending_shipment: waits(o) ? two('โอนแล้ว · รอแหวนเข้า', '入金済み・指輪の入荷待ち') : two('โอนแล้ว · รอส่ง', '入金済み・発送待ち'), pending_payment: two('รอโอน', '入金待ち'), shipped: two('ส่งแล้ว', '発送済み') + (o.track ? ' ' + o.track : ''), cancelled: two('ยกเลิกแล้ว', '取り消し済み') })[o.st] || '';
 
 /* ---- pieces ---- */
 function toast(t) { document.querySelectorAll('.toast').forEach((n) => n.remove()); const n = el('div.toast', { role: 'status' }, t); document.body.append(n); setTimeout(() => n.remove(), 2600); }
@@ -925,14 +925,14 @@ function pPay() {
 /* ---- orders ---- */
 function pOrder() {
   if (!S.shop) return loading();
-  const all = S.shop.orders, of = (k) => all.filter((o) => o.st === ORDER[k]); if (S.ord === 'wait' && !of('wait').length) S.ord = 'ship'; const L = of(S.ord), q = nameKey(S.find);
+  const all = S.shop.orders, of = (k) => all.filter((o) => o.st === ORDER[k]); if ((S.ord === 'wait' || S.ord === 'gone') && !of(S.ord).length) S.ord = 'ship'; const L = of(S.ord), q = nameKey(S.find);
   if (S.ord === 'ship') L.sort((a, b) => waits(a) - waits(b) || (Date.parse(a.paid || a.at) - Date.parse(b.paid || b.at)));
   const body = el('div'), fill = () => { const k = nameKey(S.find), l = S.ord === 'sent' && k ? L.filter((o) => nameKey(o.name).includes(k) || o.track.toLowerCase().includes(k) || o.no.includes(k)) : L; body.replaceChildren(...(l.length ? l.slice(0, 80).map(orderCard) : [el('div.empty', {}, two('ไม่มีรายการค่ะ', 'ここには何もありません'))])); };
   fill();
-  return [seg('ord', [['ship', two('ต้องส่ง', '発送する'), of('ship').length], ...(of('wait').length ? [['wait', two('รอโอน', '入金待ち'), of('wait').length]] : []), ['sent', two('ส่งแล้ว', '発送済み'), of('sent').length]]),
+  return [seg('ord', [['ship', two('ต้องส่ง', '発送する'), of('ship').length], ...(of('wait').length ? [['wait', two('รอโอน', '入金待ち'), of('wait').length]] : []), ['sent', two('ส่งแล้ว', '発送済み'), of('sent').length], ...(of('gone').length ? [['gone', two('ยกเลิก', '取り消し'), of('gone').length]] : [])]),
     S.ord === 'ship' ? pickBar(L) : null, S.ord === 'sent' && L.length > 6 ? el('label.fld', { style: 'margin:12px 16px 0' }, el('input', { type: 'search', value: S.find || '', placeholder: two('ค้นหาชื่อ / เลขพัสดุ', '名前・追跡番号でさがす'), 'aria-label': two('ค้นหา', 'さがす'), oninput: (e) => { S.find = e.target.value; fill(); } })) : null, body];
 }
-const tags = (o) => [o.gift ? el('span.tag.n', {}, two('ของขวัญ', 'ギフト')) : null, waits(o) && o.st !== 'shipped' ? el('span.tag.y', {}, two('รอแหวนเข้า', '入荷待ち')) : null, !o.place && o.st !== 'shipped' ? el('span.tag.r', {}, two('ไม่มีที่อยู่', '住所なし')) : null, o.naddr ? el('span.tag.y', {}, two('มีที่อยู่ใหม่', '新しい住所')) : null, o.late ? el('span.tag.y', {}, two('เกินเวลาโอน', '入金が遅れています')) : null].filter(Boolean);
+const tags = (o) => o.st === ORDER.gone ? [el('span.tag.n', {}, two('ยกเลิกแล้ว', '取り消し済み'))] : [o.gift ? el('span.tag.n', {}, two('ของขวัญ', 'ギフト')) : null, waits(o) && o.st !== 'shipped' ? el('span.tag.y', {}, two('รอแหวนเข้า', '入荷待ち')) : null, !o.place && o.st !== 'shipped' ? el('span.tag.r', {}, two('ไม่มีที่อยู่', '住所なし')) : null, o.naddr ? el('span.tag.y', {}, two('มีที่อยู่ใหม่', '新しい住所')) : null, o.late ? el('span.tag.y', {}, two('เกินเวลาโอน', '入金が遅れています')) : null].filter(Boolean);
 function orderCard(o) {
   const a = o.items[0] || {}, t = tags(o);
   return el('div.ord', {}, el('button.hd', { onclick: () => orderSheet(o.no) }, itRing(a), el('span.m', {}, el('span.brand.rn', {}, itName(a)), el('b', {}, itWhat(a)), o.items.slice(1).map((i) => el('span.more1', {}, '＋ ' + itName(i) + ' ' + itWhat(i))),
@@ -945,8 +945,8 @@ function paidSheet(o) {
 }
 const addrText = (d) => [d.who, d.phone, d.address].filter(Boolean).join('\n');
 /** One order with its address. The address is asked for only here and is never kept on the phone. */
-function orderSheet(no) {
-  let d = null, bad = '', edit = null, kill = false;
+function orderSheet(no, drop) {
+  let d = null, bad = '', edit = null, kill = !!drop;
   const o = () => S.shop.orders.find((x) => x.no === no);
   const load = async () => { const r = await shop('order', { no }); if (r.gone) return; if (r.ok) d = r.order; else bad = r.say; s.paint(); };
   const s = sheet((s) => {
@@ -961,10 +961,10 @@ function orderSheet(no) {
       el('div.kv', {}, el('div', {}, el('span', {}, two('ยอด', '金額')), el('b', {}, B(x.sum) + (d && d.off ? two(' (ลด ', '（値引き ') + B(d.off) + two(')', '）') : ''))), d ? [el('div', {}, el('span', {}, two('ส่งถึง', '送り先')), el('b', {}, addrText(d) || two('ยังไม่มีที่อยู่', 'まだありません'))), d.note ? el('div', {}, el('span', {}, two('โน้ต', 'メモ')), el('b', {}, d.note)) : null, x.st === ORDER.ship && d.eta && waits(x) ? el('div', {}, el('span', {}, two('คาดว่าเข้า', '入荷の目安')), el('b', {}, d.eta.slice(5).replace('-', '/'))) : null] : bad ? el('div', {}, el('b', {}, bad)) : el('div', {}, el('span', {}, el('span.spin.s', { style: 'border-color:#cdd7e6;border-top-color:var(--navy)' }), two('กำลังโหลดที่อยู่', '住所を読み込んでいます')))),
       x.track ? track(x) : null,
       d && d.naddr ? el('div.warn', {}, el('b', {}, two('ลูกค้าส่งที่อยู่ใหม่มา', 'お客様から新しい住所が届きました')), el('div', { style: 'white-space:pre-line;margin:6px 0 10px' }, addrText(d.naddr)), el('button.go', { disabled: !!s.busy, onclick: () => s.run('addr_use', { no }, done(two('เปลี่ยนที่อยู่แล้วค่ะ', 'この住所にしました'))) }, two('ใช้ที่อยู่นี้', 'この住所にする')), el('button.go.light', { disabled: !!s.busy, onclick: () => s.run('addr_keep', { no }, done(two('ใช้ที่อยู่เดิมค่ะ', '今の住所のままにしました'))) }, addrText(d) ? two('ใช้ที่อยู่เดิม', '今の住所のままにする') : two('ไม่ใช่ออเดอร์นี้', 'この注文の住所ではない'))) : null, s.err ? el('div.warn', { role: 'alert' }, s.err) : null,
-      kill ? [el('div.warn', { role: 'alert' }, two('ยกเลิกออเดอร์นี้ไหมคะ? แหวนจะกลับเข้าสต็อก', 'この注文をキャンセルしますか？ 指輪は在庫に戻ります。元には戻せません。')), el('button.go.red', { disabled: !!s.busy, onclick: () => s.run('cancel', { no }, done(two('ยกเลิกแล้วค่ะ', 'キャンセルしました'))) }, s.busy === 'cancel' ? el('span.spin.s') : null, two('ใช่ ยกเลิก', 'はい、キャンセルする')), el('button.go.light', { onclick: () => { kill = false; s.paint(); } }, two('ไม่', 'やめる'))]
+      kill ? [el('div.warn', { role: 'alert' }, two('ยกเลิกออเดอร์นี้ไหมคะ? แหวนจะกลับเข้าสต็อก', 'この注文を取り消しますか？ 指輪は在庫に戻ります。元には戻せません。')), el('button.go.red', { disabled: !!s.busy, onclick: () => s.run('cancel', { no }, done(two('ยกเลิกแล้วค่ะ', '取り消しました'))) }, s.busy === 'cancel' ? el('span.spin.s') : null, two('ใช่ ยกเลิก', 'はい、取り消す')), el('button.go.light', { onclick: () => { kill = false; s.paint(); } }, two('ไม่', 'やめる'))]
         : [x.st === ORDER.ship && !S.shop.ems && !x.ems ? el('button.go', { onclick: () => { s.close(); shipSheet(no, d); } }, ico('truck'), two('ส่งแล้ว ใส่เลขพัสดุ', '発送した（番号を入れる）')) : x.st === ORDER.ship ? [el('button.go', { onclick: () => { s.close(); emsSheet(no, d); } }, ico('truck'), x.ems ? two('ดูใบปะหน้า', '送り状を見る') : two('ส่งพัสดุ', '発送を頼む')), x.ems ? null : el('button.go.light', { onclick: () => { s.close(); shipSheet(no, d); } }, two('ส่งทางอื่น (Grab / ส่งเอง)', 'ほかの方法で発送した（Grab・手渡し）'))] : x.st === ORDER.wait ? el('button.go', { onclick: () => { s.close(); paidSheet(x); } }, ico('pay'), two('โอนแล้ว', '入金を確認した')) : null,
           d && d.address ? el('button.go.light', { onclick: () => copyText(addrText(d)) }, two('คัดลอกที่อยู่', '住所をコピー')) : null, c && !(S.view === 'one' && S.one && S.one.person === c.id) ? el('button.go.light', { onclick: () => { s.close(); openOne(c.id); } }, ico('talk'), two('ดูแชท', '会話を見る')) : null,
-          d && x.st !== 'cancelled' ? el('button.go.light', { onclick: () => { edit = { ...d, items: d.items.map((i) => ({ ...i })) }; s.paint(); } }, two('แก้ไข', '直す')) : null, open ? el('button.go.red', { onclick: () => { kill = true; s.paint(); } }, two('ยกเลิกออเดอร์', 'キャンセル')) : null]];
+          d && x.st !== 'cancelled' ? el('button.go.light', { onclick: () => { edit = { ...d, items: d.items.map((i) => ({ ...i })) }; s.paint(); } }, two('แก้ไข', '直す')) : null, open ? el('button.go.red', { onclick: () => { kill = true; s.paint(); } }, two('ยกเลิกออเดอร์', '注文を取り消す')) : null]];
   });
   load();
 }
@@ -1020,11 +1020,12 @@ function emsSheet(no, had) {
   const quote = async () => { const a = all && f && (all[f.zip] || [])[f.area], n = ++ask; fees = {}; if (!a) return; await Promise.all(Object.keys(CAR()).map(async (k) => { const r = await shop('ems_price', { kind: k, to: [a[0], a[1], a[2], f.zip] }); if (n === ask && !r.gone) { fees[k] = r.ok ? r : { bad: r.say }; s.paint(); } })); };
   const s = sheet((s) => {
     const x = o(); if (!x) return [s.head('')];
+    if (s.off) return [s.head(two('ยกเลิกเลขพัสดุแล้ว', '番号を取り消しました')), el('small', {}, two('ออเดอร์ยังอยู่ในหน้า “ต้องส่ง” ถ้าจะส่งอีกครั้ง ออกเลขใหม่ได้เลยค่ะ', '注文は「発送する」に残っています。送る時は、もう一度番号を出せます。')), el('button.go', { onclick: () => s.close() }, two('เก็บออเดอร์ไว้', '注文は残す')), el('button.go.red', { onclick: () => { s.close(); orderSheet(no, true); } }, two('ยกเลิกออเดอร์ด้วย', '注文も取り消す'))];
     if (x.ems) return [s.head(two('ใบปะหน้าพร้อมแล้ว', '送り状ができました')), el('div.ln', {}, itRing(x.items[0] || {}), el('span.m', {}, el('b', {}, san(x.name)), el('small', {}, x.items.map((i) => itName(i) + ' ' + itWhat(i)).join(' / ')))),
       el('div.bigno', {}, el('small', {}, CAR()[x.ems.kind].name + two(' · เลขพัสดุ', '・追跡番号')), el('b', {}, x.ems.track), el('button', { onclick: () => copyText(x.ems.track) }, two('คัดลอก', 'コピー'))),
       el('ol.steps', {}, el('li.ok', {}, two('ได้เลขพัสดุแล้ว', '番号が出た')), el('li', {}, two('พิมพ์ใบปะหน้า แปะที่กล่อง', '送り状を印刷して箱に貼る')), el('li' + (x.ems.pick ? '.ok' : ''), {}, two('เรียก' + CAR()[x.ems.kind].who + 'มารับ (รวมทุกกล่องครั้งเดียว)', '集荷を頼む（全部まとめて1回）')), el('li', {}, two('รับของแล้วจะเป็น “ส่งแล้ว” เอง', CAR()[x.ems.kind].who + 'が受け取ると、自動で「発送済み」になる'))),
       s.err && !s.undo ? el('div.warn', { role: 'alert' }, s.err) : null, el('button.go', { disabled: !pdf && !pdfBad, onclick: () => (pdf ? showPdf(pdf) : label()) }, pdf || pdfBad ? null : el('span.spin.s'), pdfBad ? two('โหลดใบปะหน้าอีกครั้ง', '送り状をもう一度読み込む') : two('เปิดใบปะหน้า (พิมพ์)', '送り状を開く（印刷する）')), x.ems.pick ? null : el('button.go.light', { onclick: () => { s.close(); pickSheet(S.shop.orders.filter((y) => y.ems && y.ems.kind === x.ems.kind && !y.ems.pick && y.st === ORDER.ship)); } }, ico('truck'), two('เรียกรถมารับ', '集荷を頼む')),
-      x.ems.gone ? null : s.undo ? [el('div.warn', {}, two('ยกเลิกเลขนี้ไหมคะ? เงินจะคืนเข้า iShip', 'この番号を取り消しますか？ 送料はiShipの残高に戻ります。')), s.err ? el('div.warn', { role: 'alert' }, two('ยังยกเลิกไม่ได้ ', 'まだ取り消せていません。') + s.err) : null, el('button.go.red', { disabled: !!s.busy, onclick: () => s.run('ems_cancel', { no }, () => { s.close(); toast(two('ยกเลิกแล้วค่ะ', '取り消しました')); }) }, s.busy === 'ems_cancel' ? el('span.spin.s') : null, s.busy === 'ems_cancel' ? two('กำลังยกเลิก', '取り消しています') : two('ใช่ ยกเลิก', 'はい、取り消す'))] : el('button.go.red', { onclick: () => { s.undo = true; s.paint(); } }, two('ยกเลิกเลขพัสดุ', '番号を取り消す'))];
+      x.ems.gone ? null : s.undo ? [el('div.warn', {}, two('ยกเลิกเลขนี้ไหมคะ? เงินจะคืนเข้า iShip', 'この番号を取り消しますか？ 送料はiShipの残高に戻ります。')), s.err ? el('div.warn', { role: 'alert' }, two('ยังยกเลิกไม่ได้ ', 'まだ取り消せていません。') + s.err) : null, el('button.go.red', { disabled: !!s.busy, onclick: () => s.run('ems_cancel', { no }, () => { s.off = true; s.paint(); }) }, s.busy === 'ems_cancel' ? el('span.spin.s') : null, s.busy === 'ems_cancel' ? two('กำลังยกเลิก', '取り消しています') : two('ใช่ ยกเลิก', 'はい、取り消す'))] : el('button.go.red', { onclick: () => { s.undo = true; s.paint(); } }, two('ยกเลิกเลขพัสดุ', '番号を取り消す'))];
     if (!d || !f) return [s.head(two('ส่งพัสดุ', '発送を頼む')), el('small', {}, el('span.spin.s', { style: 'border-color:#cdd7e6;border-top-color:var(--navy)' }), two('กำลังโหลดที่อยู่', '住所を読み込んでいます'))];
     const l = (all && all[f.zip]) || [], a = l[f.area], price = fees[kind], ok = a && f.who.trim() && /^0\d{8,9}$/.test(f.phone.replace(/\D/g, '')) && f.line.trim() && price && !price.bad;
     return [s.head(two('ส่งพัสดุ', '発送を頼む')), x.items.map((i) => el('div.ln', {}, itRing(i), el('span.m', {}, el('span.brand', {}, itName(i)), el('b', {}, itWhat(i)), i.wait ? el('small', { style: 'color:var(--amb)' }, two('⚠️ แหวนยังไม่เข้าในระบบ', '⚠️ まだ入荷の記録がありません')) : null))),

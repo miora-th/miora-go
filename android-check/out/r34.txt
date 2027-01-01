@@ -1,8 +1,0 @@
-android 14 versionName=113.0.5672.136
-webview_shell 
-720x1280 1.0 A04 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
-720x1600 1.0 A04 btn-ok tip-ok {"w":360,"h":675,"btn":589,"btnH":58,"tip":619,"pic":303,"side":0,"imgs":true,"btnTop":531.453125,"btnLeft":16,"bw":328}
-1080x2400 1.0 A04 btn-ok tip-ok {"w":412,"h":783,"btn":698,"btnH":58,"tip":727,"pic":412,"side":0,"imgs":true,"btnTop":639.6904907226562,"btnLeft":16,"bw":380.19049072265625}
-ui [["ดูรูปใส่จริง 1ct และ 2ct ทาง LINE","42","1960","1042","2115"],["ดูรูปใส่จริง 1ct และ 2ct ทาง LINE","181","2007","900","2068"],["LINE เปิดแล้ว กด “ส่ง” ได้เลย","42","2128","1042","2194"],["LINE ไม่เปิด? ค้นหา @miora.official","280","2209","800","2254"]]
-after tap topResumedActivity=ActivityRecord{910e0c u0 com.android.chrome/com.google.android.apps.chrome.Main t10}
-tabs ["https://miora-th.github.io/miora-go/test/?ad=A04","https://miora-th.github.io/miora-go/test/?ad=A04","https://miora-th.github.io/miora-go/test/?ad=A04"]

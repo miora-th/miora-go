@@ -1,8 +1,0 @@
-android 11 versionName=83.0.4103.106
-webview_shell 
-720x1280 1.0 A04 btn-ok TIP-CUT {"w":360,"h":464,"btn":445,"btnH":58,"tip":471,"pic":173,"side":0,"imgs":true,"btnTop":387,"btnLeft":16,"bw":328}
-720x1600 1.0 A04 btn-ok tip-ok {"w":360,"h":624,"btn":595,"btnH":58,"tip":624,"pic":310,"side":0,"imgs":true,"btnTop":537,"btnLeft":16,"bw":328}
-1080x2400 1.0 A04 btn-ok tip-ok {"w":412,"h":756,"btn":723,"btnH":58,"tip":752,"pic":420,"side":0,"imgs":true,"btnTop":665.0357055664062,"btnLeft":16,"bw":380.19049072265625}
-ui []
-after tap mResumedActivity: ActivityRecord{d6d9474 u0 com.android.chrome/com.google.android.apps.chrome.Main t11}
-tabs ["https://miora-th.github.io/miora-go/test/?ad=A04","https://miora-th.github.io/miora-go/test/?ad=A04","https://miora-th.github.io/miora-go/test/?ad=A04"]

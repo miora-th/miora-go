@@ -17,6 +17,10 @@ window.MIORA_CONFIG = {
   messages: {
   },
 
+  // Split test from 2027-01-01: share of phones that see the new one-screen page.
+  // 0 = everyone sees the old page, 1 = everyone sees the new page.
+  newPageShare: 0.5,
+
   // Wait before opening LINE so the pixel event can leave the page (ms).
   openDelayMs: 300,
 };

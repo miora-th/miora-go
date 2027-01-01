@@ -42,16 +42,69 @@
     };
   }
 
-  var api = { adCodeFrom: adCodeFrom, messageFor: messageFor, lineUrl: lineUrl, makeOpener: makeOpener };
+  // ------------------------------------------------------------- new page
+  /** What the one-screen page shows for each ad. `line` = its own LINE text. */
+  var TIMELESS = { name: 'TIMELESS', pic: 't2', two: true, prices: [['1ct', '2,190'], ['2ct', '2,990']] };
+  var MADAME = { name: 'Madame marquis', pic: 'm2', two: true, prices: [['1ct', '2,490'], ['2ct', '2,990']] };
+  var AURA = { name: 'AURA', pic: 'a3', two: true, prices: [['1ct', '2,490'], ['2ct', '2,990']], line: 'ขอดูรูป MIORA AURA' };
+  var ALL = { name: 'แหวน MIORA 10 แบบ', pic: 'all', two: false, prices: [['ราคา', '1,790–3,490']] };
+  function ringFor(code) {
+    return { A02: MADAME, A03: AURA, A04: TIMELESS, A05: MADAME }[code] || ALL;
+  }
+
+  /**
+   * Which page this phone sees: the one it saw before, else by chance.
+   * @param {string|null} saved 'new' | 'old' | null  @param {number} share 0..1
+   */
+  function pickPage(saved, share, rnd) {
+    if (!(share > 0)) return 'old';
+    if (share >= 1) return 'new';
+    return saved === 'new' || saved === 'old' ? saved : rnd < share ? 'new' : 'old';
+  }
+
+  var api = { adCodeFrom: adCodeFrom, messageFor: messageFor, lineUrl: lineUrl, makeOpener: makeOpener, ringFor: ringFor, pickPage: pickPage };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   // ---------------------------------------------------------------- browser
   var config = root.MIORA_CONFIG || {};
   var params = new URLSearchParams(root.location.search);
   var code = adCodeFrom(params.get('ad'));
-  var url = lineUrl(config.lineId, messageFor(code, config));
 
-  if (config.pixelId) {
+  // Split test: ?check=new / ?check=old shows one page for a look, without the pixel.
+  var store = { get: function (k) { try { return root.localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { root.localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+  var check = params.get('check');
+  var html = document.documentElement;
+  var inTest = html.getAttribute('data-ab') === '1' && root.screen.width < 768 && config.newPageShare > 0 && !check;
+  var page = check === 'new' || check === 'old' ? check
+    : inTest ? pickPage(store.get('mioraPage'), config.newPageShare, Math.random()) : 'old';
+  if (page === 'new') html.classList.add('new');
+  if (inTest) store.set('mioraPage', page);
+
+  var ring = ringFor(code);
+  var url = lineUrl(config.lineId, page === 'new' && ring.line || messageFor(code, config));
+
+  /** One count per phone: RelayOldView, RelayNewView, RelayOldTap, RelayNewTap. */
+  function count(what) {
+    if (!inTest || !root.fbq || store.get('mioraPage' + what)) return;
+    store.set('mioraPage' + what, '1');
+    root.fbq('trackCustom', (page === 'new' ? 'RelayNew' : 'RelayOld') + what);
+  }
+
+  root.MIORA_NEW_PAGE = function () {
+    if (page !== 'new') return;
+    var $ = function (id) { return document.getElementById(id); };
+    $('n-pic').className = ring.two ? 'pic two' : 'pic';
+    $('n-pic').innerHTML = '<img src="img/relay/' + ring.pic + '.jpg" alt="' + ring.name + '">' +
+      (ring.two ? '<span class="cap">ซ้าย 1ct · ขวา 2ct</span>' : '');
+    $('n-name').textContent = ring.name;
+    $('n-prices').innerHTML = ring.prices.map(function (p) {
+      return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '.-</dd></div>';
+    }).join('');
+    $('n-go').textContent = ring.two ? 'ดูรูปใส่จริงเพิ่มทาง LINE' : 'ดูแหวนทั้งหมดทาง LINE';
+  };
+
+  if (config.pixelId && !check) {
     /* Meta Pixel base code (developers.facebook.com/docs/meta-pixel/get-started) */
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () {
@@ -64,10 +117,11 @@
     }(root, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     root.fbq('init', config.pixelId);
     root.fbq('track', 'PageView');
+    count('View');
   }
 
   var openLine = makeOpener({
-    track: function () { if (root.fbq) root.fbq('track', 'Contact'); },
+    track: function () { if (root.fbq) { root.fbq('track', 'Contact'); count('Tap'); } },
     go: function () { root.location.href = url; },
     later: function (fn, ms) { root.setTimeout(fn, ms); },
     delayMs: config.openDelayMs || 300,
@@ -109,9 +163,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var go = document.getElementById('go');
-    go.href = url; // works even if the script below fails
-    go.addEventListener('click', function (ev) { ev.preventDefault(); openLine(); });
+    ['go', 'n-go'].forEach(function (id) {
+      var go = document.getElementById(id);
+      if (!go) return;
+      go.href = url; // works even if the script below fails
+      go.addEventListener('click', function (ev) { ev.preventDefault(); openLine(); });
+    });
     document.getElementById('line-id').textContent = config.lineId;
     document.getElementById('copy').addEventListener('click', copyId);
     drawQr();

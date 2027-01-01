@@ -259,6 +259,7 @@ nav i{position:absolute;top:5px;left:calc(50% + 6px);min-width:19px;height:19px;
 .ai button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:var(--tint);color:var(--navy);font-weight:700;font-size:14px}
 .ai.off{background:var(--redbg)}.ai.off i{background:var(--red)}.ai.off b{color:var(--red)}.ai.off button{background:var(--navy);color:#fff}
 .ai button .spin{margin-right:6px}
+.how{display:block;width:100%;text-align:left;background:var(--tint);border-radius:14px;padding:14px 16px;margin-top:10px;color:var(--navy)}.how b{display:block;font-size:16px}.how small{display:block;margin-top:3px}
 </style>
 </head>
 <body>
@@ -394,14 +395,21 @@ function drawList() {
 /** The AI for one customer (ZEN 1/1 2027: "not everybody, one by one"): over the talk, one press, and it stays so until it is pressed again. */
 function aiOne() {
   const q = S.one.item, off = q.aiOff || !!S.stop, on = S.aiBusy === S.one.person, short = q.aiOff && q.aiTo < Date.now() + 2 * 86400000;
-  const press = async () => {
+  const press = async (always) => {
     if (S.aiBusy) return; const who = S.one.person, n = S.seq; S.aiBusy = who; drawAi();
-    const r = await api('ai', { id: q.id, on: q.aiOff, always: !q.aiOff }); S.aiBusy = '';
+    const r = await api('ai', { id: q.id, on: q.aiOff, pressed: true, always }); S.aiBusy = '';
     if (r.ok) { S.touch = Date.now(); const p = (S.list || []).find((x) => x.id === who); if (p) p.aiOff = r.item.aiOff; if (n === S.seq && S.one && S.one.person === who) { S.one = { ...S.one, ...r }; drawOne(); } refresh(); }
     toast(!r.ok ? why(r) : r.item.aiOff ? two('หยุด AI ของลูกค้าคนนี้แล้ว', 'この人のAIを止めました') : two('เปิด AI ของลูกค้าคนนี้แล้ว', 'この人のAIを再開しました')); if (!r.ok) drawAi();
   };
   return el('div.ai' + (off ? '.off' : ''), { role: 'status' }, el('i'), el('span.m', {}, el('b', {}, S.stop ? two('ปิด AI ทั้งหมดอยู่', 'AIは全員止まっています') : off ? two('AI หยุดตอบคนนี้อยู่', 'この人のAIは止まっています') : two('AI ตอบลูกค้าคนนี้อยู่', 'この人にAIが返事中')), short ? el('small', {}, two('ถึง ' + when(q.aiTo), when(q.aiTo) + ' まで')) : null),
-    S.stop ? null : el('button', { onclick: press, disabled: on }, on ? el('span.spin.s') : null, off ? two('เปิด AI', '再開する') : two('หยุด AI', 'AIを止める')));
+    S.stop ? null : el('button', { onclick: () => (q.aiOff ? press() : aiAsk(press)), disabled: on }, on ? el('span.spin.s') : null, off ? two('เปิด AI', '再開する') : two('หยุด AI', 'AIを止める')));
+}
+/** For how long? (ZEN 1/1 2027) */
+function aiAsk(press) {
+  const go = (always) => () => { s.close(); press(always); };
+  const s = sheet((s) => [s.head(two('หยุด AI ของลูกค้าคนนี้', 'この人のAIを止める')),
+    el('button.how', { onclick: go(false) }, el('b', {}, two('หยุด 12 ชั่วโมง', '12時間だけ止める')), el('small', {}, two('เปิดเองอัตโนมัติ ' + when(Date.now() + 43200000), when(Date.now() + 43200000) + ' に自動で再開します'))),
+    el('button.how', { onclick: go(true) }, el('b', {}, two('หยุดตลอด', '完全に止める')), el('small', {}, two('หยุดจนกว่าจะกดเปิดเอง', '「再開する」を押すまで止まります')))]);
 }
 const drawAi = () => { const n = document.getElementById('ai1'); if (n && S.one) n.replaceChildren(aiOne()); };
 /** Only if somebody has stopped it for everybody (no button for that any more): said on every page, with the way back. */
@@ -690,7 +698,6 @@ function menu() {
   const v = el('div.veil', { onclick: (e) => { if (e.target === v) close(); } }, el('div.sheet', { role: 'dialog' },
     q.open ? [el('h2', {}, two('ตอบในแชทร้านแล้ว', '公式LINEで返信済み')), el('small', { style: 'margin-bottom:8px' }, two('ไม่ส่งถึงลูกค้า แค่บอก AI', 'お客様には送りません。内容をAIに伝えます')), el('div.row', {}, note), el('button.go', { onclick: () => act('done', { note: note.value }) }, two('ปิดคำถามนี้', '返事が済んだことにする'))] : null,
     S.shop ? el('button.go.light', { onclick: () => { close(); newOrder({ id: S.one.person, name: q.name }); } }, ico('order'), two('ลงออเดอร์ของลูกค้าคนนี้', 'この人の注文を登録')) : null,
-    q.aiOff ? null : el('button.go.light', { onclick: () => act('ai', { on: false }) }, two('หยุด AI คนนี้แค่ 12 ชม.', 'この人のAIを12時間だけ止める')),
     el('button.go.light', { onclick: close }, two('ปิด', '閉じる'))));
   document.body.append(v);
 }

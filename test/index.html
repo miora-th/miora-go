@@ -21,11 +21,11 @@
   #pic.all > img { position: static; min-height: 0; }
   #pic figcaption, #pic .cap { position: absolute; left: 10px; bottom: 10px; padding: 1px 10px; border-radius: 6px; background: #fffffff0; font-size: 14px; }
   .info { flex: none; padding: 14px 18px 0; }
-  .hd { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .hd { display: flex; align-items: baseline; flex-wrap: wrap; } .hd h1 { margin-right: 10px; }
   h1 { white-space: nowrap; font: 400 24px/1.2 Priyati, "Sukhumvit Set", "Noto Sans Thai", serif; color: var(--navy); }
   .sub { color: var(--sub); font-size: 15px; }
-  dl { display: flex; gap: 26px; margin: 2px 0 6px; }
-  dl div { display: flex; align-items: baseline; gap: 8px; }
+  dl { display: flex; margin: 2px 0 6px; } dl div + div { margin-left: 26px; }
+  dl div { display: flex; align-items: baseline; } dt { margin-right: 8px; }
   dt { color: var(--sub); }
   dd { font-size: 27px; font-weight: 700; }
   .trust { list-style: none; padding: 0; font-size: 16px; line-height: 1.6; }

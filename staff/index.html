@@ -925,11 +925,11 @@ function pPay() {
 /* ---- orders ---- */
 function pOrder() {
   if (!S.shop) return loading();
-  const all = S.shop.orders, of = (k) => all.filter((o) => o.st === ORDER[k]), L = of(S.ord), q = nameKey(S.find);
+  const all = S.shop.orders, of = (k) => all.filter((o) => o.st === ORDER[k]); if (S.ord === 'wait' && !of('wait').length) S.ord = 'ship'; const L = of(S.ord), q = nameKey(S.find);
   if (S.ord === 'ship') L.sort((a, b) => waits(a) - waits(b) || (Date.parse(a.paid || a.at) - Date.parse(b.paid || b.at)));
   const body = el('div'), fill = () => { const k = nameKey(S.find), l = S.ord === 'sent' && k ? L.filter((o) => nameKey(o.name).includes(k) || o.track.toLowerCase().includes(k) || o.no.includes(k)) : L; body.replaceChildren(...(l.length ? l.slice(0, 80).map(orderCard) : [el('div.empty', {}, two('ไม่มีรายการค่ะ', 'ここには何もありません'))])); };
   fill();
-  return [seg('ord', [['ship', two('ต้องส่ง', '発送する'), of('ship').length], ['wait', two('รอโอน', '入金待ち'), of('wait').length], ['sent', two('ส่งแล้ว', '発送済み'), of('sent').length]]),
+  return [seg('ord', [['ship', two('ต้องส่ง', '発送する'), of('ship').length], ...(of('wait').length ? [['wait', two('รอโอน', '入金待ち'), of('wait').length]] : []), ['sent', two('ส่งแล้ว', '発送済み'), of('sent').length]]),
     S.ord === 'ship' ? pickBar(L) : null, S.ord === 'sent' && L.length > 6 ? el('label.fld', { style: 'margin:12px 16px 0' }, el('input', { type: 'search', value: S.find || '', placeholder: two('ค้นหาชื่อ / เลขพัสดุ', '名前・追跡番号でさがす'), 'aria-label': two('ค้นหา', 'さがす'), oninput: (e) => { S.find = e.target.value; fill(); } })) : null, body];
 }
 const tags = (o) => [o.gift ? el('span.tag.n', {}, two('ของขวัญ', 'ギフト')) : null, waits(o) && o.st !== 'shipped' ? el('span.tag.y', {}, two('รอแหวนเข้า', '入荷待ち')) : null, !o.place && o.st !== 'shipped' ? el('span.tag.r', {}, two('ไม่มีที่อยู่', '住所なし')) : null, o.naddr ? el('span.tag.y', {}, two('มีที่อยู่ใหม่', '新しい住所')) : null, o.late ? el('span.tag.y', {}, two('เกินเวลาโอน', '入金が遅れています')) : null].filter(Boolean);

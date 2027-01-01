@@ -258,7 +258,7 @@ nav i{position:absolute;top:5px;left:calc(50% + 6px);min-width:19px;height:19px;
 .ai .m{flex:1;min-width:0}.ai b{display:block;font-size:14px}.ai small{display:block;margin:0}
 .ai button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:var(--tint);color:var(--navy);font-weight:700;font-size:14px}
 .ai.off{background:var(--redbg)}.ai.off i{background:var(--red)}.ai.off b{color:var(--red)}.ai.off button{background:var(--navy);color:#fff}
-.ais{margin:4px 0 14px;padding-left:20px;line-height:1.6}.ais li{margin:6px 0}
+.ai button .spin{margin-right:6px}
 </style>
 </head>
 <body>
@@ -391,22 +391,21 @@ function drawList() {
   app.replaceChildren(el('header.top1', {}, el('h1', {}, title), el('button.icon.ref', { onclick: () => { loadList(); if (S.page !== 'talk') loadShop(); if (S.page === 'more') loadSum(); }, 'aria-label': two('โหลดใหม่', '更新') }, el('span', {}, '⟳')), langs()), main, ...(S.page === 'order' && S.shop ? [el('div.fab', {}, el('button.plus', { onclick: () => newOrder() }, ico('plus'), two('ลงออเดอร์', '注文を登録')))] : []), nav());
   main.scrollTop = at; badge(waiting().length);
 }
-/** The AI for everybody (ZEN 1/1 2027): a quiet line over the talks while it works, a red one on every page while it is stopped. */
-function aiRow() {
-  const off = S.stop; if (!off && S.page !== 'talk') return null;
-  return el('div.ai' + (off ? '.off' : ''), { role: 'status' }, el('i'), el('span.m', {}, el('b', {}, off ? two('ปิด AI ทั้งหมดอยู่', 'AIは全員止まっています') : two('AI กำลังตอบลูกค้า', 'AIが自動で返事中')), off && off.at ? el('small', {}, two(off.by + ' ปิดเมื่อ ' + when(off.at), off.by + 'が停止 ' + when(off.at))) : null),
-    el('button', { onclick: () => aiSheet(!off) }, off ? two('เปิดอีกครั้ง', '再開する') : two('หยุดทั้งหมด', '全部止める')));
+/** The AI for one customer (ZEN 1/1 2027: "not everybody, one by one"): over the talk, one press, and it stays so until it is pressed again. */
+function aiOne() {
+  const q = S.one.item, off = q.aiOff || !!S.stop, on = S.aiBusy === S.one.person, short = q.aiOff && q.aiTo < Date.now() + 2 * 86400000;
+  const press = async () => {
+    if (S.aiBusy) return; const who = S.one.person, n = S.seq; S.aiBusy = who; drawAi();
+    const r = await api('ai', { id: q.id, on: q.aiOff, always: !q.aiOff }); S.aiBusy = '';
+    if (r.ok) { S.touch = Date.now(); const p = (S.list || []).find((x) => x.id === who); if (p) p.aiOff = r.item.aiOff; if (n === S.seq && S.one && S.one.person === who) { S.one = { ...S.one, ...r }; drawOne(); } refresh(); }
+    toast(!r.ok ? why(r) : r.item.aiOff ? two('หยุด AI ของลูกค้าคนนี้แล้ว', 'この人のAIを止めました') : two('เปิด AI ของลูกค้าคนนี้แล้ว', 'この人のAIを再開しました')); if (!r.ok) drawAi();
+  };
+  return el('div.ai' + (off ? '.off' : ''), { role: 'status' }, el('i'), el('span.m', {}, el('b', {}, S.stop ? two('ปิด AI ทั้งหมดอยู่', 'AIは全員止まっています') : off ? two('AI หยุดตอบคนนี้อยู่', 'この人のAIは止まっています') : two('AI ตอบลูกค้าคนนี้อยู่', 'この人にAIが返事中')), short ? el('small', {}, two('ถึง ' + when(q.aiTo), when(q.aiTo) + ' まで')) : null),
+    S.stop ? null : el('button', { onclick: press, disabled: on }, on ? el('span.spin.s') : null, off ? two('เปิด AI', '再開する') : two('หยุด AI', 'AIを止める')));
 }
-function aiSheet(stop) {
-  const s = sheet((s) => [s.head(stop ? two('หยุด AI ทั้งหมดไหมคะ?', 'AIを全部止めますか？') : two('เปิด AI อีกครั้งไหมคะ?', 'AIを再開しますか？')),
-    el('ul.ais', {}, (stop ? [two('AI จะไม่ส่งข้อความอัตโนมัติถึงลูกค้าทุกคน จนกว่าจะเปิดอีกครั้ง', 'お客様全員への自動の返信が、再開するまで止まります'), two('ข้อความใหม่จะขึ้นที่「รอตอบ」และแจ้งเตือนในมือถือ', '新しいメッセージは「返事が必要」に並び、スマホに知らせます'), two('ตอบเองจากแอปนี้ได้ตามปกติ', 'このアプリからの返信は、今まで通り使えます')]
-      : [two('AI จะตอบตั้งแต่ข้อความถัดไปของลูกค้า', '次に届くメッセージからAIが返事をします'), two('คนที่ยังรอตอบอยู่ รบกวนตอบเองนะคะ', '今「返事が必要」の人には、お店から返信してください')]).map((t) => el('li', {}, t))),
-    s.foot(stop ? two('หยุดทั้งหมด', '全部止める') : two('เปิด AI', '再開する'), async () => {
-      if (s.busy) return; s.busy = 'ai'; s.err = ''; s.paint(); const r = await api('stop', { on: !stop }); s.busy = '';
-      if (!r.ok) { s.err = why(r); return s.paint(); }
-      S.stop = r.stop || null; S.touch = Date.now(); s.close(); toast(S.stop ? two('หยุด AI ทั้งหมดแล้ว', 'AIを全部止めました') : two('เปิด AI แล้ว', 'AIを再開しました')); if (S.view === 'list') drawList(); refresh();
-    }, { cls: stop ? '.red' : '', op: 'ai' })]);
-}
+const drawAi = () => { const n = document.getElementById('ai1'); if (n && S.one) n.replaceChildren(aiOne()); };
+/** Only if somebody has stopped it for everybody (no button for that any more): said on every page, with the way back. */
+const aiRow = () => (S.stop ? el('div.ai.off', { role: 'status' }, el('i'), el('span.m', {}, el('b', {}, two('ปิด AI ทั้งหมดอยู่', 'AIは全員止まっています'))), el('button', { onclick: async () => { const r = await api('stop', { on: true }); if (r.ok) { S.stop = r.stop || null; S.touch = Date.now(); } toast(r.ok ? two('เปิด AI แล้ว', 'AIを再開しました') : why(r)); if (S.view === 'list') drawList(); refresh(); } }, two('เปิดอีกครั้ง', '再開する'))) : null);
 function pTalk() {
   const L = S.list, need = waiting(), later = L.filter((p) => p.state === 'later'), rest = L.filter((p) => !p.state), all = S.tab === 'all';
   return [seg('tab', [['need', two('รอตอบ', '返事が必要'), need.length], ['all', two('ทั้งหมด', 'すべて')]]),
@@ -541,9 +540,9 @@ function drawOne(jump) {
   const { item: q, photos } = S.one, old = document.querySelector('main'), at = old ? old.scrollTop : 0, low = old && old.scrollHeight - old.scrollTop - old.clientHeight < 80;
   const main = el('main', {}, talkNode());
   app.replaceChildren(
-    el('header', {}, el('button.icon', { onclick: () => loadList(), 'aria-label': two('กลับ', '一覧へ') }, ico('back')), el('span.f.hf', { style: 'background:' + hue(S.one.person) }, pic(S.one.person, q.name, S.one.face)), el('div.t', {}, el('b', {}, san(q.name)), q.aiOff ? el('small', {}, '⏸️ ' + two('AI หยุดอยู่', 'AI停止中')) : null),
+    el('header', {}, el('button.icon', { onclick: () => loadList(), 'aria-label': two('กลับ', '一覧へ') }, ico('back')), el('span.f.hf', { style: 'background:' + hue(S.one.person) }, pic(S.one.person, q.name, S.one.face)), el('div.t', {}, el('b', {}, san(q.name))),
       el('button.icon', { onclick: menu, 'aria-label': two('เมนู', 'メニュー') }, '⋯')),
-    el('div', { id: 'strip', style: 'flex:none' }, strip()), main, box(q, photos));
+    el('div', { id: 'ai1', style: 'flex:none' }, aiOne()), el('div', { id: 'strip', style: 'flex:none' }, strip()), main, box(q, photos));
   main.scrollTop = jump || low ? main.scrollHeight : at;
   document.querySelectorAll('[data-photo]').forEach(loadPhoto);
 }
@@ -691,9 +690,7 @@ function menu() {
   const v = el('div.veil', { onclick: (e) => { if (e.target === v) close(); } }, el('div.sheet', { role: 'dialog' },
     q.open ? [el('h2', {}, two('ตอบในแชทร้านแล้ว', '公式LINEで返信済み')), el('small', { style: 'margin-bottom:8px' }, two('ไม่ส่งถึงลูกค้า แค่บอก AI', 'お客様には送りません。内容をAIに伝えます')), el('div.row', {}, note), el('button.go', { onclick: () => act('done', { note: note.value }) }, two('ปิดคำถามนี้', '返事が済んだことにする'))] : null,
     S.shop ? el('button.go.light', { onclick: () => { close(); newOrder({ id: S.one.person, name: q.name }); } }, ico('order'), two('ลงออเดอร์ของลูกค้าคนนี้', 'この人の注文を登録')) : null,
-    S.stop ? el('small', { style: 'margin:10px 0' }, two('ตอนนี้ปิด AI ทั้งหมดอยู่', '今はAIが全員止まっています')) : null,
-    q.aiOff ? [el('small', { style: 'margin:10px 0 0' }, q.aiTo > Date.now() + 2 * 86400000 ? two('ลูกค้าคนนี้ปิด AI ไว้ตลอด', 'この人のAIは、ずっと止まっています') : two('ลูกค้าคนนี้ปิด AI ไว้ชั่วคราว', 'この人のAIは、一時的に止まっています')), el('button.go.light', { onclick: () => act('ai', { on: true }) }, two('เปิด AI อีกครั้ง', 'この人のAIを再開する'))]
-      : [el('button.go.light', { onclick: () => act('ai', { on: false }) }, two('หยุด AI คนนี้ 12 ชม.', 'この人のAIを12時間止める')), el('button.go.light', { onclick: () => act('ai', { on: false, always: true }) }, two('หยุด AI คนนี้ตลอดไป', 'この人のAIをずっと止める'))],
+    q.aiOff ? null : el('button.go.light', { onclick: () => act('ai', { on: false }) }, two('หยุด AI คนนี้แค่ 12 ชม.', 'この人のAIを12時間だけ止める')),
     el('button.go.light', { onclick: close }, two('ปิด', '閉じる'))));
   document.body.append(v);
 }

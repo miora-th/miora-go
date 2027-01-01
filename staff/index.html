@@ -904,7 +904,7 @@ function orderCard(o) {
     el('span.who1', {}, [san(o.name), place(o)].filter(Boolean).join(' · ')), el('small', {}, B(o.sum) + ' · ' + when(Date.parse(o.st === 'shipped' ? o.sent || o.at : o.paid || o.at))), t.length ? el('span.tags', {}, t) : null)),
     o.st === ORDER.ship && !waits(o) ? el('div.act', {}, el('button.go', { onclick: () => shipSheet(o.no) }, ico('truck'), two('ส่งแล้ว ใส่เลขพัสดุ', '発送した（番号を入れる）'))) : o.st === ORDER.wait ? el('div.act', {}, el('button.go.light', { onclick: () => paidSheet(o) }, ico('pay'), two('โอนแล้ว', '入金を確認した'))) : o.st === ORDER.sent && o.track ? track(o) : null);
 }
-const track = (o) => el('div.trk', {}, el('b', {}, o.track), /^[A-Z0-9-]{8,}$/i.test(o.track) ? el('button', { onclick: () => copyText(o.track) }, two('คัดลอก', 'コピー')) : null);
+const track = (o) => el('div.trk', {}, el('b', {}, /^[0\-\s]*$/.test(o.track) ? two('ไม่มีเลขพัสดุ', '追跡番号なし') : o.track), /^[A-Z0-9-]{8,}$/i.test(o.track) ? el('button', { onclick: () => copyText(o.track) }, two('คัดลอก', 'コピー')) : null);
 function paidSheet(o) {
   sheet((s) => [s.head(two('ได้รับเงินแล้วใช่ไหมคะ?', '入金を確認しましたか？')), el('div.kv', {}, el('div', {}, el('span', {}, san(o.name)), el('b', {}, B(o.sum)))), s.foot(two('ใช่ โอนแล้ว', 'はい、入金済みにする'), () => s.run('paid', { no: o.no }, () => { s.close(); toast(two('บันทึกแล้วค่ะ', '入金済みにしました')); }), { op: 'paid' })]);
 }

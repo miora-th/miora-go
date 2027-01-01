@@ -37,7 +37,7 @@
   .fine { margin-top: 6px; font-size: 13px; color: var(--sub); }
   .fine a { color: inherit; white-space: nowrap; }
   @media (max-height: 640px) { #pic { min-height: 118px; } }
-  @media (max-height: 600px) { #pic { min-height: 104px; } }
+  @media (max-height: 600px) { #pic { min-height: 104px; } #pic .cap { left: 6px; bottom: 5px; padding: 0 7px; font-size: 12px; line-height: 1.5; } }
   @media (max-height: 600px) { .info { padding-top: 8px; } .act { padding: 9px 16px 6px; } .tip, .fine { margin-top: 3px; } }
   [hidden] { display: none !important; }
   #tb { max-width: 460px; margin: 0 auto; padding: 14px 16px 28px; font-size: 14px; }
@@ -68,10 +68,10 @@
     th: { two: 'ซ้าย 1ct · ขวา 2ct', all: 'แหวน MIORA 10 แบบ', sub: 'แหวนโมอิสซาไนต์', price: 'ราคา', trust: ['เงินแท้ 925 ชุบทองคำขาว', 'ใบเซอร์ GRA · เครื่องเทสเพชรขึ้น', 'ส่งฟรี · เปลี่ยนไซซ์ได้'], go: 'ดูรูปใส่จริง 1ct และ 2ct ทาง LINE', goAll: 'ดูแหวนทั้งหมดทาง LINE', goMore: 'ดูรูปใส่จริงเพิ่มทาง LINE', tip: 'LINE เปิดแล้ว กด “ส่ง” ได้เลย', fine: 'LINE ไม่เปิด? แตะ ⋯ มุมขวาบน เลือก “เปิดในเบราว์เซอร์”<br>หรือค้นหา @miora.official · ร้านออนไลน์ · <a href="../privacy.html">ความเป็นส่วนตัว</a>' },
     ja: { two: '左1ct・右2ct', all: 'MIORAの指輪 10種類', sub: 'モアサナイト', price: '値段', trust: ['シルバー925 ホワイトゴールドメッキ', 'GRA証明書付き・ダイヤテスターが鳴る', '送料無料・サイズ交換OK'], go: '1ctと2ctを着けた写真をLINEで見る', goAll: '全部の指輪をLINEで見る', goMore: '着けた写真をもっとLINEで見る', tip: 'LINEが開いたら「送信」を押すだけ', fine: '開かない時は右上の⋯→「ブラウザで開く」<br>または @miora.official で検索・オンラインの店・<a href="../privacy.html">個人情報の扱い</a>' }
   };
-  var TIMELESS = { id: 'TIMELESS', name: 'TIMELESS', pics: ['t1'], prices: [['1ct', '2,190'], ['2ct', '2,990']] };
-  var MADAME = { id: 'Madame', name: 'Madame marquis', pics: ['m1'], prices: [['1ct', '2,490'], ['2ct', '2,990']] };
-  var AURA = { id: 'AURA', name: 'AURA', pics: ['a2'], two: true, prices: [['1ct', '2,490'], ['2ct', '2,990']], line: 'ขอดูรูป MIORA AURA', lineJa: 'AURAの写真を見たい' };
-  var ALL = { id: '', pics: ['t1', 'm1', 'p1', 'lw1'], prices: [['', '1,790–3,490']] };
+  var TIMELESS = { id: 'TIMELESS', name: 'TIMELESS', pics: ['t2'], two: true, prices: [['1ct', '2,190'], ['2ct', '2,990']] };
+  var MADAME = { id: 'Madame', name: 'Madame marquis', pics: ['m2'], two: true, prices: [['1ct', '2,490'], ['2ct', '2,990']] };
+  var AURA = { id: 'AURA', name: 'AURA', pics: ['a3'], two: true, prices: [['1ct', '2,490'], ['2ct', '2,990']], line: 'ขอดูรูป MIORA AURA', lineJa: 'AURAの写真を見たい' };
+  var ALL = { id: '', pics: ['all'], prices: [['', '1,790–3,490']] };
   var ADS = [['A01', '全部', ALL], ['A02', 'Madame', MADAME], ['A03', 'AURA', AURA], ['A04', 'TIMELESS', TIMELESS], ['A05', '梱包', MADAME]];
   // Test page: no pixel, not linked from any ad. ?ad=A04 (or A04_name) picks the ring, like the live page.
   var q = new URLSearchParams(location.search);
@@ -79,7 +79,7 @@
   var ad = ADS.filter(function (x) { return x[0] === code; })[0] || ADS[3];
   var r = ad[2], t = T[q.get('lang') === 'ja' ? 'ja' : 'th'];
   var $ = function (i) { return document.getElementById(i); };
-  $('pic').className = r.two ? 'two' : r.id ? '' : 'all';
+  $('pic').className = r.two ? 'two' : '';
   $('pic').innerHTML = r.pics.map(function (p) { return '<img src="img/' + p + '.jpg" alt="' + (r.name || 'MIORA') + '">'; }).join('') + (r.two ? '<span class="cap">' + t.two + '</span>' : '');
   $('name').textContent = r.name || t.all;
   $('sub').textContent = t.sub;

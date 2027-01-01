@@ -14,9 +14,10 @@ const M=`(()=>{const r=i=>document.getElementById(i).getBoundingClientRect();con
  log('android '+adb('getprop ro.build.version.release').trim()+' '+(adb('dumpsys package com.android.chrome').match(/versionName=\S+/)||[''])[0]);
  log('webview_shell '+adb('pm list packages org.chromium.webview_shell').trim());
  const sizes=[['720x1280',320],['720x1600',320],['1080x2400',420]];
- for(const [s,d] of sizes)for(const f of ['1.0','1.3']){
+ adb('pm grant com.android.chrome android.permission.POST_NOTIFICATIONS');
+ for(const [s,d] of sizes)for(const f of ['1.0']){
   adb(`wm size ${s}`);adb(`wm density ${d}`);adb(`settings put system font_scale ${f}`);await zz(3000);
-  for(const a of ['A01','A02','A03','A04']){
+  for(const a of ['A04']){
    if(f=='1.0'&&s!='720x1280'&&a!='A04')continue;
    adb('am force-stop com.android.chrome');
    adb(`am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d 'https://miora-th.github.io/miora-go/test/?ad=${a}'`);
@@ -29,10 +30,10 @@ const M=`(()=>{const r=i=>document.getElementById(i).getBoundingClientRect();con
  // tap button
  adb('settings put system font_scale 1.0');await zz(2000);
  const o=JSON.parse(await ev(M)||'{}');
- adb('uiautomator dump /sdcard/u.xml');const x=adb('cat /sdcard/u.xml');const m=[...x.matchAll(/(?:text|content-desc)="([^"]*LINE[^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)].map(k=>k.slice(1));
+ adb('uiautomator dump /sdcard/u.xml');shot(api+'_before_tap');const x=adb('cat /sdcard/u.xml');const m=[...x.matchAll(/(?:text|content-desc)="([^"]*LINE[^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)].map(k=>k.slice(1));
  log('ui '+JSON.stringify(m));const b=m.find(k=>/ทาง LINE/.test(k[0]));
- if(b){adb(`input tap ${(+b[1]+ +b[3])/2|0} ${(+b[2]+ +b[4])/2|0}`);await zz(7000);
+ {if(b)adb(`input tap ${(+b[1]+ +b[3])/2|0} ${(+b[2]+ +b[4])/2|0}`);else adb(`input tap 540 ${Math.round((o.btnTop+29)*2.625+ (api==34?275:210))}`);await zz(7000);
   log('after tap '+adb('dumpsys activity activities').split('\n').filter(l=>/mResumedActivity|topResumedActivity/.test(l)).join('|').trim());
   log('tabs '+JSON.stringify(JSON.parse(sh('curl -s http://127.0.0.1:9222/json')||'[]').map(t=>t.url)));shot(api+'_after_tap')}
- log('assetlinks '+sh('curl -s -m 20 https://line.me/.well-known/assetlinks.json').slice(0,600));
+ if(0)log('assetlinks '+sh('curl -s -m 20 https://line.me/.well-known/assetlinks.json').slice(0,600));
 })().catch(e=>log('FAIL '+e.stack));

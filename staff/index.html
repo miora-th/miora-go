@@ -124,6 +124,7 @@ textarea:focus{border-color:var(--blue);outline:0}
 .p{display:flex;gap:12px;align-items:center;width:calc(100% - 24px);margin:0 12px 8px;background:#fff;border:2px solid transparent;border-radius:14px;padding:11px 12px;min-height:68px}
 .p.need{border-color:#e98a84}
 .p .f{width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;font-size:19px;display:grid;place-items:center;flex:none;overflow:hidden}
+.p .f img{width:44px;height:44px;object-fit:cover}
 .p .m{flex:1;min-width:0}
 .p .n{display:flex;gap:8px;align-items:baseline}
 .p .n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -150,6 +151,107 @@ body .start .lang{width:max-content;margin-bottom:22px}
 .start .logo{width:76px;height:76px;border-radius:18px}
 .start ol{padding-left:22px;margin:16px 0}.start li{margin:12px 0}
 .code{font-size:44px;letter-spacing:7px;font-weight:700;text-align:center;background:#fff;border-radius:16px;padding:14px 0 14px 7px;margin:16px 0 8px;color:var(--blue)}
+/* ---- one app (2027-01-01): white and navy, five places at the bottom ---- */
+@font-face{font-family:Priyati;src:url(p.woff2) format("woff2");font-display:block;size-adjust:140%}
+:root{--blue:#1f3a6b;--navy:#1f3a6b;--ink:#17233a;--grey:#5d6a80;--line:#e3e7ef;--soft:#f3f5f9;--tint:#e9eef8;--red:#c9362b;--redbg:#fdecea;--amb:#8a5300;--ambbg:#fff1d6;--grn:#14703f;--grnbg:#e3f4ea;--bg:#fff}
+input,select{font:inherit;color:inherit}
+input:focus-visible,select:focus-visible{outline:3px solid #9cc0f5;outline-offset:1px}
+.brand{font-family:Priyati,serif;letter-spacing:.03em;font-weight:400;color:var(--navy)}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header.top1{border:0;padding-left:20px;padding-right:14px}
+header.top1 h1{flex:1;margin:0;font-size:26px;line-height:1.2;min-width:0}
+.top1 .lang button{min-width:42px;text-align:center;padding:0 9px}.lang .on{background:var(--navy);color:#fff;box-shadow:none}
+main.list{padding-bottom:24px}
+nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding:0 4px env(safe-area-inset-bottom)}
+nav button{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:60px;color:var(--grey);font-size:12px;text-align:center;min-width:0}
+nav .on{color:var(--navy);font-weight:700}
+nav svg.ic{width:25px;height:25px}
+nav i{position:absolute;top:5px;left:calc(50% + 6px);min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font:700 12px/19px -apple-system,sans-serif;text-align:center;padding:0 5px}
+.seg{display:flex;gap:22px;padding:0 20px;border-bottom:1px solid var(--line);margin-bottom:4px;position:sticky;top:0;background:#fff;z-index:2}
+.seg button{min-height:46px;color:var(--grey);font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+.seg .on{color:var(--navy);border-color:var(--navy)}
+.seg em{font-style:normal;margin-left:6px;font-size:14px}
+.sec,h3.sec{margin:0;padding:20px 20px 6px;font-size:14px;color:var(--grey);font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.p{width:100%;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 20px;min-height:74px;box-shadow:none}
+.p .f,.p .f img{width:50px;height:50px}.p .n b{font-size:16px}
+.tag{border-radius:14px;padding:3px 11px;font-size:13px;white-space:nowrap}
+.tag.r{background:var(--redbg);color:var(--red)}.tag.g{background:var(--grnbg);color:var(--grn)}.tag.y{background:var(--ambbg);color:var(--amb)}.tag.n{background:var(--tint);color:var(--navy)}
+.bar{background:var(--tint);margin:10px 16px 6px}
+.hint{padding:10px 20px 0;color:var(--grey);font-size:13px}
+.ring{border-radius:14px;object-fit:cover;flex:none;background:#eedfd8;display:grid;place-items:center;color:var(--navy);overflow:hidden}
+.go{border-radius:16px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:16.5px}
+.go.light{background:var(--tint);color:var(--navy)}.go.red{background:var(--redbg);color:var(--red)}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center}
+/* payments: one line each */
+.pay1{border-bottom:1px solid var(--line)}.pay1.bad{background:var(--redbg);padding-bottom:12px}.pay1.hold{background:var(--ambbg);padding-bottom:12px}
+.pr{display:flex;align-items:center;gap:12px;width:100%;padding:9px 20px;min-height:62px}
+.pr .ring,.pr .f{width:42px;height:42px;border-radius:11px;font-size:17px;flex:none}.pr .f{border-radius:50%;color:#fff;font-weight:700;display:grid;place-items:center;overflow:hidden}.pr .f img{width:42px;height:42px;object-fit:cover}
+.pr .m{flex:1;min-width:0;line-height:1.35}.pr .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr .m small{white-space:pre-line}.pr .brand{font-size:15.5px}
+.pay1.bad .m small{color:var(--red)}.pay1.hold .m small{color:var(--amb)}
+.amt{text-align:right;flex:none;line-height:1.35}.amt b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.amt small{display:inline}.amt i{font-style:normal;font-weight:700;color:var(--grn)}.amt i.no{color:var(--red)}
+.pay1 .kinds,.pay1 .again{padding:0 20px}.pay1.did .kinds{padding-bottom:8px}
+.pay1 .k4{grid-template-columns:repeat(4,1fr);gap:7px}.pay1 .k4 button{background:#fff;border:0;min-height:44px;font-size:13px;padding:4px 2px;text-align:center}
+.pay1 .k1 button{background:#fff;border:0}.pay1 .k1 .redo{background:none}
+.regb{margin:0 20px 10px 74px;min-height:40px;border-radius:12px;background:var(--tint);color:var(--navy);font-weight:700;font-size:14px;padding:0 14px}
+/* orders */
+.ord{margin:14px 16px 0;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.ord .hd{display:flex;gap:14px;padding:14px;width:100%;align-items:center}
+.ord .ring{width:86px;height:86px}.ord .m{flex:1;min-width:0}.ord .m>*{display:block}
+.ord .rn{font-size:24px;line-height:1.15}.ord .m b{font-size:16.5px}.ord .more1{font-size:14px}
+.ord .who1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ord .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ord .act{padding:0 14px 14px}.ord .act .go{margin:0}
+.trk{display:flex;align-items:center;gap:10px;background:var(--soft);padding:6px 8px 6px 14px;min-height:54px}.trk b{flex:1;min-width:0;overflow-wrap:anywhere}.trk button{min-height:42px;padding:0 14px;border-radius:12px;background:#fff;color:var(--navy);font-weight:700}
+.plus{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;background:var(--navy);color:#fff;font-weight:700;flex:none}
+.strip{display:flex;align-items:center;gap:12px;width:100%;padding:8px 16px;background:var(--tint);min-height:60px;flex:none}.strip .ring{width:44px;height:44px;border-radius:11px}.strip .m{flex:1;min-width:0}.strip .brand{font-size:19px}.strip small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* stock */
+.alert2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px 4px}
+.alert2 button{border-radius:20px;padding:12px 16px;min-height:76px}.alert2 .r{background:var(--redbg);color:var(--red)}.alert2 .y{background:var(--ambbg);color:var(--amb)}
+.alert2 b{display:block;font-size:28px;line-height:1.15}.alert2 .on{box-shadow:inset 0 0 0 2.5px currentColor}
+.stk{padding:18px 16px 16px;border-bottom:1px solid var(--line)}
+.stk .hd{display:flex;gap:13px;align-items:center;margin-bottom:8px;width:100%}.stk .hd .m{flex:1;min-width:0}
+.stk .ring{width:58px;height:58px}.stk .hd .brand{display:block;font-size:28px;line-height:1.2}
+.gr{display:grid;grid-template-columns:40px repeat(7,1fr);gap:5px;align-items:center;margin-top:6px}
+.gr>span{font-size:12.5px;color:var(--grey);text-align:center}.gr>span:first-child{text-align:left;font-weight:700;color:var(--ink);font-size:13px}
+.cell{min-height:44px;min-width:0;border-radius:12px;background:var(--soft);text-align:center;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.cell.z{color:#667286;font-weight:400}.cell.lo{background:var(--ambbg);color:var(--amb)}.cell.no{background:var(--red);color:#fff}
+/* more */
+.fig{background:var(--navy);color:#fff;margin:8px 16px 0;border-radius:24px;padding:18px 20px 20px}
+.fig small{color:#cfdaf0}.fig .sum{font-size:38px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.fig .mo{display:flex;align-items:center;justify-content:space-between;margin:-6px -10px 2px}.fig .mo button{width:44px;height:44px;display:grid;place-items:center}.fig .mo b{font-size:16px}
+.fig .two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.fig .two b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:92px;align-items:end;margin-top:16px}
+.wk span{display:grid;align-content:end;height:100%;text-align:center;font-size:12.5px;color:#cfdaf0;gap:5px}.wk i{display:block;background:#8fb0ea;border-radius:7px 7px 3px 3px}
+.rk{display:flex;align-items:center;gap:12px;padding:9px 20px}.rk .ring{width:44px;height:44px;border-radius:11px}.rk .m{flex:1;min-width:0}.rk .brand{font-size:21px;line-height:1.1}
+.rk .m i{display:block;height:7px;border-radius:4px;background:var(--navy);margin-top:5px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;padding:0 20px;min-height:58px;border-bottom:1px solid var(--line);font-weight:700;font-size:16px}.mi svg.ic{width:24px;height:24px;color:var(--navy)}.mi span{flex:1;min-width:0}.mi small{font-weight:400}
+/* sheets */
+.sheet{border-radius:28px 28px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh}
+.sheet h2{font-size:20px;line-height:1.3;flex:1;min-width:0;margin:0}.sheet h2 .brand{font-size:26px}
+.cls{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.cls svg.ic{width:20px;height:20px}
+.sheet h4{margin:18px 0 6px;font-size:15px}
+.kv{margin:12px 0;border-top:1px solid var(--line)}
+.kv>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.kv span{color:var(--grey);flex:none}.kv b{text-align:right;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+.ln{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ln .ring{width:58px;height:58px}.ln .m{flex:1;min-width:0}.ln .m>*{display:block}.ln .brand{font-size:21px;line-height:1.15}.ln button{min-height:42px;padding:0 12px;border-radius:12px;background:var(--tint);color:var(--navy);font-weight:700;flex:none}
+.fld{display:block;margin-top:12px}.fld>span{display:block;font-size:13px;color:var(--grey);margin-bottom:4px;font-weight:700}
+.fld input,.fld textarea,.fld select{width:100%;border:2px solid #cfd6e2;border-radius:14px;padding:10px 12px;min-height:50px;font-size:16px;background:#fff;max-height:none;display:block}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:12px 0}.seg2 button{border:2px solid var(--line);border-radius:14px;min-height:50px;font-weight:700;text-align:center;padding:6px}.seg2 .on{border-color:var(--navy);background:var(--tint);color:var(--navy)}
+.rr{display:flex;gap:10px;overflow-x:auto;margin:8px -20px;padding:4px 20px}
+.rr button{flex:none;width:84px;text-align:center}.rr .ring{width:84px;height:84px;margin-bottom:5px}.rr .on .ring{box-shadow:0 0 0 3px var(--navy)}.rr .brand{font-size:15.5px;display:block;white-space:nowrap}
+.sz{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.sz .cell{font-size:15px;line-height:1.25;min-height:54px}.sz .cell small{font-weight:400;font-size:12px;color:inherit}.sz .on{background:var(--navy);color:#fff}
+.nq{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.nq small{font-size:14px}
+.nq .st{display:flex;align-items:center;gap:6px}.nq .st button{width:48px;height:48px;border-radius:50%;background:var(--tint);color:var(--navy);display:grid;place-items:center}.nq .st b{min-width:42px;text-align:center;font-size:24px;font-variant-numeric:tabular-nums}
+.sug{margin:6px -20px 0}.sug .p{min-height:58px;padding:7px 20px}.sug .p .f,.sug .p .f img{width:40px;height:40px;font-size:16px}
+.okb{background:var(--grnbg);border-radius:20px;padding:18px;text-align:center;margin:14px 0;font-weight:700;color:var(--grn);white-space:pre-line}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top));width:max-content;max-width:calc(100vw - 40px);background:var(--ink);color:#fff;border-radius:16px;padding:13px 18px;text-align:center;font-weight:700;z-index:9;pointer-events:none}.home .toast{top:calc(28px + env(safe-area-inset-top))}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px;font-weight:700}.tot b{font-size:26px;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.3}}}
+.hf{width:38px;height:38px;border-radius:50%;color:#fff;font-weight:700;display:grid;place-items:center;overflow:hidden;flex:none}.hf img{width:38px;height:38px;object-fit:cover}
+.fab{position:relative;height:0;flex:none}.fab .plus{position:absolute;right:16px;bottom:14px;min-height:54px;border-radius:27px;padding:0 20px 0 15px;font-size:16px;box-shadow:0 6px 18px rgba(23,36,70,.35);z-index:3}
+.fab~nav{position:relative}main.list:has(+.fab){padding-bottom:86px}
+.pr .amt .new{margin:0 5px 0 0}
 </style>
 </head>
 <body>
@@ -161,7 +263,7 @@ body .start .lang{width:max-content;margin-bottom:22px}
 // MIORA: the staff app. This file holds no customer data and no keys: everything comes from the shop's own program (line-webhook/StaffApi.js),
 // which answers only phones whose code a member of the staff group has written into that group.
 const app = document.getElementById('app');
-let S = { view: 'list', list: null, one: null, text: '', pv: null, photo: '', busy: '', seq: 0, tab: 'need', push: null, talks: {}, live: [], pics: {}, v: '' };
+let S = { view: 'list', list: null, one: null, text: '', pv: null, photo: '', busy: '', seq: 0, tab: 'need', page: 'talk', ord: 'ship', stk: '', shop: null, push: null, talks: {}, live: [], pics: {}, v: '' };
 
 /** el('div.x', { onclick }, ...children): text is always set as text, never as HTML. */
 function el(tag, props, ...kids) {
@@ -186,7 +288,7 @@ const two = (th, ja) => (LANG === 'th' ? th || ja : ja || th);
 const san = (n) => (n ? two('คุณ ' + n, n + 'さん') : two('ลูกค้า', 'お客様'));
 const bkk = (ms) => new Date(ms + 7 * 3600e3);
 const hm = (ms) => bkk(ms).toISOString().slice(11, 16);
-const day = (ms) => { const d = bkk(ms); return d.getUTCDate() + '/' + (d.getUTCMonth() + 1); };
+const day = (ms) => { const d = bkk(ms); const a = d.getUTCDate(), b = d.getUTCMonth() + 1; return two(a + '/' + b, b + '/' + a); };
 const when = (ms) => (ms ? (day(ms) === day(Date.now()) ? '' : day(ms) + ' ') + hm(ms) : '');
 
 async function api(action, data, stopped) {
@@ -218,7 +320,24 @@ const why = (r) => (r.error === 'unclear' ? two('ยังไม่ชัดว�
 /* ---------- people ---------- */
 const HUES = ['#c58fb0', '#7fa8c9', '#b79a6a', '#8fae8b', '#9b8fc2', '#c98f7f', '#6fa8a3', '#a88d9e'];
 const hue = (t) => HUES[[...String(t)].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7) % HUES.length];
-const face = (p) => el('span.f', { style: 'background:' + hue(p.id || p.name) }, [...(p.name || '?')][0]);
+/** The profile photo of LINE, and the first letter where there is none (or it cannot be loaded). Only the address is kept on the phone. */
+const FACES = (() => { try { return JSON.parse(store.get('faces') || '{}'); } catch (e) { return {}; } })();
+const letter = (name) => [...(name || '?')][0];
+const pic = (id, name, url) => { const u = url || (FACES[id] || {}).u; return u ? el('img', { src: u, alt: '', loading: 'lazy', onerror: (e) => e.target.replaceWith(letter(name)) }) : letter(name); };
+const face = (p) => el('span.f', { style: 'background:' + hue(p.id || p.name) }, pic(p.id, p.name));
+/** Asks for the photos this phone does not have yet, or had more than a day ago. Behind the list: nobody waits for them. */
+async function faces() {
+  if (faces.on || !S.list) return;
+  const ids = S.list.map((p) => p.id).filter((id) => !FACES[id] || Date.now() - FACES[id].at > 86400000).slice(0, 40); if (!ids.length) return;
+  faces.on = true; const r = await api('faces', { ids }), bad = !r.ok || !r.faces;
+  if (bad) { setTimeout(() => { faces.on = false; }, 600000); return; }   // not again and again
+  faces.on = false;
+  let news = false; Object.entries(r.faces).forEach(([id, u]) => { if ((FACES[id] || {}).u !== u) news = true; FACES[id] = { u, at: Date.now() }; });
+  const here = new Set((S.list || []).map((p) => p.id)); Object.keys(FACES).forEach((id) => { if (!here.has(id)) delete FACES[id]; });
+  store.set('faces', JSON.stringify(FACES));
+  if (news && S.view === 'list' && !document.querySelector('.veil')) drawList();
+  if (Object.keys(r.faces).length === 40) faces();
+}
 const waiting = () => (S.list ? S.list.filter((p) => p.state === 'need') : []);
 function person(p) {
   const tap = p.who === 'customer' && pressed(p.th), last = p.photo ? two('📷 รูป', '📷 写真') : tap ? '👆 ' + two(tap.b[1], tap.b[0]) : two(p.th, p.ja), tag = p.state === 'need' ? ['r', two('รอตอบ', '返事が必要')] : p.state === 'later' ? ['y', two('รอแจ้ง', '約束あり')] : p.aiOff ? ['y', two('AI หยุด', 'AI停止中')] : p.who === 'ai' ? ['g', 'AI'] : p.who === 'staff' ? ['g', two('ร้าน', 'お店')] : null;
@@ -228,16 +347,6 @@ function person(p) {
 /* ---------- payments (ZEN 12/31: a place of their own, only the payment) ---------- */
 /** The newest payment this phone has shown: later ones are new. */
 const paySeen = () => Number(store.get('pay') || 0);
-function payCard(p, seen) {
-  // A sum other than the order's: "what was it for?" (ZEN 12/31). Chosen = settled, except a refund that is still to be made.
-  const odd = ODD.test(p.text), ok = odd && payOk(p), L = String(p.text).split('\n').filter((l) => !(ok && ODD.test(l))), warn = L[0].startsWith('⚠'), bad = L.some((l) => /⚠/.test(l)), hold = L[0].startsWith('⏳');
-  // The first two lines are the sum and the name again; the bank line stands once above the list.
-  const more = L.slice(warn ? 1 : 2).filter((l) => !/^(สลิปจริง · |เช็กแอปธนาคาร)/.test(l));
-  const card = el('button.paid' + (bad ? '.bad' : hold ? '.hold' : ''), { onclick: () => openOne(p.id) },
-    el('span.n', {}, el('b', {}, p.amount ? p.amount.toLocaleString('en-US') + two(' บาท', 'バーツ') : warn ? two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認') : two('⏳ รอข้อมูลธนาคาร', '⏳ 銀行の記録待ち')), el('span', {}, when(p.at), p.at > seen && !ok ? el('span.new', {}, two('ใหม่', '新着')) : null)),
-    el('span.who', {}, san(p.name)), p.amount && warn ? el('span.d', {}, two('⚠️ ต้องตรวจสอบ', '⚠️ 要確認')) : null, more.length ? el('span.d', {}, payLines(more.join('\n'))) : null);
-  return hold ? el('div.payw', {}, card, payAgain(p)) : odd ? el('div.payw' + (bad ? '.bad' : '.ok'), {}, card, payAsk(p)) : card;
-}
 const ODD = /⚠️ ยอดไม่ตรง/, payOk = (p) => !!p.kind && p.kind !== 'refund';
 const KINDS = () => ({ grab: two('🛵 ค่าส่ง Grab', '🛵 Grab送料'), ring: two('💍 ค่าแหวน', '💍 指輪の代金'), refund: two('↩️ ต้องคืนเงิน', '↩️ 返金する'), other: two('อื่น ๆ', 'その他'), refunded: two('↩️ คืนเงินแล้ว', '↩️ 返金した') });
 /** The buttons under it. Only for the shop: the customer hears nothing and no money moves. */
@@ -252,7 +361,7 @@ function payAsk(p) {
   };
   const b = (kind, text) => el('button', { disabled: !!now.on, onclick: set(kind) }, text), redo = el('button.redo', { disabled: !!now.on, onclick: set('') }, two('เลือกใหม่', '選び直す'));
   return el('div.kinds', {}, now.on ? el('small', { role: 'status' }, two('กำลังบันทึก…', '記録中…')) : now.say ? el('small', { role: 'alert' }, now.say) : null,
-    !p.kind ? [el('b', {}, two('เป็นเงินค่าอะไรคะ?', '何のお金ですか?')), el('div.k4', {}, ['grab', 'ring', 'refund', 'other'].map((x) => b(x, T[x])))]
+    !p.kind ? [el('b', {}, two('เป็นเงินค่าอะไรคะ?', '何のお金ですか?')), el('div.k4', {}, [['grab', two('ค่าส่ง Grab', 'Grab送料')], ['ring', two('ค่าแหวน', '指輪代')], ['refund', two('คืนเงิน', '返金')], ['other', two('อื่น ๆ', 'その他')]].map((x) => b(...x)))]
       : p.kind === 'refund' ? [el('b.to', {}, two('↩️ ต้องคืนเงิน (ยังไม่ได้คืน)', '↩️ 返金する(まだ)')), el('div.k1', {}, b('refunded', two('คืนเงินแล้ว', '返金した')), redo)]
         : el('div.k1', {}, el('b.did', {}, '✅ ' + T[p.kind]), redo));
 }
@@ -267,23 +376,20 @@ function payAgain(p) {
   };
   return el('div.again', {}, el('button.go', { disabled: !!now.on, onclick: press }, now.on ? two('กำลังตรวจ…', '照合中…') : two('ตรวจอีกครั้ง', 'もう一度照合')), el('small', { role: 'status' }, now.say || two('ระบบตรวจให้เองเป็นระยะด้วยค่ะ', 'ボタンを押さなくても、自動で照合します')));
 }
-function payList() {
-  const seen = S.paySeen === undefined ? (S.paySeen = paySeen()) : S.paySeen, all = S.pays || [];
-  if (all.length) store.set('pay', String(all[0].at));
-  return [el('div.bar', {}, two('เช็กยอดเข้าในแอปธนาคารก่อนส่งของนะคะ', '発送の前に、銀行アプリで着金を確認してください')), el('div', { style: 'height:10px' }),
-    all.length ? all.map((p) => payCard(p, seen)) : el('div.empty', {}, two('ยังไม่มียอดโอน', 'まだ入金はありません'))];
-}
+/** The page that stands at the bottom in front: talks, payments, orders, stock, more (the last three in the part "one app"). */
 function drawList() {
-  const L = S.list, need = waiting(), later = L.filter((p) => p.state === 'later'), rest = L.filter((p) => !p.state), all = S.tab === 'all', old = document.querySelector('main.list'), at = old ? old.scrollTop : 0;
-  const tab = (id, text, red) => el('button' + (S.tab === id ? '.on' + (red ? '.r' : '') : ''), { onclick: () => { if (S.tab !== id) S.paySeen = undefined; S.tab = id; drawList(); } }, text), paid = S.tab === 'pay', news = (S.pays || []).filter((p) => p.at > paySeen() && !payOk(p)).length;
-  const main = el('main.list', {}, S.push === false && canPush() ? el('div.bar', {}, el('b', {}, two('เปิดแจ้งเตือน', '通知をオンにする')), el('small', {}, two('เมื่อมีคำถามใหม่ มือถือจะเด้งเตือน', '新しい質問が来たら、スマホに知らせます')), el('button.go', { onclick: pushOn }, two('เปิด', 'オンにする'))) : null,
-    S.err ? el('div.warn', { style: 'margin:10px 12px', role: 'alert' }, S.err) : null,
-    el('div.tabs', {}, tab('need', two('รอตอบ ', '返事が必要 ') + need.length, need.length), tab('all', two('ทั้งหมด', 'すべて')), tab('pay', [two('💰 ยอดโอน', '💰 入金'), news && !paid ? el('span.new', {}, news) : null])),
-    paid ? payList() : need.length ? need.map(person) : all ? null : el('div.empty', {}, two('ตอบครบแล้วค่ะ 🎉', '返事が必要な人はいません 🎉')),
-    !paid && later.length ? [el('div.sec', {}, two('รอแจ้งลูกค้า', '連絡の約束')), later.map(person)] : null,
-    all && rest.length ? [el('div.sec', {}, two('คุยล่าสุด', '最近の会話')), rest.map(person)] : null);
-  app.replaceChildren(el('header', {}, el('div.t', {}, el('b', {}, two('ลูกค้า', 'お客様'))), langs(), el('button.icon.ref', { onclick: () => loadList(), 'aria-label': two('โหลดใหม่', '更新') }, el('span', {}, '⟳')), el('button.icon', { onclick: settings, 'aria-label': two('ตั้งค่า', '設定') }, '⚙︎')), main);
-  main.scrollTop = at; badge(need.length);
+  const old = document.querySelector('main.list'), at = old ? old.scrollTop : 0, title = PAGES().find((x) => x[0] === S.page)[1];
+  const main = el('main.list', {}, S.push === false && canPush() && S.page === 'talk' ? el('div.bar', {}, el('b', {}, two('เปิดแจ้งเตือน', '通知をオンにする')), el('small', {}, two('เมื่อมีคำถามใหม่ มือถือจะเด้งเตือน', '新しい質問が来たら、スマホに知らせます')), el('button.go', { onclick: pushOn }, two('เปิด', 'オンにする'))) : null,
+    S.err ? el('div.warn', { style: 'margin:10px 16px', role: 'alert' }, S.err) : null, { talk: pTalk, pay: pPay, order: pOrder, stock: pStock, more: pMore }[S.page]());
+  app.replaceChildren(el('header.top1', {}, el('h1', {}, title), el('button.icon.ref', { onclick: () => { loadList(); if (S.page !== 'talk') loadShop(); if (S.page === 'more') loadSum(); }, 'aria-label': two('โหลดใหม่', '更新') }, el('span', {}, '⟳')), langs()), main, ...(S.page === 'order' && S.shop ? [el('div.fab', {}, el('button.plus', { onclick: () => newOrder() }, ico('plus'), two('ลงออเดอร์', '注文を登録')))] : []), nav());
+  main.scrollTop = at; badge(waiting().length);
+}
+function pTalk() {
+  const L = S.list, need = waiting(), later = L.filter((p) => p.state === 'later'), rest = L.filter((p) => !p.state), all = S.tab === 'all';
+  return [seg('tab', [['need', two('รอตอบ', '返事が必要'), need.length], ['all', two('ทั้งหมด', 'すべて')]]),
+    need.length ? need.map(person) : all ? null : el('div.empty', {}, two('ตอบครบแล้วค่ะ 🎉', '返事が必要な人はいません 🎉')),
+    later.length ? [el('div.sec', {}, two('รอแจ้งลูกค้า', '連絡の約束')), later.map(person)] : null,
+    all && rest.length ? [el('div.sec', {}, two('คุยล่าสุด', '最近の会話')), rest.map(person)] : null];
 }
 const badge = (n) => { try { if (n) navigator.setAppBadge && navigator.setAppBadge(n); else navigator.clearAppBadge && navigator.clearAppBadge(); } catch (e) { /* not supported */ } };
 function loadList(quiet) {
@@ -297,11 +403,11 @@ async function refresh() {
   const have = {}; Object.entries(S.talks).forEach(([id, t]) => { if (t.hash) have[id] = t.hash; });
   const t0 = Date.now(); refresh.on = api('people', { have, lang: LANG }); const r = await refresh.on; refresh.on = null; document.body.classList.remove('loading');
   if (r.ok && t0 < (S.touch || 0)) refresh.again = true;   // asked before the last answer went out: already old
-  else if (r.ok) took(r); else if (r.error === 'login' || r.error === 'not_member') return locked(r); else if (!S.list && S.view === 'list') stop(why(r), () => loadList());
+  else if (r.ok) { took(r); faces(); } else if (r.error === 'login' || r.error === 'not_member') return locked(r); else if (!S.list && S.view === 'list') stop(why(r), () => loadList());
   if (refresh.again) { refresh.again = false; return refresh(); }
 }
 /** This phone may not see customers (any more): nothing of them stays on it. */
-function locked(r) { store.drop('snap'); store.drop('copy'); S.list = null; S.pays = []; S.talks = {}; S.live = []; S.one = null; if (r.error === 'login') return S.view === 'pair' ? null : pair(); S.view = 'stop'; ++S.seq; stop(why(r), () => { S.view = 'list'; loadList(); }); }
+function locked(r) { store.drop('snap'); store.drop('shop'); S.shop = null; S.sum = null; store.drop('copy'); store.drop('faces'); Object.keys(FACES).forEach((id) => delete FACES[id]); S.list = null; S.pays = []; S.talks = {}; S.live = []; S.one = null; if (r.error === 'login') return S.view === 'pair' ? null : pair(); S.view = 'stop'; ++S.seq; stop(why(r), () => { S.view = 'list'; loadList(); }); }
 function took(r) {
   const was = S.talks, talks = {}; (r.same || []).forEach((id) => { if (was[id]) talks[id] = was[id]; });
   Object.entries(r.talks || {}).forEach(([id, t]) => { talks[id] = { ...t, face: t.face || (was[id] || {}).face || '' }; });
@@ -384,7 +490,7 @@ function menuBubbles(t, a) {
   return [el('div.b.tap', {}, avatar(one), el('div.x', {}, el('i', {}, two('👆 กดปุ่ม', '👆 ボタンを押した')), two(a.b[1], a.b[0])), el('div.w', {}, hm(t.at))),
     el('div.b.me.auto', {}, el('div.parts', {}, el('i', {}, two('LINE ตอบอัตโนมัติ', 'LINEの自動返信')), a.a.map(part)), el('div.w', {}, hm(t.at)))];
 }
-const avatar = (one) => el('div.f', { style: 'background:' + hue(one.person) }, one.face ? el('img', { src: one.face, alt: '' }) : [...(one.item.name || '?')][0]);
+const avatar = (one) => el('div.f', { style: 'background:' + hue(one.person) }, pic(one.person, one.item.name, one.face));
 const aiPics = (t) => t.imgs.map((p) => el('button.x.p', { onclick: () => showBig(p.b), 'aria-label': two('ดูรูป', '写真を見る') }, el('img', { src: p.s, alt: two('รูปที่ AI ส่ง', 'AIが送った写真') })));
 function bubble(t) {
   const tap = t.who === 'customer' && !t.photo && pressed(t.th); if (tap) return menuBubbles(t, tap);
@@ -412,9 +518,9 @@ function drawOne(jump) {
   const { item: q, photos } = S.one, old = document.querySelector('main'), at = old ? old.scrollTop : 0, low = old && old.scrollHeight - old.scrollTop - old.clientHeight < 80;
   const main = el('main', {}, talkNode());
   app.replaceChildren(
-    el('header', {}, el('button.icon', { onclick: () => loadList(), 'aria-label': two('กลับ', '一覧へ') }, '‹'), el('div.t', {}, el('b', {}, san(q.name)), q.aiOff ? el('small', {}, '⏸️ ' + two('AI หยุดอยู่', 'AI停止中')) : null),
+    el('header', {}, el('button.icon', { onclick: () => loadList(), 'aria-label': two('กลับ', '一覧へ') }, ico('back')), el('span.f.hf', { style: 'background:' + hue(S.one.person) }, pic(S.one.person, q.name, S.one.face)), el('div.t', {}, el('b', {}, san(q.name)), q.aiOff ? el('small', {}, '⏸️ ' + two('AI หยุดอยู่', 'AI停止中')) : null),
       el('button.icon', { onclick: menu, 'aria-label': two('เมนู', 'メニュー') }, '⋯')),
-    main, box(q, photos));
+    el('div', { id: 'strip', style: 'flex:none' }, strip()), main, box(q, photos));
   main.scrollTop = jump || low ? main.scrollHeight : at;
   document.querySelectorAll('[data-photo]').forEach(loadPhoto);
 }
@@ -561,6 +667,7 @@ function menu() {
   const note = el('textarea', { placeholder: two('เช่น บอกว่าส่งได้', '例: 送れると答えた'), rows: 2, 'aria-label': two('ตอบไปว่าอะไร', '何と答えたか') });
   const v = el('div.veil', { onclick: (e) => { if (e.target === v) close(); } }, el('div.sheet', { role: 'dialog' },
     q.open ? [el('h2', {}, two('ตอบในแชทร้านแล้ว', '公式LINEで返信済み')), el('small', { style: 'margin-bottom:8px' }, two('ไม่ส่งถึงลูกค้า แค่บอก AI', 'お客様には送りません。内容をAIに伝えます')), el('div.row', {}, note), el('button.go', { onclick: () => act('done', { note: note.value }) }, two('ปิดคำถามนี้', '返事が済んだことにする'))] : null,
+    S.shop ? el('button.go.light', { onclick: () => { close(); newOrder({ id: S.one.person, name: q.name }); } }, ico('order'), two('ลงออเดอร์ของลูกค้าคนนี้', 'この人の注文を登録')) : null,
     el('button.go.light', { onclick: () => act('ai', { on: q.aiOff }) }, q.aiOff ? two('เปิด AI อีกครั้ง', 'AIを再開する') : two('หยุด AI 12 ชม.', 'AIを12時間止める')),
     el('button.go.light', { onclick: close }, two('ปิด', '閉じる'))));
   document.body.append(v);
@@ -615,7 +722,7 @@ async function pair() {
     if (n !== S.seq || document.hidden) return;
     if (Date.now() - from > 600000) { clearInterval(pair.t); return pair(); }
     const p = await api('people'); if (!p.ok || n !== S.seq) return;
-    clearInterval(pair.t); S.view = 'list'; S.seq++; took(p); checkPush(); live();
+    clearInterval(pair.t); S.view = 'list'; S.seq++; took(p); checkPush(); live(); loadShop();
   }, 4000);
 }
 
@@ -623,13 +730,14 @@ function wait() { app.replaceChildren(el('div.wait', {}, el('div', {}, el('div.s
 function stop(text, again) { app.replaceChildren(el('div.wait', {}, el('div', {}, text, again ? el('button.go', { onclick: again }, two('ลองอีกครั้ง', 'もう一度')) : null, S.list ? el('button.go.light', { onclick: () => loadList() }, two('ดูรายการ', '一覧へ')) : null))); }
 
 /** Back in front of somebody's eyes, or a notification came: ask now, and start the waiting request again (iOS cuts it off in the background). */
-function fresh() { if (document.hidden || S.view === 'pair' || S.view === 'stop') return; hush(); live(); refresh(); }
+function fresh() { if (document.hidden || S.view === 'pair' || S.view === 'stop') return; hush(); live(); refresh(); if (oldShop(60000)) loadShop(); }
 function go() {
   const u = new URLSearchParams(location.search).get('u'); let had = null; try { had = JSON.parse(store.get('snap') || 'null'); } catch (e) { had = null; }
   if (had && had.list) S = { ...S, list: had.list, pays: had.pays || [], me: had.me, talks: had.talks || {} };
+  try { S.shop = JSON.parse(store.get('shop') || 'null'); } catch (e) { S.shop = null; }
   const c = copyKept(), at = u ? 'u:' + u : c ? c.person : '';
   if (at) { openOne(at); refresh(); } else loadList();
-  live();
+  live(); loadShop();
 }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -640,10 +748,320 @@ if ('serviceWorker' in navigator) {
     if (S.text && S.view === 'one') return; if (m.open) { openOne('u:' + m.open); refresh(); } else loadList();
   });
 }
+/* ================= one app (2027-01-01, ZEN): orders, stock and figures (OrderBook.js behind StaffApi.js "shop") ================= */
+const PATH = { talk: 'M4 5.5h16v11H10l-4.5 3.5v-3.5H4z', pay: 'M3.5 6.5h17v11h-17zM12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2M6.5 12h.01M17.5 12h.01', order: 'M12 3l8 4.2v9.6L12 21l-8-4.2V7.2zM4 7.2l8 4.3 8-4.3M12 11.5V21M8 5.1l8 4.3', stock: 'M8.2 9.5a6 6 0 1 0 7.6 0M8.5 3.5h7L18 6.6 12 11 6 6.6z', more: 'M4 6.5h16M4 12h16M4 17.5h16', x: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', truck: 'M3 6.5h11v10H3zM14 10h4l3 3.2v3.3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', tagi: 'M4 4h8l8 8-8 8-8-8zM8.2 8.2h.01', book: 'M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h3', bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4', gem: 'M7.5 4h9l4 5L12 20 3.5 9zM3.5 9h17M9 9l3 11 3-11' };
+function ico(k) { const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); s.setAttribute('class', 'ic'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', PATH[k]); s.append(p); return s; }
+const B = (n) => '฿' + (Number(n) || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
+/** Ring code -> the name on the screen and its picture. Codes that are not here (new rings) get their name from the product list. */
+const MODEL = { MR011: 'TIMELESS', MR012: 'TIMELESS', MR021: 'AURA', MR022: 'AURA', MR031: 'PURE', MR032: 'PURE', MR041: 'LITTLE WIN', MR042: 'LITTLE WIN', MR055: 'SELF CROWN', MR060: 'FULL CIRCLE', MR071: 'YES', MR072: 'YES', MR081: 'MADAME', MR082: 'MADAME', MR091: 'FRAME ME', MR100: 'DAILY GLOW', MR110: 'DEWY' };
+const PICS = new Set(['TIMELESS', 'AURA', 'PURE', 'LITTLE WIN', 'SELF CROWN', 'FULL CIRCLE', 'YES', 'MADAME', 'FRAME ME', 'DAILY GLOW']);
+const prod = (code) => ((S.shop || {}).products || []).find((p) => p.code === code);
+const modelOf = (code) => { const p = MODEL[code] ? null : prod(code); return MODEL[code] || (p ? String(p.name || p.model).replace(/^MIORA\s+/i, '').replace(/\s*\(.*\)/, '').replace(/\s*[\d.]+ct$/, '').toUpperCase() : code); };
+const caratOf = (code) => { const c = String((prod(code) || {}).carat || ''); return /^[\d.]+ct$/.test(c) ? c : ''; };
+const ring = (m) => (PICS.has(m) ? el('img.ring', { src: 'rings/' + m.toLowerCase().replace(/ /g, '-') + '.jpg', alt: '', onerror: (e) => e.target.replaceWith(el('span.ring', {}, ico('gem'))) }) : el('span.ring', {}, ico('gem')));
+const SPECIAL = 'MR999', own = (it) => it.code === SPECIAL;
+const itName = (it) => (own(it) ? it.name || two('สั่งพิเศษ', '特別注文') : modelOf(it.code));
+const itRing = (it) => (own(it) ? ring('') : ring(modelOf(it.code)));
+const itWhat = (it) => [own(it) ? '' : caratOf(it.code), it.size].filter(Boolean).join(' · ');
+const nameKey = (n) => String(n || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const PROV = Object.fromEntries('กรุงเทพ:バンコク กรุงเทพมหานคร:バンコク กระบี่:クラビ กาญจนบุรี:カンチャナブリ กาฬสินธุ์:カラシン กำแพงเพชร:カムペーンペット ขอนแก่น:コンケン จันทบุรี:チャンタブリ ฉะเชิงเทรา:チャチュンサオ ชลบุรี:チョンブリ ชัยนาท:チャイナート ชัยภูมิ:チャイヤプーム ชุมพร:チュムポーン เชียงราย:チェンライ เชียงใหม่:チェンマイ ตรัง:トラン ตราด:トラート ตาก:ターク นครนายก:ナコーンナーヨック นครปฐม:ナコンパトム นครพนม:ナコンパノム นครราชสีมา:コラート นครศรีธรรมราช:ナコンシータマラート นครสวรรค์:ナコンサワン นนทบุรี:ノンタブリ นราธิวาส:ナラティワート น่าน:ナーン บึงกาฬ:ブンカーン บุรีรัมย์:ブリーラム ปทุมธานี:パトゥムターニー ประจวบคีรีขันธ์:プラチュワップキーリーカン ปราจีนบุรี:プラーチーンブリ ปัตตานี:パッタニー พระนครศรีอยุธยา:アユタヤ อยุธยา:アユタヤ พะเยา:パヤオ พังงา:パンガー พัทลุง:パッタルン พิจิตร:ピチット พิษณุโลก:ピサヌローク เพชรบุรี:ペッチャブリ เพชรบูรณ์:ペッチャブーン แพร่:プレー ภูเก็ต:プーケット มหาสารคาม:マハーサーラカーム มุกดาหาร:ムックダーハーン แม่ฮ่องสอน:メーホンソン ยโสธร:ヤソートーン ยะลา:ヤラー ร้อยเอ็ด:ローイエット ระนอง:ラノーン ระยอง:ラヨーン ราชบุรี:ラーチャブリ ลพบุรี:ロッブリー ลำปาง:ランパーン ลำพูน:ランプーン เลย:ルーイ ศรีสะเกษ:シーサケート สกลนคร:サコンナコン สงขลา:ソンクラー สตูล:サトゥーン สมุทรปราการ:サムットプラカーン สมุทรสงคราม:サムットソンクラーム สมุทรสาคร:サムットサーコーン สระแก้ว:サケーオ สระบุรี:サラブリ สิงห์บุรี:シンブリ สุโขทัย:スコータイ สุพรรณบุรี:スパンブリ สุราษฎร์ธานี:スラートターニー สุรินทร์:スリン หนองคาย:ノーンカーイ หนองบัวลำภู:ノーンブワラムプー อ่างทอง:アーントーン อำนาจเจริญ:アムナートチャルーン อุดรธานี:ウドンターニー อุตรดิตถ์:ウッタラディット อุทัยธานี:ウタイターニー อุบลราชธานี:ウボンラーチャターニー'.split(' ').map((x) => x.split(':')));
+const place = (o) => (PROV[o.place] ? two(o.place, PROV[o.place]) : '');
+
+/* ---- data ---- */
+/** The list (without addresses and costs) stays on the phone, so that these pages open at once too. */
+function keepShop(a) {
+  S.shop = { ...a, at: Date.now() }; S.shopErr = '';
+  store.set('shop', JSON.stringify({ ...a, at: 0, products: a.products.map(({ cost, ...p }) => p) }));
+}
+const SHOP_ERR = () => ({ bad_status: two('รายการนี้เปลี่ยนสถานะไปแล้ว ดูรายการใหม่นะคะ', 'もう状態が変わっています。新しい一覧を確認してください'), not_found: two('ไม่พบรายการนี้', '見つかりません'), not_owner: two('เฉพาะเจ้าของร้านค่ะ', 'オーナーだけが使えます'), item_locked: two('ส่งแล้ว แก้แหวนไม่ได้ค่ะ', '発送した後は、指輪は変えられません（サイズ交換を使ってください）'), discount_too_large: two('ส่วนลดมากเกินไป', '値引きが大きすぎます'), setup_needed: two('ชีตไม่ครบ', 'シートの列が足りません'), no_change: two('ตัวเลขเท่าเดิมค่ะ', '数が同じです'), friend_and_discount: two('ใช้ส่วนลดซ้อนกันไม่ได้', '友だち価格と値引きは一緒に使えません') });
+const FIELD = () => ({ line_name: two('ชื่อลูกค้า', 'お客様の名前'), items: two('แหวน', '指輪'), code: two('แหวน', '指輪'), size: two('ไซซ์', 'サイズ'), tracking_no: two('เลขพัสดุ', '追跡番号'), custom_name: two('ชื่อแหวน', '指輪の名前'), unit_price: two('ราคา', '値段'), custom_cost: two('ต้นทุน', '原価'), price: two('ราคา', '値段'), ring_cost: two('ต้นทุน', '原価'), amount: two('จำนวนเงิน', '金額'), date: two('วันที่', '日付'), category: two('ประเภท', '種類'), qty: two('จำนวน', '個数'), actual: two('จำนวน', '個数') });
+function shopSay(errors) {
+  const e = (errors || [])[0] || {};
+  return e.code === 'required' ? two('กรอก “' + (FIELD()[e.field] || e.field) + '” ก่อนนะคะ', '「' + (FIELD()[e.field] || e.field) + '」を入れてください') : SHOP_ERR()[e.code] || two('ลองอีกครั้งนะคะ', 'うまくいきませんでした。もう一度押してください');
+}
+async function shop(op, data) {
+  const r = await api('shop', { op, ...data });
+  if (r.error === 'login' || r.error === 'not_member') { document.querySelectorAll('.veil').forEach((v) => v.remove()); locked(r); return { ok: false, gone: true }; }
+  if (!r.ok || !r.res) return { ok: false, say: why(r) + (r.error === 'network' && data && data.rid ? '\n' + two('ถ้าบันทึกไปแล้ว กดซ้ำก็ไม่เพิ่มค่ะ', '記録が済んでいても、二重にはなりません') : '') };
+  if (r.all && r.all.ok) keepShop(r.all);
+  const x = r.res; if (!x.ok && !x.needsConfirm) x.say = shopSay(x.errors);
+  return x;
+}
+async function loadShop() {
+  if (loadShop.on) return; loadShop.on = true; const t0 = Date.now(), r = await shop('all'); loadShop.on = false;
+  if (r.gone) return;
+  if (r.ok) { if (!S.shop || (S.shop.at || 0) < t0) keepShop(r); } else S.shopErr = r.say;
+  shopNews();
+}
+/** Newer orders under the same screen. */
+function shopNews() {
+  if (S.view === 'list' && S.list && !document.querySelector('.veil')) drawList();
+  if (S.view === 'one' && S.one) { const s = document.getElementById('strip'); if (s) s.replaceChildren(...strip()); }
+}
+const oldShop = (ms) => !S.shop || Date.now() - (S.shop.at || 0) > ms;
+/** The orders of a customer, by the LINE name (the order book knows no LINE ID). Not when two customers have the same name. */
+function ordersOf(name) {
+  const k = nameKey(name); if (!k || !S.shop || (S.list || []).filter((p) => nameKey(p.name) === k).length > 1) return [];
+  return S.shop.orders.filter((o) => o.st !== 'cancelled' && nameKey(o.name) === k);
+}
+const chatOf = (o) => { const k = nameKey(o.name), l = (S.list || []).filter((p) => nameKey(p.name) === k); return l.length === 1 ? l[0] : null; };
+const ORDER = { ship: 'pending_shipment', wait: 'pending_payment', sent: 'shipped' };
+const waits = (o) => o.items.some((i) => i.wait);
+const stText = (o) => ({ pending_shipment: waits(o) ? two('โอนแล้ว · รอแหวนเข้า', '入金済み・指輪の入荷待ち') : two('โอนแล้ว · รอส่ง', '入金済み・発送待ち'), pending_payment: two('รอโอน', '入金待ち'), shipped: two('ส่งแล้ว', '発送済み') + (o.track ? ' ' + o.track : ''), cancelled: two('ยกเลิกแล้ว', 'キャンセル') })[o.st] || '';
+
+/* ---- pieces ---- */
+function toast(t) { document.querySelectorAll('.toast').forEach((n) => n.remove()); const n = el('div.toast', { role: 'status' }, t); document.body.append(n); setTimeout(() => n.remove(), 2600); }
+async function copyText(text) {
+  let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { const a = el('textarea', { value: text, style: 'position:fixed;top:0;opacity:0' }); document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) { ok = false; } a.remove(); }
+  toast(ok ? two('คัดลอกแล้ว', 'コピーしました') : two('คัดลอกไม่ได้', 'コピーできませんでした'));
+}
+/** A sheet from below. draw(s) gives its content; s.run(op, data, done) talks to the program, shows what it asks back, and never does a thing twice. */
+function sheet(draw) {
+  const box = el('div.sheet', { role: 'dialog', 'aria-modal': 'true' }), v = el('div.veil', { onclick: (e) => { if (e.target === v && !s.busy) s.close(); } }, box), sid = Math.random().toString(36).slice(2, 10);
+  const s = { busy: '', err: '', ask: null,
+    close() { v.remove(); shopNews(); },
+    paint() { const at = box.scrollTop, rr = box.querySelector('.rr'), x = rr ? rr.scrollLeft : 0; box.replaceChildren(...[draw(s)].flat(9).filter(Boolean)); box.scrollTop = at; const r2 = box.querySelector('.rr'); if (r2) r2.scrollLeft = x; },
+    head: (t, pic) => el('div.line', {}, pic || null, el('h2', {}, t), el('button.cls', { onclick: () => s.close(), 'aria-label': two('ปิด', '閉じる') }, ico('x'))),
+    async run(op, data, done, sure) {
+      if (s.busy) return; s.busy = op; s.err = ''; s.ask = null; s.paint();
+      const body = JSON.stringify([op, data]), rid = sid + [...body].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36) + (sure ? 's' : '');
+      const r = await shop(op, { ...data, rid, sure: sure || undefined }); s.busy = ''; if (r.gone) return;
+      if (r.ok) { done(r); return; }
+      if (r.needsConfirm) s.ask = { text: askText(r.warnings), go: () => s.run(op, data, done, true) }; else s.err = r.say;
+      if (v.isConnected) { s.paint(); const w = box.querySelector('.warn'); if (w) w.scrollIntoView({ block: 'nearest' }); }
+    },
+    /** The button at the end: with the spinner, what went wrong, or the question before it. */
+    foot(text, press, o = {}) {
+      if (s.ask && !o.extra) return [el('div.warn', { role: 'alert' }, s.ask.text), el('button.go', { onclick: s.ask.go }, two('ใช่ ทำต่อ', 'はい、進める')), el('button.go.light', { onclick: () => { s.ask = null; s.paint(); } }, two('ไม่', 'やめる'))];
+      return [s.err && !o.extra ? el('div.warn', { role: 'alert' }, s.err) : null, el('button.go' + (o.cls || ''), { onclick: press, disabled: !!s.busy || o.off }, s.busy && s.busy === o.op ? el('span.spin.s') : o.ico ? ico(o.ico) : null, text)];
+    } };
+  document.body.append(v); s.paint(); return s;
+}
+const orderName = (no) => { const o = S.shop && S.shop.orders.find((x) => x.no === no); return o ? san(o.name) : no; };
+function askText(W) {
+  return (W || []).map((w) => (w.code === 'twin' ? two('มีออเดอร์ชื่อและยอดเดียวกันแล้ว (' + w.no + ') จะลงอีกใบไหมคะ?', '同じ名前・同じ金額の注文が、もうあります（' + w.no + '）。もう1つ登録しますか？')
+    : w.code === 'alloc' ? two('แหวนที่เข้ามาจะให้ออเดอร์ที่รออยู่ก่อนค่ะ', '入荷した指輪は、待っている注文に先に入ります') + '\n' + w.list.map((a) => '・' + orderName(a.order_no) + '  ' + modelOf(a.code) + ' ' + itWhat(a)).join('\n')
+      : w.code === 'ready_but_no_stock' || w.code === 'exchange_no_stock' ? two('ไซซ์นี้ไม่มีในสต็อก', 'このサイズは在庫がありません。取り寄せになります') : w.code === 'discount_over_friend' ? two('ส่วนลดมากกว่าปกติ', '値引きがいつもより大きいです')
+        : two('ตรวจอีกครั้งนะคะ', '内容をもう一度確かめてください') + ' (' + w.code + ')')).join('\n');
+}
+const field = (label, f, k, o = {}) => el('label.fld', {}, el('span', {}, label), el(o.area ? 'textarea' : 'input', { value: f[k] || '', rows: o.area ? 3 : undefined, type: o.area ? undefined : o.type || 'text', inputmode: o.mode, placeholder: o.hint || '', autocomplete: 'off', oninput: (e) => { f[k] = e.target.value; if (o.then) o.then(); } }));
+const pick2of = (list, now, set) => el('div.seg2', { role: 'group' }, list.map(([v, t]) => el('button' + (v === now ? '.on' : ''), { type: 'button', 'aria-pressed': String(v === now), onclick: () => set(v) }, t)));
+const seg = (key, list) => el('div.seg', {}, list.map(([v, t, n]) => el('button' + (S[key] === v ? '.on' : ''), { onclick: () => { S[key] = v; const m = document.querySelector('main.list'); if (m) m.scrollTop = 0; drawList(); }, 'aria-pressed': String(S[key] === v) }, t, n === undefined ? null : el('em', {}, n))));
+const loading = () => (S.shopErr ? el('div.empty', {}, S.shopErr, el('button.go', { onclick: () => { S.shopErr = ''; drawList(); loadShop(); } }, two('ลองอีกครั้ง', 'もう一度'))) : el('div.empty', {}, el('div.spin'), two('กำลังโหลด', '読み込んでいます')));
+
+/* ---- the five places ---- */
+const PAGES = () => [['talk', two('แชท', '会話')], ['pay', two('ยอดโอน', '入金')], ['order', two('ออเดอร์', '注文・発送')], ['stock', two('สต็อก', '在庫')], ['more', two('อื่น ๆ', 'その他')]];
+const payNews = () => (S.pays || []).filter((p) => (p.at > paySeen() && !payOk(p)) || (ODD.test(p.text) && !payOk(p))).length;
+function nav() {
+  const n = { talk: waiting().length, pay: payNews(), order: S.shop ? S.shop.orders.filter((o) => o.st === ORDER.ship && !waits(o)).length : 0 };
+  return el('nav', { 'aria-label': two('เมนู', 'メニュー') }, PAGES().map(([k, t]) => el('button' + (S.page === k ? '.on' : ''), { onclick: () => goPage(k), 'aria-current': S.page === k ? 'page' : null }, ico(k), t, n[k] ? el('i', {}, n[k]) : null)));
+}
+function goPage(k) {
+  if (S.page !== k) { S.paySeen = undefined; const m = document.querySelector('main.list'); if (m) m.scrollTop = 0; }
+  S.page = k; S.err = ''; drawList(); if (k !== 'talk' && oldShop(20000)) loadShop(); if (k === 'more') loadSum();
+}
+
+/* ---- payments: one line each (ZEN 12/31: the cards were too big) ---- */
+const payOrder = (p) => ordersOf(p.name).find((o) => (o.sum === p.amount || (ODD.test(p.text) && p.kind === 'ring')) && Date.parse(o.at) - p.at < 5 * 864e5 && p.at - Date.parse(o.at) < 20 * 864e5);
+/** Paid in the last three days, and nobody has put it into the order book yet. */
+function noOrder(p) {
+  if (!S.shop || !S.shop.at || !p.amount || p.amount < 500 || Date.now() - p.at > 3 * 864e5 || p.text.startsWith('⏳') || (ODD.test(p.text) && p.kind !== 'ring')) return false;
+  const near = S.shop.orders.filter((o) => o.st !== 'cancelled' && Math.abs(Date.parse(o.at) - p.at) < 3 * 864e5);
+  return !near.some((o) => nameKey(o.name) === nameKey(p.name)) && !near.some((o) => o.sum === p.amount && !chatOf(o));
+}
+function payRow(p, seen) {
+  const odd = ODD.test(p.text), ok = odd && payOk(p), L = String(p.text).split('\n').filter((l) => !(ok && ODD.test(l))), warn = L[0].startsWith('⚠'), bad = L.some((l) => /⚠/.test(l)), hold = L[0].startsWith('⏳'), o = payOrder(p);
+  const more = L.slice(warn ? 1 : 2).filter((l) => !/^(สลิปจริง · |เช็กแอปธนาคาร|✅)/.test(l)), first = o && o.items[0];
+  const sub = [first ? el('small', {}, el('span.brand', {}, itName(first)), ' ' + itWhat(first) + (o.items.length > 1 ? ' +' + (o.items.length - 1) : '')) : null, more.length ? el('small', {}, payLines(more.join('\n'))) : null, hold ? el('small', {}, two('รอข้อมูลธนาคาร', '銀行の記録を待っています')) : null, warn && !more.length ? el('small', {}, two('ต้องตรวจสอบ', '要確認')) : null];
+  return el('div.pay1' + (bad ? '.bad' : hold ? '.hold' : odd ? '.did' : ''), {}, el('button.pr', { onclick: () => (o ? orderSheet(o.no) : openOne(p.id)) }, first ? itRing(first) : face(p), el('span.m', {}, el('b', {}, san(p.name)), sub),
+    el('span.amt', {}, el('b', {}, p.amount ? B(p.amount) : '—'), p.at > seen && !ok ? el('span.new', {}, two('ใหม่', '新着')) : null, el('small', {}, hm(p.at) + ' '), el('i' + (bad ? '.no' : ''), {}, hold ? '…' : bad ? '!' : '✓'))),
+    hold ? payAgain(p) : odd ? payAsk(p) : null, noOrder(p) ? el('button.regb', { onclick: () => newOrder({ id: p.id, name: p.name, pay: p }) }, two('＋ ลงออเดอร์', '＋ 注文を登録')) : null);
+}
+function pPay() {
+  const seen = S.paySeen === undefined ? (S.paySeen = paySeen()) : S.paySeen, all = S.pays || [], todo = all.filter((p) => ODD.test(p.text) && !payOk(p)), rest = all.filter((p) => !todo.includes(p));
+  if (all.length) store.set('pay', String(all[0].at));
+  const days = []; rest.forEach((p) => { const d = day(p.at); if (!days.length || days[days.length - 1].d !== d) days.push({ d, l: [] }); days[days.length - 1].l.push(p); });
+  return [el('div.hint', {}, two('เช็กยอดเข้าในแอปธนาคารก่อนส่งของนะคะ', '発送の前に、銀行アプリで着金を確認してください')),
+    todo.length ? [el('h3.sec', {}, two('ต้องเลือกค่ะ', '確認が必要')), todo.map((p) => payRow(p, seen))] : null,
+    days.map((x) => [el('h3.sec', {}, x.d === day(Date.now()) ? two('วันนี้', '今日') : x.d, el('small', {}, B(x.l.reduce((a, p) => a + p.amount, 0)) + ' · ' + x.l.length + two(' รายการ', '件'))), x.l.map((p) => payRow(p, seen))]),
+    all.length ? null : el('div.empty', {}, two('ยังไม่มียอดโอน', 'まだ入金はありません'))];
+}
+
+/* ---- orders ---- */
+function pOrder() {
+  if (!S.shop) return loading();
+  const all = S.shop.orders, of = (k) => all.filter((o) => o.st === ORDER[k]), L = of(S.ord), q = nameKey(S.find);
+  if (S.ord === 'ship') L.sort((a, b) => waits(a) - waits(b) || (Date.parse(a.paid || a.at) - Date.parse(b.paid || b.at)));
+  const body = el('div'), fill = () => { const k = nameKey(S.find), l = S.ord === 'sent' && k ? L.filter((o) => nameKey(o.name).includes(k) || o.track.toLowerCase().includes(k) || o.no.includes(k)) : L; body.replaceChildren(...(l.length ? l.slice(0, 80).map(orderCard) : [el('div.empty', {}, two('ไม่มีรายการค่ะ', 'ここには何もありません'))])); };
+  fill();
+  return [seg('ord', [['ship', two('ต้องส่ง', '発送する'), of('ship').length], ['wait', two('รอโอน', '入金待ち'), of('wait').length], ['sent', two('ส่งแล้ว', '発送済み'), of('sent').length]]),
+    S.ord === 'sent' && L.length > 6 ? el('label.fld', { style: 'margin:12px 16px 0' }, el('input', { type: 'search', value: S.find || '', placeholder: two('ค้นหาชื่อ / เลขพัสดุ', '名前・追跡番号でさがす'), 'aria-label': two('ค้นหา', 'さがす'), oninput: (e) => { S.find = e.target.value; fill(); } })) : null, body];
+}
+const tags = (o) => [o.gift ? el('span.tag.n', {}, two('ของขวัญ', 'ギフト')) : null, waits(o) && o.st !== 'shipped' ? el('span.tag.y', {}, two('รอแหวนเข้า', '入荷待ち')) : null, !o.place && o.st !== 'shipped' ? el('span.tag.r', {}, two('ไม่มีที่อยู่', '住所なし')) : null, o.late ? el('span.tag.y', {}, two('เกินเวลาโอน', '入金が遅れています')) : null].filter(Boolean);
+function orderCard(o) {
+  const a = o.items[0] || {}, t = tags(o);
+  return el('div.ord', {}, el('button.hd', { onclick: () => orderSheet(o.no) }, itRing(a), el('span.m', {}, el('span.brand.rn', {}, itName(a)), el('b', {}, itWhat(a)), o.items.slice(1).map((i) => el('span.more1', {}, '＋ ' + itName(i) + ' ' + itWhat(i))),
+    el('span.who1', {}, [san(o.name), place(o)].filter(Boolean).join(' · ')), el('small', {}, B(o.sum) + ' · ' + when(Date.parse(o.st === 'shipped' ? o.sent || o.at : o.paid || o.at))), t.length ? el('span.tags', {}, t) : null)),
+    o.st === ORDER.ship && !waits(o) ? el('div.act', {}, el('button.go', { onclick: () => shipSheet(o.no) }, ico('truck'), two('ส่งแล้ว ใส่เลขพัสดุ', '発送した（番号を入れる）'))) : o.st === ORDER.wait ? el('div.act', {}, el('button.go.light', { onclick: () => paidSheet(o) }, ico('pay'), two('โอนแล้ว', '入金を確認した'))) : o.st === ORDER.sent && o.track ? track(o) : null);
+}
+const track = (o) => el('div.trk', {}, el('b', {}, o.track), /^[A-Z0-9-]{8,}$/i.test(o.track) ? el('button', { onclick: () => copyText(o.track) }, two('คัดลอก', 'コピー')) : null);
+function paidSheet(o) {
+  sheet((s) => [s.head(two('ได้รับเงินแล้วใช่ไหมคะ?', '入金を確認しましたか？')), el('div.kv', {}, el('div', {}, el('span', {}, san(o.name)), el('b', {}, B(o.sum)))), s.foot(two('ใช่ โอนแล้ว', 'はい、入金済みにする'), () => s.run('paid', { no: o.no }, () => { s.close(); toast(two('บันทึกแล้วค่ะ', '入金済みにしました')); }), { op: 'paid' })]);
+}
+const addrText = (d) => [d.who, d.phone, d.address].filter(Boolean).join('\n');
+/** One order with its address. The address is asked for only here and is never kept on the phone. */
+function orderSheet(no) {
+  let d = null, bad = '', edit = null, kill = false;
+  const o = () => S.shop.orders.find((x) => x.no === no);
+  const load = async () => { const r = await shop('order', { no }); if (r.gone) return; if (r.ok) d = r.order; else bad = r.say; s.paint(); };
+  const s = sheet((s) => {
+    const x = o(); if (!x) return [s.head('')];
+    const done = (t) => (r) => { toast(t); kill = false; edit = null; load(); s.paint(); }, its = d ? d.items : x.items, c = chatOf(x), open = x.st === ORDER.ship || x.st === ORDER.wait;
+    if (edit) return [s.head(two('แก้ไขออเดอร์', '注文を直す')), field(two('ชื่อใน LINE', 'LINEの名前'), edit, 'name'), field(two('ชื่อผู้รับ', '受取人の名前'), edit, 'who'), field(two('เบอร์โทร', '電話番号'), edit, 'phone', { mode: 'tel' }), field(two('ที่อยู่', '住所'), edit, 'address', { area: true }), field(two('โน้ต', 'メモ'), edit, 'note'), x.st === ORDER.sent ? field(two('เลขพัสดุ', '追跡番号'), edit, 'track') : null,
+      open ? edit.items.map((i) => (own(i) ? null : el('div.f2', {}, el('label.fld', {}, el('span', {}, two('แหวน', '指輪')), el('select', { onchange: (e) => { i.code = e.target.value; } }, S.shop.products.filter((p) => p.on || p.code === i.code).map((p) => el('option', { value: p.code, selected: p.code === i.code }, modelOf(p.code) + ' ' + caratOf(p.code))))), sizePick(i)))) : null,
+      s.foot(two('บันทึก', '保存する'), () => s.run('save', { no, input: { name: edit.name, who: edit.who, phone: edit.phone, address: edit.address, note: edit.note, ...(x.st === ORDER.sent ? { track: edit.track } : {}) }, items: open ? edit.items.filter((i) => !own(i)).map((i) => ({ id: i.id, code: i.code, size: i.size })) : [] }, done(two('บันทึกแล้วค่ะ', '保存しました'))), { op: 'save' }), el('button.go.light', { disabled: !!s.busy, onclick: () => { edit = null; s.err = ''; s.ask = null; s.paint(); } }, two('ยกเลิก', 'やめる'))];
+    return [s.head(san(x.name)), el('small', {}, stText(x) + ' · ' + no),
+      its.map((i) => el('div.ln', {}, itRing(i), el('span.m', {}, el('span.brand', {}, itName(i)), el('b', {}, itWhat(i) + ' · ' + B(i.price)), i.wait && open ? el('small', {}, own(i) || i.own ? two('รอแหวนเข้า', '入荷待ち') : two('รอแหวนเข้า (ลงที่หน้าสต็อก)', '入荷待ち（在庫の画面で入荷を登録すると入ります）')) : null),
+        i.wait && i.own && x.st !== 'cancelled' ? el('button', { disabled: !!s.busy, onclick: () => s.run('came', { no, item: i.id }, done(two('บันทึกแล้วค่ะ', '届いたことを記録しました'))) }, two('แหวนมาแล้ว', '届いた')) : x.st === ORDER.sent && !own(i) ? el('button', { disabled: !!s.busy, onclick: () => swapSheet(no, i, load) }, two('เปลี่ยนไซซ์', 'サイズ交換')) : null)),
+      el('div.kv', {}, el('div', {}, el('span', {}, two('ยอด', '金額')), el('b', {}, B(x.sum) + (d && d.off ? two(' (ลด ', '（値引き ') + B(d.off) + two(')', '）') : ''))), d ? [el('div', {}, el('span', {}, two('ส่งถึง', '送り先')), el('b', {}, addrText(d) || two('ยังไม่มีที่อยู่', 'まだありません'))), d.note ? el('div', {}, el('span', {}, two('โน้ต', 'メモ')), el('b', {}, d.note)) : null, x.st === ORDER.ship && d.eta && waits(x) ? el('div', {}, el('span', {}, two('คาดว่าเข้า', '入荷の目安')), el('b', {}, d.eta.slice(5).replace('-', '/'))) : null] : bad ? el('div', {}, el('b', {}, bad)) : el('div', {}, el('span', {}, el('span.spin.s', { style: 'border-color:#cdd7e6;border-top-color:var(--navy)' }), two('กำลังโหลดที่อยู่', '住所を読み込んでいます')))),
+      x.track ? track(x) : null, s.err ? el('div.warn', { role: 'alert' }, s.err) : null,
+      kill ? [el('div.warn', { role: 'alert' }, two('ยกเลิกออเดอร์นี้ไหมคะ? แหวนจะกลับเข้าสต็อก', 'この注文をキャンセルしますか？ 指輪は在庫に戻ります。元には戻せません。')), el('button.go.red', { disabled: !!s.busy, onclick: () => s.run('cancel', { no }, done(two('ยกเลิกแล้วค่ะ', 'キャンセルしました'))) }, s.busy === 'cancel' ? el('span.spin.s') : null, two('ใช่ ยกเลิก', 'はい、キャンセルする')), el('button.go.light', { onclick: () => { kill = false; s.paint(); } }, two('ไม่', 'やめる'))]
+        : [x.st === ORDER.ship ? el('button.go', { onclick: () => { s.close(); shipSheet(no, d); } }, ico('truck'), two('ส่งแล้ว ใส่เลขพัสดุ', '発送した（番号を入れる）')) : x.st === ORDER.wait ? el('button.go', { onclick: () => { s.close(); paidSheet(x); } }, ico('pay'), two('โอนแล้ว', '入金を確認した')) : null,
+          d && d.address ? el('button.go.light', { onclick: () => copyText(addrText(d)) }, two('คัดลอกที่อยู่', '住所をコピー')) : null, c && !(S.view === 'one' && S.one && S.one.person === c.id) ? el('button.go.light', { onclick: () => { s.close(); openOne(c.id); } }, ico('talk'), two('ดูแชท', '会話を見る')) : null,
+          d && x.st !== 'cancelled' ? el('button.go.light', { onclick: () => { edit = { ...d, items: d.items.map((i) => ({ ...i })) }; s.paint(); } }, two('แก้ไข', '直す')) : null, open ? el('button.go.red', { onclick: () => { kill = true; s.paint(); } }, two('ยกเลิกออเดอร์', 'キャンセル')) : null]];
+  });
+  load();
+}
+const SIZES = Array.from({ length: 21 }, (_, i) => 'US' + (3 + i / 2));
+const sizePick = (i, then) => el('label.fld', {}, el('span', {}, two('ไซซ์', 'サイズ')), el('select', { onchange: (e) => { i.size = e.target.value; if (then) then(); } }, i.size ? null : el('option', { value: '' }, '—'), SIZES.map((z) => el('option', { value: z, selected: z === i.size }, z))));
+function shipSheet(no, had) {
+  const o = S.shop.orders.find((x) => x.no === no), f = { track: '' }; let d = had || null;
+  const s = sheet((s) => [s.head(two('ส่งแล้ว', '発送した')), o.items.map((i) => el('div.ln', {}, itRing(i), el('span.m', {}, el('span.brand', {}, itName(i)), el('b', {}, itWhat(i)), i.wait ? el('small', { style: 'color:var(--amb)' }, two('⚠️ แหวนยังไม่เข้าในระบบ', '⚠️ まだ入荷の記録がありません')) : null))),
+    d ? el('div.trk', { style: 'border-radius:14px;margin-top:12px;padding:12px 8px 12px 14px' }, el('b', { style: 'font-weight:400;white-space:pre-line' }, addrText(d) || two('⚠️ ยังไม่มีที่อยู่', '⚠️ 住所がまだありません')), addrText(d) ? el('button', { onclick: () => copyText(addrText(d)) }, two('คัดลอก', 'コピー')) : null) : el('small', { style: 'margin-top:12px' }, two('กำลังโหลดที่อยู่', '住所を読み込んでいます')),
+    field(two('เลขพัสดุ', '追跡番号'), f, 'track', { hint: two('เช่น EX123456789TH', '例 EX123456789TH'), then: () => { const b = document.getElementById('shipgo'); if (b) b.disabled = !f.track.trim(); } }),
+    el('div.seg2', {}, [['Grab', 'Grab'], [two('ส่งเอง', '手渡し'), 'Hand']].map(([t, v]) => el('button' + (f.track === v ? '.on' : ''), { onclick: () => { f.track = v; s.paint(); } }, t))), el('small', {}, two('ไม่ส่งข้อความถึงลูกค้าค่ะ', 'お客様には何も送りません')),
+    s.foot(two('บันทึกว่าส่งแล้ว', '発送済みにする'), () => s.run('ship', { no, track: f.track.trim() }, () => { s.close(); toast(two('บันทึกแล้วค่ะ', '発送済みにしました')); }), { op: 'ship', ico: 'truck', off: !f.track.trim() })]);
+  const b = () => { const g = [...document.querySelectorAll('.veil:last-of-type .go')].pop(); if (g) g.id = 'shipgo'; }, paint = s.paint; s.paint = () => { paint(); b(); }; b();
+  if (!d) shop('order', { no }).then((r) => { if (r.ok) d = r.order; const a = document.activeElement; if (a && a.tagName === 'INPUT') { a.addEventListener('blur', () => s.paint(), { once: true }); return; } if (!r.gone) s.paint(); });
+}
+function swapSheet(no, it, after) {
+  let z = ''; const st = (S.shop.stock || {});
+  const s = sheet((s) => [s.head(two('เปลี่ยนไซซ์', 'サイズ交換')), el('div.ln', {}, itRing(it), el('span.m', {}, el('span.brand', {}, itName(it)), el('b', {}, itWhat(it) + (z ? ' → ' + z : '')))), el('div.sz', {}, S.shop.sizes.map((q) => { const n = st[it.code + '|' + q] || 0; return el('button.cell' + (z === q ? '.on' : n > 0 ? '' : '.z'), { disabled: q === it.size, onclick: () => { z = q; s.ask = null; s.paint(); } }, q, el('small', {}, n > 0 ? two('มี ', '在庫') + n : two('ไม่มี', '在庫なし'))); })),
+    el('small', {}, two('แหวนเดิมกลับเข้าสต็อก แหวนใหม่ออกจากสต็อก', '戻ってきた指輪は在庫に足し、新しいサイズを在庫から引きます')), s.foot(two('เปลี่ยนไซซ์', '交換を記録する'), () => s.run('swap', { no, item: it.id, size: z }, () => { s.close(); toast(two('บันทึกแล้วค่ะ', '交換を記録しました')); after(); }), { op: 'swap', off: !z })]);
+}
+
+/* ---- a new order: from a talk, from a payment, or from nothing ---- */
+function newOrder(from = {}) {
+  const f = { id: from.id || '', name: from.name || '', who: '', phone: '', address: '', gift: false, paid: false, note: '', items: [], sum: '', hint: '' }; let model = '', typed = false;
+  const pays = () => { if (!f.id) return null; const l = (S.pays || []).filter((p) => p.id === f.id && p.amount > 500 && !p.text.startsWith('⏳') && Date.now() - p.at < 4 * 864e5 && !payOrder(p)); return from.pay || l[0] || null; };
+  const P = (code) => prod(code) || {}, list = () => f.items.reduce((a, i) => a + (own(i) ? Number(i.price) || 0 : P(i.code).price || 0), 0), total = () => (typed ? Number(f.sum) || 0 : list());
+  const fromPay = () => { const p = pays(); if (!p) return; f.paid = true; f.paid_at = p.at; if (!typed && p.amount !== list() && p.amount < list() && list()) { typed = true; f.sum = String(p.amount); } };
+  async function guess() {
+    if (!f.id) return; f.hint = two('กำลังดึงจากแชท…', '会話から名前と住所を読み込んでいます…'); fromPay(); s.paint();
+    const r = await shop('guess', { id: f.id }); if (r.gone) return;
+    f.hint = ''; if (r.ok) { let got = false; ['who', 'phone', 'address'].forEach((k) => { const v = r[k === 'who' ? 'name' : k]; if (v && !f[k]) { f[k] = v; got = true; } }); if (!f.items.length) { f.items = r.items.filter((i) => prod(i.code) && P(i.code).on).map((i) => ({ ...i })); got = got || !!f.items.length; } if (got) f.hint = two('ดึงจากแชทแล้ว ตรวจอีกครั้งนะคะ', '会話から入れました。合っているか確かめてください'); fromPay(); }
+    const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName) && a.closest('.sheet')) a.addEventListener('blur', () => s.paint(), { once: true }); else s.paint();
+  }
+  const sug = el('div.sug'), fillSug = () => { const k = nameKey(f.name); sug.replaceChildren(...(f.id ? [] : (S.list || []).filter((p) => !k || nameKey(p.name).includes(k)).slice(0, k ? 4 : 3).map((p) => el('button.p', { onclick: () => { f.id = p.id; f.name = p.name; guess(); } }, face(p), el('span.m', {}, el('b', {}, p.name), el('small', {}, two('เลือกจากแชท', '会話から選ぶ'))), ico('next'))))); };
+  const models = () => [...new Set(S.shop.products.filter((p) => p.on).map((p) => modelOf(p.code)))], codes = (m) => S.shop.products.filter((p) => p.on && modelOf(p.code) === m).map((p) => p.code);
+  const row = (i, n) => el('div', {}, el('div.ln', {}, itRing(i), el('span.m', {}, el('span.brand', {}, own(i) ? two('สั่งพิเศษ', '特別注文') : itName(i)), el('b', {}, own(i) ? '' : B(P(i.code).price))), el('button', { onclick: () => { f.items.splice(n, 1); s.paint(); } }, two('ลบ', '外す'))),
+    own(i) ? [field(two('ชื่อแหวน', '指輪の名前'), i, 'name'), el('div.f2', {}, field(two('ราคา', '値段'), i, 'price', { mode: 'numeric', then: sums }), field(two('ต้นทุน', '原価'), i, 'cost', { mode: 'decimal' })), sizePick(i)] : [codes(modelOf(i.code)).length > 1 ? pick2of(codes(modelOf(i.code)).map((c) => [c, caratOf(c)]), i.code, (c) => { i.code = c; fromPay(); s.paint(); }) : null,
+      el('div.sz', {}, S.shop.sizes.map((z) => { const q = (S.shop.stock[i.code + '|' + z] || 0); return el('button.cell' + (i.size === z ? '.on' : q > 0 ? '' : '.z'), { onclick: () => { i.size = z; s.paint(); } }, z, el('small', {}, q > 0 ? two('มี ', '在庫') + q : two('พรีออเดอร์', '取り寄せ'))); }), el('button.cell' + (i.size && !S.shop.sizes.includes(i.size) ? '.on' : '.z'), { onclick: () => { i.more = true; s.paint(); } }, i.size && !S.shop.sizes.includes(i.size) ? i.size : '.5', el('small', {}, two('อื่น ๆ', 'ほか')))), i.more ? sizePick(i, () => { i.more = false; s.paint(); }) : null]);
+  const sumBox = el('b'), offBox = el('small'), sums = () => { const t = total(), l = list(); sumBox.textContent = B(t); offBox.textContent = t < l ? two('ส่วนลด ', '値引き ') + B(l - t) : t > l && l ? two('มากกว่าราคาปกติ', '定価より高い金額です') : ''; };
+  const save = () => {
+    const l = list(), t = total(); if (!f.name.trim()) { s.err = shopSay([{ code: 'required', field: 'line_name' }]); return s.paint(); } if (!f.items.length) { s.err = shopSay([{ code: 'required', field: 'items' }]); return s.paint(); } if (f.items.some((i) => !i.size)) { s.err = shopSay([{ code: 'required', field: 'size' }]); return s.paint(); }
+    if (t > l) { s.err = two('ยอดมากกว่าราคาแหวนค่ะ ตรวจอีกครั้งนะคะ', '定価より高い金額は登録できません。金額を確かめてください'); return s.paint(); }
+    s.run('create', { input: { name: f.name.trim(), who: f.who.trim(), phone: f.phone.trim(), address: f.address.trim(), gift: f.gift, note: f.note.trim(), paid: f.paid, paid_at: f.paid ? f.paid_at : undefined, off: l - t || 0, items: f.items.map((i) => ({ code: i.code, size: i.size, ...(own(i) ? { name: i.name, price: i.price, cost: i.cost } : {}) })) } }, (r) => { s.close(); S.ord = f.paid ? 'ship' : 'wait'; toast(two('ลงออเดอร์แล้วค่ะ ', '注文を登録しました ') + r.no); shopNews(); });
+  };
+  const s = sheet((s) => {
+    fillSug(); sums(); const c = f.id && (S.list || []).find((p) => p.id === f.id);
+    return [s.head(two('ลงออเดอร์', '注文を登録')), f.id ? el('div.ln', {}, el('span.p', { style: 'padding:0;min-height:0;border:0;width:auto' }, face(c || { id: f.id, name: f.name })), el('span.m', {}, el('b', {}, san(f.name)), f.hint ? el('small', {}, f.hint) : null), from.id ? null : el('button', { onclick: () => { f.id = ''; f.hint = ''; s.paint(); } }, two('เปลี่ยน', '変える'))) : [field(two('ชื่อลูกค้า (ชื่อใน LINE)', 'お客様（LINEの名前）'), f, 'name', { then: fillSug }), sug],
+      el('h4', {}, two('แหวน', '指輪')), f.items.map(row), !f.items.length || model ? el('div.rr', {}, models().map((m) => el('button', { onclick: () => { f.items.push({ code: codes(m)[0], size: '' }); model = ''; fromPay(); s.paint(); } }, ring(m), el('span.brand', {}, m))), el('button', { onclick: () => { f.items.push({ code: SPECIAL, size: '', name: '', price: '', cost: '' }); model = ''; s.paint(); } }, ring(''), el('small', {}, two('สั่งพิเศษ', '特別注文')))) : el('button.go.light', { onclick: () => { model = '+'; s.paint(); } }, ico('plus'), two('เพิ่มแหวน', '指輪を足す')),
+      f.items.length ? [el('div.tot', {}, el('span', {}, two('ยอดที่จ่าย', '払う金額'), offBox), sumBox), typed ? field(two('ยอดจริง', '実際の金額'), f, 'sum', { mode: 'numeric', then: sums }) : el('button.go.light', { style: 'min-height:44px;font-size:15px', onclick: () => { typed = true; f.sum = String(list()); s.paint(); } }, two('มีส่วนลด', '値引きがある')),
+        pick2of([[true, two('โอนแล้ว', '入金済み')], [false, two('รอโอน', '入金待ち')]], f.paid, (v) => { f.paid = v; s.paint(); }),
+        el('h4', {}, two('ที่อยู่จัดส่ง', '送り先'), el('small', { style: 'font-weight:400' }, two('ใส่ทีหลังได้', '後で入れてもかまいません'))), field(two('ชื่อผู้รับ', '受取人の名前'), f, 'who'), field(two('เบอร์โทร', '電話番号'), f, 'phone', { mode: 'tel' }), field(two('ที่อยู่', '住所'), f, 'address', { area: true }), field(two('โน้ต', 'メモ'), f, 'note'),
+        pick2of([[false, two('ใช้เอง', '自分用')], [true, two('ของขวัญ', 'ギフト')]], f.gift, (v) => { f.gift = v; s.paint(); }), s.foot(two('ลงออเดอร์', '登録する'), save, { op: 'create' })] : s.err ? el('div.warn', {}, s.err) : null];
+  });
+  guess();
+}
+/** The newest order of this customer, above the talk. */
+function strip() {
+  if (!S.one) return []; const l = ordersOf(S.one.item.name), o = l.find((x) => x.st !== 'shipped') || l[0]; if (!o || (o.st === 'shipped' && Date.now() - Date.parse(o.sent || o.at) > 45 * 864e5) || !o.items.length) return [];
+  return [el('button.strip', { onclick: () => orderSheet(o.no) }, itRing(o.items[0]), el('span.m', {}, el('span.brand', {}, itName(o.items[0])), ' ' + itWhat(o.items[0]) + (o.items.length > 1 ? ' +' + (o.items.length - 1) : ''), el('small', {}, stText(o))), ico('next'))];
+}
+
+/* ---- stock ---- */
+const MAIN = ['US5', 'US6', 'US7'], level = (n, z) => (MAIN.includes(z) ? (n <= 0 ? 'no' : n === 1 ? 'lo' : '') : '');
+const left = (code, z) => S.shop.stock[code + '|' + z] || 0;
+function groups() {
+  const by = new Map(); S.shop.products.forEach((p) => { const has = S.shop.sizes.some((z) => left(p.code, z) > 0); if (!p.on && !has) return; const m = modelOf(p.code); if (!by.has(m)) by.set(m, []); by.get(m).push(p); });
+  return [...by].map(([m, l]) => [m, l.sort((a, b) => a.code.localeCompare(b.code))]).sort((a, b) => b[1][0].on - a[1][0].on || a[1][0].code.localeCompare(b[1][0].code));
+}
+function pStock() {
+  if (!S.shop) return loading();
+  const G = groups(), Z = S.shop.sizes, n = (v) => G.reduce((a, g) => a + g[1].reduce((b, p) => b + (p.on ? Z.filter((z) => level(left(p.code, z), z) === v).length : 0), 0), 0), hit = (p) => p.on && Z.some((z) => level(left(p.code, z), z) === S.stk);
+  return [el('div.alert2', {}, [['no', 'r', two('หมด (US5–7)', '売り切れ（US5〜7）')], ['lo', 'y', two('เหลือ 1 วง (US5–7)', '残り1つ（US5〜7）')]].map(([v, c, t]) => el('button.' + c + (S.stk === v ? '.on' : ''), { onclick: () => { S.stk = S.stk === v ? '' : v; drawList(); }, 'aria-pressed': String(S.stk === v) }, el('b', {}, n(v)), t))),
+    G.filter((g) => !S.stk || g[1].some(hit)).map(([m, l]) => el('section.stk', {}, el('button.hd', { onclick: () => stockSheet(m, l[0].code) }, ring(m), el('span.m', {}, el('span.brand', {}, m), el('small', {}, two('ทั้งหมด ', '合計 ') + l.reduce((a, p) => a + Z.reduce((x, z) => x + left(p.code, z), 0), 0) + two(' วง', '個') + (l[0].on ? '' : two(' · ยังไม่ขาย', '・販売していません')))), ico('next')),
+      el('div.gr', {}, el('span'), Z.map((z) => el('span', {}, z.slice(2)))), l.map((p) => el('div.gr', {}, el('span', {}, caratOf(p.code)), Z.map((z) => { const q = left(p.code, z), v = p.on && (!S.stk || level(q, z) === S.stk) ? level(q, z) : ''; return el('button.cell' + (v ? '.' + v : q ? '' : '.z'), { 'aria-label': m + ' ' + caratOf(p.code) + ' ' + z + ' ' + q, onclick: () => stockSheet(m, p.code) }, q); }))))),
+    G.length ? el('div.hint', {}, two('แตะแหวนเพื่อลงของเข้า หรือนับใหม่', '指輪を押すと、入荷と数え直しができます')) : null];
+}
+/** All sizes of a ring at once: "came in" adds, "counted again" sets. */
+function stockSheet(m, code) {
+  let mode = 'in', n = {}; const fam = groups().find((g) => g[0] === m)[1], now = (z) => Math.max(0, left(code, z)), val = (z) => (z in n ? n[z] : mode === 'in' ? 0 : now(z));
+  const held = () => S.shop.orders.filter((o) => o.st === ORDER.ship || o.st === ORDER.wait).reduce((a, o) => a + o.items.filter((i) => i.code === code && !i.wait && !i.own).length, 0);
+  sheet((s) => {
+    const ch = S.shop.sizes.filter((z) => (mode === 'in' ? val(z) > 0 : val(z) !== left(code, z) && z in n)), add = ch.reduce((a, z) => a + val(z), 0), set = (z, d) => { n[z] = Math.max(0, val(z) + d); s.ask = null; s.paint(); };
+    const done = (t) => () => { n = {}; s.close(); toast(t); };
+    return [s.head([el('span.brand', {}, m)]), fam.length > 1 ? pick2of(fam.map((p) => [p.code, caratOf(p.code)]), code, (c) => { code = c; n = {}; s.ask = null; s.paint(); }) : null, pick2of([['in', two('ของเข้า', '入荷した')], ['fix', two('นับใหม่', '数え直した')]], mode, (v) => { mode = v; n = {}; s.ask = null; s.paint(); }),
+      el('small', {}, mode === 'in' ? two('กด + ตามจำนวนที่เข้ามา', '届いた本数だけ＋を押してください') : two('ใส่จำนวนที่มีจริง', '今ある本数に合わせてください') + (held() ? two(' (ไม่นับ ' + held() + ' วงที่ขายแล้วแต่ยังไม่ส่ง)', '（売れて発送待ちの' + held() + '本は数えません）') : '')),
+      S.shop.sizes.map((z) => el('div.nq', {}, el('b', {}, z), el('small', {}, mode === 'in' ? two('ตอนนี้ ', '今 ') + left(code, z) + (val(z) ? ' → ' + (left(code, z) + val(z)) : '') : two('ในระบบ ', '記録 ') + left(code, z)), el('span.st', {}, el('button', { 'aria-label': z + ' −1', disabled: !!s.busy || val(z) <= 0, onclick: () => set(z, -1) }, ico('minus')), el('b', {}, mode === 'in' && val(z) ? '+' + val(z) : val(z)), el('button', { 'aria-label': z + ' +1', disabled: !!s.busy, onclick: () => set(z, 1) }, ico('plus'))))),
+      mode === 'in' ? s.foot(add ? two('บันทึกของเข้า ' + add + ' วง', '入荷 ' + add + '本を保存する') : two('บันทึก', '保存する'), () => s.run('arrive', { lines: ch.map((z) => ({ code, size: z, qty: val(z) })) }, done(two('บันทึกแล้วค่ะ', '入荷を保存しました'))), { op: 'arrive', off: !add })
+        : s.foot(two('บันทึกจำนวนนี้', 'この数で保存する'), () => s.run('count', { lines: ch.map((z) => ({ code, size: z, actual: val(z) })) }, done(two('บันทึกแล้วค่ะ', '在庫を直しました'))), { op: 'count', off: !ch.length })];
+  });
+}
+
+/* ---- more: figures (bosses only), prices, expenses, settings ---- */
+const thisMonth = () => bkk(Date.now()).toISOString().slice(0, 7), shift = (m, d) => { const x = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5) - 1 + d, 1)); return x.toISOString().slice(0, 7); };
+const moName = (m) => two(['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][+m.slice(5) - 1] + ' ' + m.slice(0, 4), m.slice(0, 4) + '年' + +m.slice(5) + '月');
+async function loadSum() {
+  const m = S.month = S.month || thisMonth(); if (S.shop && !S.shop.boss) return; const r = await shop('sum', { month: m }); if (r.gone) return;
+  if (r.ok) S.sum = { ...(S.sum || {}), [m]: r }; else if (!(r.errors || []).some((e) => e.code === 'not_owner')) S.sumErr = r.say; if (S.page === 'more') shopNews();
+}
+function pMore() {
+  const m = S.month || thisMonth(), boss = S.shop && S.shop.boss, r = (S.sum || {})[m], go = (d) => { S.month = shift(m, d); S.sumErr = ''; drawList(); if (!(S.sum || {})[S.month]) loadSum(); }, item = (i, t, press, sub) => el('button.mi', { onclick: press }, ico(i), el('span', {}, t, sub ? el('small', {}, sub) : null), ico('next'));
+  const fig = boss ? [el('div.fig', {}, el('div.mo', {}, el('button', { onclick: () => go(-1), 'aria-label': two('เดือนก่อน', '前の月') }, ico('back')), el('b', {}, moName(m)), el('button', { onclick: () => go(1), disabled: m >= thisMonth(), 'aria-label': two('เดือนถัดไป', '次の月') }, ico('next'))),
+    r ? [el('small', {}, two('ยอดขาย', '売上')), el('div.sum', {}, B(r.cur.revenue)), el('small', {}, two('เดือนก่อน ', '前の月 ') + B(r.prev.revenue)), el('div.two', {}, [[two('กำไร', '利益'), B(r.cur.profit)], [two('ออเดอร์', '注文'), r.cur.orders], [two('ค่าโฆษณา', '広告費'), B(r.cur.costs.ads)]].map(([a, b]) => el('span', {}, el('small', {}, a), el('b', {}, b)))),
+      el('div.wk', {}, r.weeks.map((v, i) => el('span', { 'aria-label': B(v) }, v ? el('span', { style: 'height:auto' }, B(v)) : null, el('i', { style: 'height:' + Math.max(2, Math.round(v / Math.max(1, ...r.weeks) * 46)) + 'px' }), ['1–7', '8–14', '15–21', '22–'][i])))] : el('div', { style: 'padding:30px 0;text-align:center' }, S.sumErr || two('กำลังคิดยอด…', '計算しています…'))),
+    el('div.hint', { style: 'display:flex;gap:8px;align-items:center' }, ico('lock'), two('เห็นเฉพาะ ZEN กับเจ้าของร้าน', '売上はZENとオーナーだけに見えます')), r && r.cur.codes.length ? [el('h3.sec', {}, two('แหวนที่ขายดี', '売れている指輪')), best(r.cur.codes)] : null] : null;
+  return [fig, el('h3.sec', {}, two('เมนูอื่น', 'そのほか')), boss ? [item('tagi', two('แหวนและราคา', '商品と値段'), priceList), item('book', two('บันทึกค่าใช้จ่าย', '経費の記録'), spendSheet)] : null, item('bell', two('แจ้งเตือน', '通知の設定'), settings, S.me || ''),
+    el('div.hint', {}, two('ใบปะหน้า (PDF) · ประกัน · วิเคราะห์โฆษณา ยังอยู่ในแอปเดิมค่ะ', '送り状のPDF・保証・広告の判定は、今までの注文アプリにあります'))];
+}
+function best(codes) {
+  const by = {}; codes.forEach((c) => { const m = c.code === SPECIAL ? two('สั่งพิเศษ', '特別注文') : modelOf(c.code); by[m] = (by[m] || 0) + c.units; }); const l = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  return l.map(([m, n]) => el('div.rk', {}, ring(m), el('span.m', {}, el('span.line', {}, el('span.brand', {}, m), el('b', {}, n + two(' วง', '個'))), el('i', { style: 'width:' + Math.round(n / l[0][1] * 100) + '%' }))));
+}
+function priceList() {
+  let one = null, f = null;
+  sheet((s) => {
+    if (one) { const p = prod(one) || {}; return [s.head([el('span.brand', {}, modelOf(one)), ' ' + caratOf(one)]), el('div.f2', {}, field(two('ราคาขาย', '値段'), f, 'price', { mode: 'numeric' }), field(two('ต้นทุน', '原価'), f, 'cost', { mode: 'decimal' })), el('small', { style: 'margin-top:8px' }, two('AI ใน LINE ใช้ราคานี้ตอบลูกค้าด้วยค่ะ', 'LINEのAIも、この値段でお客様に答えます')),
+      s.foot(two('บันทึก', '保存する'), () => s.run('price', { code: one, price: f.price, cost: f.cost }, () => { one = null; toast(two('บันทึกแล้วค่ะ', '保存しました')); s.paint(); }), { op: 'price' }), el('button.go.light', { disabled: !!s.busy, onclick: () => s.run('sale', { code: one, on: !p.on }, () => { one = null; toast(two('บันทึกแล้วค่ะ', '保存しました')); s.paint(); }) }, p.on ? two('หยุดขายแหวนนี้', 'この指輪の販売を止める') : two('เปิดขายแหวนนี้', 'この指輪を販売する')), el('button.go.light', { onclick: () => { one = null; s.err = ''; s.paint(); } }, two('กลับ', '戻る'))]; }
+    return [s.head(two('แหวนและราคา', '商品と値段')), S.shop.products.slice().sort((a, b) => b.on - a.on || a.code.localeCompare(b.code)).map((p) => el('button.ln', { style: 'width:100%;background:none;padding:10px 0;border-radius:0;color:inherit;font-weight:400', onclick: () => { one = p.code; f = { price: String(p.price || ''), cost: String(p.cost || '') }; s.paint(); } }, ring(modelOf(p.code)), el('span.m', {}, el('span.brand', {}, modelOf(p.code)), el('small', {}, [caratOf(p.code), p.cost ? two('ต้นทุน ', '原価 ') + B(p.cost) : '', p.on ? '' : two('ไม่ได้ขาย', '販売していません')].filter(Boolean).join(' · '))), el('b', {}, p.price ? B(p.price) : '—')))];
+  });
+}
+const SPEND = () => ({ purchase: two('ซื้อของ', '仕入れ'), packing: two('กล่อง/แพ็ก', '箱・梱包'), app: two('แอป', 'アプリ代'), other: two('อื่น ๆ', 'その他') });
+function spendSheet() {
+  let m = thisMonth(), L = null, bad = ''; const f = { category: 'packing', amount: '', memo: '', date: bkk(Date.now()).toISOString().slice(0, 10) };
+  const load = async () => { L = null; bad = ''; const at = m, r = await shop('spent', { month: m }); if (r.gone || at !== m) return; if (r.ok) L = r.data.records; else bad = r.say; s.paint(); };
+  const s = sheet((s) => [s.head(two('บันทึกค่าใช้จ่าย', '経費の記録')), pick2of(Object.entries(SPEND()), f.category, (v) => { f.category = v; s.paint(); }), el('div.f2', {}, field(two('จำนวนเงิน (บาท)', '金額（バーツ）'), f, 'amount', { mode: 'decimal' }), field(two('วันที่', '日付'), f, 'date', { type: 'date' })), field(two('รายละเอียด', '内容'), f, 'memo'),
+    s.foot(two('บันทึก', '記録する'), () => s.run('spend', { date: f.date, category: f.category, amount: f.amount, memo: f.memo }, () => { f.amount = ''; f.memo = ''; toast(two('บันทึกแล้วค่ะ', '記録しました')); load(); S.sum = {}; s.paint(); }), { op: 'spend' }),
+    el('div.line', { style: 'margin-top:16px' }, el('button.cls', { onclick: () => { m = shift(m, -1); load(); s.paint(); }, 'aria-label': two('เดือนก่อน', '前の月') }, ico('back')), el('b', {}, moName(m) + (L ? '  ' + B(L.reduce((a, r) => a + (Number(r.amount) || 0), 0)) : '')), el('button.cls', { disabled: m >= thisMonth(), onclick: () => { m = shift(m, 1); load(); s.paint(); }, 'aria-label': two('เดือนถัดไป', '次の月') }, ico('next'))),
+    L ? el('div.kv', {}, L.length ? L.map((r) => el('div', {}, el('span', {}, r.date.slice(5).replace('-', '/') + ' ' + (SPEND()[r.category] || r.category), r.memo ? el('small', { style: 'max-width:200px' }, r.memo) : null), el('b', {}, B(r.amount)))) : el('div', {}, el('span', {}, two('ไม่มี', 'ありません')))) : el('small', { style: 'text-align:center;padding:14px' }, bad || two('กำลังโหลด', '読み込んでいます'))]);
+  load();
+}
 const T0 = Date.now();
 document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); else fresh(); });
 window.addEventListener('online', fresh);
-setInterval(() => { if (!document.hidden && S.view !== 'pair' && S.view !== 'stop') { refresh(); live(); } }, 60000);
+setInterval(() => { if (!document.hidden && S.view !== 'pair' && S.view !== 'stop') { refresh(); live(); if (S.view === 'list' && S.page !== 'talk' ? oldShop(55000) : oldShop(600000)) loadShop(); } }, 60000);
 document.documentElement.lang = LANG; if (standalone()) document.documentElement.classList.add('home');
 go(); checkPush();
 </script>

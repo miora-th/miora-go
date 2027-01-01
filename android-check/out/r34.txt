@@ -1,0 +1,35 @@
+android 14 versionName=113.0.5672.136
+webview_shell 
+720x1280 1.0 A01 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
+720x1280 1.0 A02 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
+720x1280 1.0 A03 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
+720x1280 1.0 A04 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
+720x1280 1.3 A01 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
+720x1280 1.3 A02 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
+720x1280 1.3 A03 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
+720x1280 1.3 A04 btn-ok tip-ok {"w":360,"h":523,"btn":447,"btnH":58,"tip":474,"pic":174,"side":0,"imgs":true,"btnTop":389.453125,"btnLeft":16,"bw":328}
+720x1600 1.0 A04 btn-ok tip-ok {"w":360,"h":675,"btn":589,"btnH":58,"tip":619,"pic":303,"side":0,"imgs":true,"btnTop":531.453125,"btnLeft":16,"bw":328}
+720x1600 1.3 A01 btn-ok tip-ok {"w":360,"h":675,"btn":589,"btnH":58,"tip":619,"pic":303,"side":0,"imgs":true,"btnTop":531.453125,"btnLeft":16,"bw":328}
+720x1600 1.3 A02 NO-DATA 
+720x1600 1.3 A03 btn-ok tip-ok {"w":360,"h":675,"btn":588,"btnH":58,"tip":617,"pic":295,"side":0,"imgs":true,"btnTop":529.8359375,"btnLeft":16,"bw":328}
+720x1600 1.3 A04 btn-ok tip-ok {"w":360,"h":675,"btn":589,"btnH":58,"tip":619,"pic":303,"side":0,"imgs":true,"btnTop":531.453125,"btnLeft":16,"bw":328}
+1080x2400 1.0 A04 btn-ok tip-ok {"w":412,"h":783,"btn":698,"btnH":58,"tip":727,"pic":412,"side":0,"imgs":true,"btnTop":639.6904907226562,"btnLeft":16,"bw":380.19049072265625}
+1080x2400 1.3 A01 btn-ok tip-ok {"w":412,"h":783,"btn":698,"btnH":58,"tip":727,"pic":412,"side":0,"imgs":true,"btnTop":639.6904907226562,"btnLeft":16,"bw":380.19049072265625}
+1080x2400 1.3 A02 btn-ok tip-ok {"w":412,"h":783,"btn":698,"btnH":58,"tip":727,"pic":412,"side":0,"imgs":true,"btnTop":639.6904907226562,"btnLeft":16,"bw":380.19049072265625}
+1080x2400 1.3 A03 btn-ok tip-ok {"w":412,"h":783,"btn":683,"btnH":58,"tip":712,"pic":338,"side":0,"imgs":true,"btnTop":624.982177734375,"btnLeft":16,"bw":380.19049072265625}
+1080x2400 1.3 A04 btn-ok tip-ok {"w":412,"h":783,"btn":698,"btnH":58,"tip":727,"pic":412,"side":0,"imgs":true,"btnTop":639.6904907226562,"btnLeft":16,"bw":380.19049072265625}
+ui []
+assetlinks [
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "jp.naver.line.android",
+      "sha256_cert_fingerprints": [
+        "B3:54:05:29:BC:FD:BE:42:89:6B:FC:F1:66:E3:65:FD:2D:AD:06:05:28:66:B0:2C:EC:0E:E8:4B:28:B0:32:99",
+        "E6:82:FE:0B:CD:60:90:7D:FE:D5:15:E0:B8:A4:DE:03:AA:1C:28:1D:11:1A:07:83:39:86:60:2B:60:98:AF:D2",
+        "D3:1C:D8:33:AF:6C:1F:B7:D7:CD:8A:83:38:B2:C1:F9:C3:4E:9D:1D:D7:DA:4F:FE:E0:1C:33:A0:20:36:A3:64",
+        "E6:

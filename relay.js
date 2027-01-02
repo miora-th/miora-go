@@ -163,7 +163,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    ['go', 'n-go'].forEach(function (id) {
+    ['go', 'n-go', 'go-end'].forEach(function (id) {
       var go = document.getElementById(id);
       if (!go) return;
       go.href = url; // works even if the script below fails
